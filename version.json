@@ -6,13 +6,13 @@
   "notes": "5.8.1.1-r7:新增載入標準包、ZX SM File 空間限制檢查與即時警示、修改清單與回報、匯入金鑰;逐件比對報告雙擊即可開啟。",
   "sha256": "DB6461066D1DC2229CBE69A21F5C93FB7B45372B744CBC5959100EA5A357890E",
   "bytes": 230723584,
-  "published_at": "2026-11-27T21:47:15+08:00",
+  "published_at": "2026-11-30T23:48:00+08:00",
   "airgap": {
-    "download_url": "https://github.com/chchlin1018/Website-ZXBuilder/releases/download/v5.8.1.1-pre-beta/ZXBuilder2027_AirGap_v5.8.1.1-r7-1_Setup_Pre-Beta.msi",
+    "download_url": "https://github.com/chchlin1018/Website-ZXBuilder/releases/download/v5.8.1.1-pre-beta/ZXBuilder2027_AirGap_v5.8.1.1-r7-2_Setup_Pre-Beta.msi",
     "release_url": "https://github.com/chchlin1018/Website-ZXBuilder/releases/tag/v5.8.1.1-pre-beta",
-    "sha256": "39E315EBCA6ECB7978BA947CF3E7D9CD6279E4DBFC70337CCC40134A0497FB6B",
-    "bytes": 230506496,
-    "published_at": "2026-11-30T19:51:31+08:00"
+    "sha256": "E838ED9DC78CA3069E57B7000F5E399D32C24F39DEFDB9E4C22CE265AC8712FF",
+    "bytes": 230543360,
+    "published_at": "2026-11-30T23:48:00+08:00"
   },
   "zxsample": {
     "download_url": "https://github.com/chchlin1018/Website-ZXBuilder/releases/download/zxsample-5810-r19/ZXSample5810-r19-B3F38A8B.zip",
