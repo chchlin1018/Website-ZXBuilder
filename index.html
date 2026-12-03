@@ -244,7 +244,7 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--bd);font-s
   </div>
   <form id="trialForm" onsubmit="return submitTrial(event)">
   <span class="sl" data-i18n="mc_label">Your Machine Code</span>
-  <div class="fl"><label for="mc_input" data-i18n="mc_field">Machine Code (from ZXBuilder &rarr; About dialog) *</label><textarea id="mc_input" name="machine_code" class="mn" data-i18n-placeholder="mc_ph" placeholder="Paste your Machine Code here &mdash; it&apos;s a long hex string from Revit &rarr; ZXBuilder Tab &rarr; About &rarr; Copy Machine Code" rows="4" maxlength="800" required style="resize:vertical;line-height:1.5"></textarea>
+  <div class="fl"><label for="mc_input" data-i18n="mc_field">Machine Code (from ZXBuilder &rarr; About dialog) *</label><textarea id="mc_input" name="machine_code" class="mn" data-i18n-placeholder="mc_ph" placeholder="Paste the full Machine Code copied from the About window" rows="4" maxlength="800" required style="resize:vertical;line-height:1.5"></textarea>
   <div id="mcErr" data-i18n="mc_err" style="display:none;margin-top:.4rem;font-size:.8rem;color:var(--or)">This doesn&apos;t look like a valid Machine Code. Please re-copy it from Revit &rarr; ZXBuilder Tab &rarr; About &rarr; Copy Machine Code.</div></div>
   <hr class="dv">
   <span class="sl" data-i18n="ci_label">Contact Information</span>
@@ -447,7 +447,7 @@ en:{
   un_label:'Upgrade note:',
   un_text:'Just double-click v5.8.1.1 MSI to upgrade. If About Dialog shows License inactive after upgrade, please re-paste your original license.txt.',
   pb_notice:'&#9888; Pre-Beta &middot; Signed with an <strong>EV code-signing certificate</strong> &mdash; the publisher now shows as <strong>Reality Matrix AI Inc.</strong> On a newly released build Windows SmartScreen may still show an &quot;unrecognized app&quot; prompt (that is <em>download reputation</em>, not the signature): click <strong>More info &rarr; Run anyway</strong> and check the publisher reads Reality Matrix AI Inc. Trial access is NDA-bound &middot; do not redistribute.',
-  mc_ph:"Paste your Machine Code here — it's a long hex string from Revit → ZXBuilder Tab → About → Copy Machine Code",
+  mc_ph:"Paste the full Machine Code copied from the About window",
   mc_err:'This doesn\'t look like a valid Machine Code. Please re-copy it from Revit → ZXBuilder Tab → About → Copy Machine Code.',
   co_ph:'e.g. CTCI Corporation',nm_ph:'Full name',em_ph:'you@company.com',ph_ph:'+886-xxx-xxx-xxx',
   pr_questions:'Questions?',
@@ -495,7 +495,7 @@ zh:{
   un_label:'升級提醒：',
   un_text:'雙擊 v5.8.1.1 MSI 即可升級。若升級後 About 對話框顯示授權失效,請重新貼上原 license.txt。',
   pb_notice:'&#9888; Pre-Beta &middot; 本版已以 <strong>EV 程式碼簽章憑證</strong>簽署,發行者顯示為 <strong>Reality Matrix AI Inc.</strong>。新版本因下載信譽尚未累積,Windows SmartScreen <strong>仍可能</strong>顯示「無法辨識的應用程式」—— 那是<em>信譽機制</em>,與簽章無關:請點「<strong>其他資訊</strong>」&rarr;「<strong>仍要執行</strong>」,並確認發行者顯示為 Reality Matrix AI Inc.。試用授權受 NDA 約束 &middot; 不得轉發。',
-  mc_ph:'請貼上您的機器碼 — 是一段長 hex 字串，可從 Revit → ZXBuilder 分頁 → About → 複製機器碼',
+  mc_ph:'請貼上從「關於」視窗複製的整串機器碼',
   mc_err:'這看起來不是有效的機器碼。請從 Revit → ZXBuilder 分頁 → About → 複製機器碼 重新複製。',
   co_ph:'例如：中鼎工程',nm_ph:'姓名全名',em_ph:'you@company.com',ph_ph:'+886-xxx-xxx-xxx',
   pr_questions:'有任何問題？',
@@ -543,7 +543,7 @@ ja:{
   un_label:'アップグレードの注意：',
   un_text:'v5.8.1.1 MSI をダブルクリックするだけでアップグレードできます。アップグレード後に About ダイアログで License 無効と表示された場合は、元の license.txt を貼り直してください。',
   pb_notice:'&#9888; Pre-Beta &middot; 本バージョンは <strong>EV コード署名証明書</strong>で署名され、発行元は <strong>Reality Matrix AI Inc.</strong> と表示されます。リリース直後はダウンロード評価が蓄積されていないため、Windows SmartScreen が「認識されないアプリ」と表示する<strong>場合があります</strong>(署名ではなく<em>評価</em>の問題です):「<strong>詳細情報</strong>」&rarr;「<strong>実行</strong>」をクリックし、発行元が Reality Matrix AI Inc. であることをご確認ください。トライアルアクセスは NDA 対象 &middot; 再配布禁止。',
-  mc_ph:'マシンコードをここに貼り付けてください — Revit → ZXBuilder タブ → About → マシンコードをコピー で取得した長い hex 文字列です',
+  mc_ph:'「About」ウィンドウからコピーしたマシンコード全体を貼り付けてください',
   mc_err:'有効なマシンコードではないようです。Revit → ZXBuilder タブ → About → マシンコードをコピー から再度コピーしてください。',
   co_ph:'例：CTCI コーポレーション',nm_ph:'氏名',em_ph:'you@company.com',ph_ph:'+886-xxx-xxx-xxx',
   pr_questions:'ご質問は？',
@@ -591,7 +591,7 @@ ko:{
   un_label:'업그레이드 안내:',
   un_text:'v5.8.1.1 MSI를 더블 클릭하면 업그레이드됩니다. 업그레이드 후 About 대화 상자에서 라이선스 비활성으로 표시되면 원본 license.txt를 다시 붙여넣어 주세요.',
   pb_notice:'&#9888; Pre-Beta &middot; 본 버전은 <strong>EV 코드 서명 인증서</strong>로 서명되어 게시자가 <strong>Reality Matrix AI Inc.</strong>로 표시됩니다. 출시 직후에는 다운로드 평판이 쌓이지 않아 Windows SmartScreen이 &quot;인식할 수 없는 앱&quot; 메시지를 <strong>표시할 수 있습니다</strong>(서명이 아닌 <em>평판</em> 문제): &quot;<strong>추가 정보</strong>&quot; &rarr; &quot;<strong>실행</strong>&quot;을 클릭하고 게시자가 Reality Matrix AI Inc.인지 확인하세요. 체험판 액세스는 NDA 적용 대상 &middot; 재배포 금지.',
-  mc_ph:'여기에 머신 코드를 붙여넣으세요 — Revit → ZXBuilder 탭 → About → 머신 코드 복사에서 얻은 긴 hex 문자열입니다',
+  mc_ph:'「About」 창에서 복사한 머신 코드 전체를 붙여넣으세요',
   mc_err:'유효한 머신 코드가 아닌 것 같습니다. Revit → ZXBuilder 탭 → About → 머신 코드 복사에서 다시 복사해 주세요.',
   co_ph:'예: 삼성엔지니어링',nm_ph:'성명',em_ph:'you@company.com',ph_ph:'+82-xxx-xxxx-xxxx',
   pr_questions:'문의 사항이 있으신가요?',
