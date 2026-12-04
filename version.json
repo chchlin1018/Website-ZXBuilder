@@ -3,7 +3,7 @@
   "display_version": "5.8.1.1-r7-4",
   "download_url": "https://github.com/chchlin1018/Website-ZXBuilder/releases/download/v5.8.1.1-pre-beta/ZXBuilder2027_Normal_v5.8.1.1-r7-4_Setup_Pre-Beta.msi",
   "release_url": "https://github.com/chchlin1018/Website-ZXBuilder/releases/tag/v5.8.1.1-pre-beta",
-  "notes": "5.8.1.1-r7:新增載入標準包、ZX SM File 空間限制檢查與即時警示、修改清單與回報、匯入金鑰;逐件比對報告雙擊即可開啟。",
+  "notes": "5.8.1.1-r7-4:本版起不提供 IFC 轉換功能;修正同一個模型匯回多次時,逐件比對報告中系統類型的值每次可能不同;修正由引用零件庫的場景檔轉回 Revit 時,結構柱與結構構架多出兩個沒有值的共用參數;線上版首次包含離線版 5.8.1.1-r7-3 已有的改動(Revit 2027 裝在其他磁碟時安裝程式也找得到等)。",
   "sha256": "7D1901893C49E702EB9C02CD43BC1DD3537F721671C3954DE2E4C23C4EDEAAC1",
   "bytes": 111009792,
   "published_at": "2026-12-04T19:14:55+08:00",
