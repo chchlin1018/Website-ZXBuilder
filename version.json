@@ -1,18 +1,18 @@
 {
   "zigma_version": "5.8.1.1",
-  "display_version": "5.8.1.1-r7",
-  "download_url": "https://github.com/chchlin1018/Website-ZXBuilder/releases/download/v5.8.1.1-pre-beta/ZXBuilder2027_Normal_v5.8.1.1-r7_Setup_Pre-Beta.msi",
+  "display_version": "5.8.1.1-r7-4",
+  "download_url": "https://github.com/chchlin1018/Website-ZXBuilder/releases/download/v5.8.1.1-pre-beta/ZXBuilder2027_Normal_v5.8.1.1-r7-4_Setup_Pre-Beta.msi",
   "release_url": "https://github.com/chchlin1018/Website-ZXBuilder/releases/tag/v5.8.1.1-pre-beta",
   "notes": "5.8.1.1-r7:新增載入標準包、ZX SM File 空間限制檢查與即時警示、修改清單與回報、匯入金鑰;逐件比對報告雙擊即可開啟。",
-  "sha256": "DB6461066D1DC2229CBE69A21F5C93FB7B45372B744CBC5959100EA5A357890E",
-  "bytes": 230723584,
-  "published_at": "2026-11-27T21:47:15+08:00",
+  "sha256": "7D1901893C49E702EB9C02CD43BC1DD3537F721671C3954DE2E4C23C4EDEAAC1",
+  "bytes": 111009792,
+  "published_at": "2026-12-04T19:14:55+08:00",
   "airgap": {
-    "download_url": "https://github.com/chchlin1018/Website-ZXBuilder/releases/download/v5.8.1.1-pre-beta/ZXBuilder2027_AirGap_v5.8.1.1-r7-3_Setup_Pre-Beta.msi",
+    "download_url": "https://github.com/chchlin1018/Website-ZXBuilder/releases/download/v5.8.1.1-pre-beta/ZXBuilder2027_AirGap_v5.8.1.1-r7-4_Setup_Pre-Beta.msi",
     "release_url": "https://github.com/chchlin1018/Website-ZXBuilder/releases/tag/v5.8.1.1-pre-beta",
-    "sha256": "95BEBA158B18AA9AAADFEFDA1F773FE80EDA4BAAB08D2098BD5BD435DD14A205",
-    "bytes": 220041216,
-    "published_at": "2026-12-03T07:37:06+08:00"
+    "sha256": "60E806E5E7F40334ECD1E9A9D46FFCAEEA8985C08C5FF8C57C904209EEC33FDB",
+    "bytes": 99053568,
+    "published_at": "2026-12-04T19:14:55+08:00"
   },
   "zxsample": {
     "download_url": "https://github.com/chchlin1018/Website-ZXBuilder/releases/download/zxsample-5810-r19/ZXSample5810-r19-B3F38A8B.zip",
