@@ -7,20 +7,6 @@
   "sha256": "7D1901893C49E702EB9C02CD43BC1DD3537F721671C3954DE2E4C23C4EDEAAC1",
   "bytes": 111009792,
   "published_at": "2026-12-04T19:14:55+08:00",
-  "airgap": {
-    "download_url": "https://github.com/chchlin1018/Website-ZXBuilder/releases/download/v5.8.1.1-pre-beta/ZXBuilder2027_AirGap_v5.8.1.1-r7-4_Setup_Pre-Beta.msi",
-    "release_url": "https://github.com/chchlin1018/Website-ZXBuilder/releases/tag/v5.8.1.1-pre-beta",
-    "sha256": "60E806E5E7F40334ECD1E9A9D46FFCAEEA8985C08C5FF8C57C904209EEC33FDB",
-    "bytes": 99053568,
-    "published_at": "2026-12-04T19:14:55+08:00"
-  },
-  "zxsample": {
-    "download_url": "https://github.com/chchlin1018/Website-ZXBuilder/releases/download/zxsample-5810-r19/ZXSample5810-r19-B3F38A8B.zip",
-    "release_url": "https://github.com/chchlin1018/Website-ZXBuilder/releases/tag/zxsample-5810-r19",
-    "sha256": "B3F38A8BADB0F070769100D598D98879F5E96C593A23982D37C3DAC1AB0275B1",
-    "bytes": 2428062,
-    "published_at": "2026-10-31T12:11:54+08:00"
-  },
   "documents": {
     "download_url": "https://github.com/chchlin1018/Website-ZXBuilder/releases/download/zxbuilder-docs-5811-r7-4-4lang/ZXBuilder-v5.8.1.1-r7-4-Documents-4lang-v2-20261204.zip",
     "release_url": "https://github.com/chchlin1018/Website-ZXBuilder/releases/tag/zxbuilder-docs-5811-r7-4-4lang",
@@ -39,15 +25,7 @@
     "sha256": "155002985E9D7477026F0549CDC8A9B882ACB68777A20CCBF9AAA4236F2169A3",
     "bytes": 70266880,
     "published_at": "2026-11-27T22:03:48+08:00",
-    "notes": "ZX Fab Standard Manager 1.0.0.0-r2 Pre-Beta: blank component-library version is now marked not checked in the standard check; signed MSI, Normal or Air-gap.",
-    "airgap": {
-      "version": "1.0.0.0",
-      "download_url": "https://github.com/chchlin1018/Website-ZigmaClub/releases/download/zxfsm-v1.0.0.0-r2/ZXFSM_AirGap_v1.0.0.0-r2_Setup_Pre-Beta.msi",
-      "release_url": "https://github.com/chchlin1018/Website-ZigmaClub/releases/tag/zxfsm-v1.0.0.0-r2",
-      "sha256": "DBEBF860B75DC9A0BFC358FDB0CC959ADFF479330BABB0D2CBEAEEFCD4669D48",
-      "bytes": 70275072,
-      "published_at": "2026-11-27T22:03:48+08:00"
-    }
+    "notes": "ZX Fab Standard Manager 1.0.0.0-r2 Pre-Beta: blank component-library version is now marked not checked in the standard check; signed MSI, Normal or Air-gap."
   },
   "zxfsp1": {
     "version": "0.2.4",
@@ -58,14 +36,6 @@
     "sha256": "E0F73B2553849C10E5D57E9D6EA48F72868BF3BB0BD4BAE1CFC2740C88021AD7",
     "bytes": 1855488,
     "published_at": "2026-12-04T21:47:23+08:00",
-    "notes": "ZX FSP1 0.2.4.0 Pre-Beta: Normal or Air-gap installer, offline component pack, user guide and three-product workflow guide in Chinese, English, Japanese and Korean.",
-    "airgap": {
-      "version": "0.2.4",
-      "download_url": "https://github.com/chchlin1018/Website-ZigmaClub/releases/download/zxfsp1-v0.2.4.0/ZXFSP1_AirGap_v0.2.4.0_Setup_Pre-Beta.msi",
-      "release_url": "https://github.com/chchlin1018/Website-ZigmaClub/releases/tag/zxfsp1-v0.2.4.0",
-      "sha256": "F7669B4BF0A726D38270FD55E5358E433C0E4FE75A321DED4D733D86C4228AC5",
-      "bytes": 1855488,
-      "published_at": "2026-12-04T21:47:23+08:00"
-    }
+    "notes": "ZX FSP1 0.2.4.0 Pre-Beta: Normal or Air-gap installer, offline component pack, user guide and three-product workflow guide in Chinese, English, Japanese and Korean."
   }
 }
