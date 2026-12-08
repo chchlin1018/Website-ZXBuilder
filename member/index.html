@@ -77,35 +77,37 @@ ul.list li:last-child{border-bottom:0}.meta{color:var(--dm);font-size:.8rem}
 <script>
 // 伺服端呼叫一律相對路徑 /api/<名>(Firebase Hosting 轉送到雲端函式;-FABPATH)。
 // ⚠️ 函式名候 E 席定案(MAJOR500 派工 2026-12-08 22:0x);定案後只改這一處。
+// 實名與欄位 = E 席 c8ea17353f(dlgate/core.js:validate · listMyDownloads · getDownloadUrl);每呼叫另帶 purpose / locale / clientRequestId(見 call())。
 const API = {
-  requestCode: '/api/memberRequestCode',   // in: {email, lang}          out: {}
-  verifyCode:  '/api/memberVerifyCode',    // in: {email, code}          out: {credential, email, exp}
-  home:        '/api/memberHome',          // in: {credential}           out: {items:[{id,label,version,kind:'download'|'doc'}], history:[{at,label,version}]}
-  downloadUrl: '/api/memberDownloadUrl'    // in: {credential, itemId}   out: {url, fileName}
+  requestCode: '/api/memberRequestCode',   // in: {email}                out: {sent}
+  verifyCode:  '/api/memberVerifyCode',    // in: {email, code}          out: {credential, registrationId, expiresAt, scope}
+  home:        '/api/memberHome',          // in: {credential}           out: {files:[{fileId,fileName,product,version,lane,bytes,availableUntil,kind?}], history:[{fileId,version,at}]}
+  downloadUrl: '/api/memberDownloadUrl'    // in: {credential, fileId}   out: {url, fileName, expiresInSeconds}
 };
+const LOCALE = {en:'en', zh:'zh-TW', ja:'ja', ko:'ko'};
 const SKEY = 'zx_member';
 
 const _T = {
-en:{back_home:'Home',login_title:'Member sign-in',login_sub:'Sign in with the company email address registered as a ZXBuilder member. We will email you a verification code.',email_label:'Company email address',send_code:'Send code',code_label:'Verification code',verify:'Sign in',
+en:{e_TOO_FREQUENT:'Too many requests. Please wait a moment and try again.',e_FREE_EMAIL:'Please use your company email address.',e_FILE_NOT_AVAILABLE:'This file is not available now.',until:'available until',back_home:'Home',login_title:'Member sign-in',login_sub:'Sign in with the company email address registered as a ZXBuilder member. We will email you a verification code.',email_label:'Company email address',send_code:'Send code',code_label:'Verification code',verify:'Sign in',
  sent:'A verification code has been sent. Please check your inbox.',bad_email:'Please enter a valid email address.',bad_code:'Please enter the verification code.',
  member_title:'Member downloads',signed_in_as:'Signed in as',logout:'Sign out',sec_downloads:'Downloads',sec_docs:'Documents',sec_history:'My download history',
  none_open:'No items are currently available.',none_history:'No downloads yet.',download:'Download',open_doc:'Open',
- e_NOT_REGISTERED:'This email address is not on the member list. Please contact michael.lin@realitymatrixai.com.',e_CODE_EXPIRED:'The code has expired. Please request a new one.',e_CODE_INVALID:'The code is incorrect.',e_ATTEMPTS_EXHAUSTED:'Too many attempts. Please request a new code.',e_SESSION:'Your session has ended. Please sign in again.',e_generic:'The service is temporarily unavailable. Please try again later.'},
-zh:{back_home:'首頁',login_title:'會員登入',login_sub:'請以已登記為 ZXBuilder 會員之公司信箱登入,我們會寄送驗證碼至該信箱。',email_label:'公司信箱',send_code:'寄送驗證碼',code_label:'驗證碼',verify:'登入',
+ e_NOT_REGISTERED:'This email address is not on the member list. Please contact michael.lin@realitymatrixai.com.',e_CODE_EXPIRED:'The code has expired. Please request a new one.',e_CODE_WRONG:'The code is incorrect.',e_ATTEMPTS_EXHAUSTED:'Too many attempts. Please request a new code.',e_SESSION:'Your session has ended. Please sign in again.',e_generic:'The service is temporarily unavailable. Please try again later.'},
+zh:{e_TOO_FREQUENT:'請求過於頻繁,請稍候再試。',e_FREE_EMAIL:'請使用公司信箱。',e_FILE_NOT_AVAILABLE:'此檔目前不開放下載。',until:'開放至',back_home:'首頁',login_title:'會員登入',login_sub:'請以已登記為 ZXBuilder 會員之公司信箱登入,我們會寄送驗證碼至該信箱。',email_label:'公司信箱',send_code:'寄送驗證碼',code_label:'驗證碼',verify:'登入',
  sent:'驗證碼已寄出,請至信箱查收。',bad_email:'請輸入正確的信箱。',bad_code:'請輸入驗證碼。',
  member_title:'會員下載',signed_in_as:'目前登入',logout:'登出',sec_downloads:'可下載項',sec_docs:'文件',sec_history:'我的下載紀錄',
  none_open:'目前沒有開放項目',none_history:'尚無下載紀錄',download:'下載',open_doc:'開啟',
- e_NOT_REGISTERED:'此信箱不在會員名單內,請洽 michael.lin@realitymatrixai.com。',e_CODE_EXPIRED:'驗證碼已過期,請重新寄送。',e_CODE_INVALID:'驗證碼不正確。',e_ATTEMPTS_EXHAUSTED:'嘗試次數過多,請重新寄送驗證碼。',e_SESSION:'登入已逾時,請重新登入。',e_generic:'服務暫時無法使用,請稍後再試。'},
-ja:{back_home:'ホーム',login_title:'会員ログイン',login_sub:'ZXBuilder 会員として登録済みの会社メールアドレスでログインしてください。確認コードをメールでお送りします。',email_label:'会社メールアドレス',send_code:'コードを送信',code_label:'確認コード',verify:'ログイン',
+ e_NOT_REGISTERED:'此信箱不在會員名單內,請洽 michael.lin@realitymatrixai.com。',e_CODE_EXPIRED:'驗證碼已過期,請重新寄送。',e_CODE_WRONG:'驗證碼不正確。',e_ATTEMPTS_EXHAUSTED:'嘗試次數過多,請重新寄送驗證碼。',e_SESSION:'登入已逾時,請重新登入。',e_generic:'服務暫時無法使用,請稍後再試。'},
+ja:{e_TOO_FREQUENT:'リクエストが多すぎます。しばらくしてから再度お試しください。',e_FREE_EMAIL:'会社のメールアドレスをご使用ください。',e_FILE_NOT_AVAILABLE:'このファイルは現在ダウンロードできません。',until:'公開期限',back_home:'ホーム',login_title:'会員ログイン',login_sub:'ZXBuilder 会員として登録済みの会社メールアドレスでログインしてください。確認コードをメールでお送りします。',email_label:'会社メールアドレス',send_code:'コードを送信',code_label:'確認コード',verify:'ログイン',
  sent:'確認コードを送信しました。受信トレイをご確認ください。',bad_email:'正しいメールアドレスを入力してください。',bad_code:'確認コードを入力してください。',
  member_title:'会員ダウンロード',signed_in_as:'ログイン中',logout:'ログアウト',sec_downloads:'ダウンロード',sec_docs:'ドキュメント',sec_history:'ダウンロード履歴',
  none_open:'現在公開中の項目はありません。',none_history:'ダウンロード履歴はまだありません。',download:'ダウンロード',open_doc:'開く',
- e_NOT_REGISTERED:'このメールアドレスは会員名簿にありません。michael.lin@realitymatrixai.com までご連絡ください。',e_CODE_EXPIRED:'コードの有効期限が切れました。再送信してください。',e_CODE_INVALID:'コードが正しくありません。',e_ATTEMPTS_EXHAUSTED:'試行回数が上限に達しました。コードを再送信してください。',e_SESSION:'セッションが終了しました。再度ログインしてください。',e_generic:'サービスは一時的に利用できません。しばらくしてから再度お試しください。'},
-ko:{back_home:'홈',login_title:'회원 로그인',login_sub:'ZXBuilder 회원으로 등록된 회사 이메일 주소로 로그인하십시오. 인증 코드를 이메일로 보내 드립니다.',email_label:'회사 이메일 주소',send_code:'코드 보내기',code_label:'인증 코드',verify:'로그인',
+ e_NOT_REGISTERED:'このメールアドレスは会員名簿にありません。michael.lin@realitymatrixai.com までご連絡ください。',e_CODE_EXPIRED:'コードの有効期限が切れました。再送信してください。',e_CODE_WRONG:'コードが正しくありません。',e_ATTEMPTS_EXHAUSTED:'試行回数が上限に達しました。コードを再送信してください。',e_SESSION:'セッションが終了しました。再度ログインしてください。',e_generic:'サービスは一時的に利用できません。しばらくしてから再度お試しください。'},
+ko:{e_TOO_FREQUENT:'요청이 너무 많습니다. 잠시 후 다시 시도하십시오.',e_FREE_EMAIL:'회사 이메일 주소를 사용하십시오.',e_FILE_NOT_AVAILABLE:'이 파일은 현재 다운로드할 수 없습니다.',until:'공개 기한',back_home:'홈',login_title:'회원 로그인',login_sub:'ZXBuilder 회원으로 등록된 회사 이메일 주소로 로그인하십시오. 인증 코드를 이메일로 보내 드립니다.',email_label:'회사 이메일 주소',send_code:'코드 보내기',code_label:'인증 코드',verify:'로그인',
  sent:'인증 코드를 보냈습니다. 받은편지함을 확인하십시오.',bad_email:'올바른 이메일 주소를 입력하십시오.',bad_code:'인증 코드를 입력하십시오.',
  member_title:'회원 다운로드',signed_in_as:'로그인 계정',logout:'로그아웃',sec_downloads:'다운로드',sec_docs:'문서',sec_history:'내 다운로드 기록',
  none_open:'현재 공개된 항목이 없습니다.',none_history:'다운로드 기록이 없습니다.',download:'다운로드',open_doc:'열기',
- e_NOT_REGISTERED:'이 이메일 주소는 회원 명단에 없습니다. michael.lin@realitymatrixai.com 으로 문의하십시오.',e_CODE_EXPIRED:'코드가 만료되었습니다. 다시 요청하십시오.',e_CODE_INVALID:'코드가 올바르지 않습니다.',e_ATTEMPTS_EXHAUSTED:'시도 횟수를 초과했습니다. 코드를 다시 요청하십시오.',e_SESSION:'세션이 만료되었습니다. 다시 로그인하십시오.',e_generic:'서비스를 일시적으로 사용할 수 없습니다. 잠시 후 다시 시도하십시오.'}
+ e_NOT_REGISTERED:'이 이메일 주소는 회원 명단에 없습니다. michael.lin@realitymatrixai.com 으로 문의하십시오.',e_CODE_EXPIRED:'코드가 만료되었습니다. 다시 요청하십시오.',e_CODE_WRONG:'코드가 올바르지 않습니다.',e_ATTEMPTS_EXHAUSTED:'시도 횟수를 초과했습니다. 코드를 다시 요청하십시오.',e_SESSION:'세션이 만료되었습니다. 다시 로그인하십시오.',e_generic:'서비스를 일시적으로 사용할 수 없습니다. 잠시 후 다시 시도하십시오.'}
 };
 let LANG = 'en';
 const $ = (id) => document.getElementById(id);
@@ -124,7 +126,7 @@ function setLang(lang){
 // 雲端函式呼叫協定(Firebase callable):POST {data} → {result} 或 {error:{status,message,details}}
 async function call(url, data){
   let r, j;
-  try { r = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({data})}); j = await r.json(); }
+  try { r = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({data:Object.assign({purpose:'website', locale:LOCALE[LANG], clientRequestId:(crypto.randomUUID ? crypto.randomUUID() : String(Date.now())+Math.random())}, data)})}); j = await r.json(); }
   catch(_) { throw {reason:'generic'}; }
   if (j && j.error) throw {reason:(j.error.details && j.error.details.reason) || j.error.message || 'generic'};
   if (!r.ok || !j || !('result' in j)) throw {reason:'generic'};
@@ -138,7 +140,7 @@ $('b-send').onclick = async () => {
   const email = $('email').value.trim();
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return say('m-login', t('bad_email'));
   $('b-send').disabled = true;
-  try { await call(API.requestCode, {email, lang:LANG}); say('m-login', t('sent'), true); }
+  try { await call(API.requestCode, {email}); say('m-login', t('sent'), true); }
   catch(e) { say('m-login', errText(e)); }
   finally { $('b-send').disabled = false; }
 };
@@ -150,7 +152,7 @@ $('b-verify').onclick = async () => {
   $('b-verify').disabled = true;
   try {
     const r = await call(API.verifyCode, {email, code});
-    sessionStorage.setItem(SKEY, JSON.stringify({credential:r.credential, email:r.email||email}));
+    sessionStorage.setItem(SKEY, JSON.stringify({credential:r.credential, email}));
     say('m-login', ''); show();
   } catch(e) { say('m-login', errText(e)); }
   finally { $('b-verify').disabled = false; }
@@ -184,23 +186,25 @@ async function loadHome(){
   say('m-member', '');
   try {
     const r = await call(API.home, {credential:s.credential});
-    const items = Array.isArray(r.items) ? r.items : [], hist = Array.isArray(r.history) ? r.history : [];
-    const mk = (it, key) => li(it.label, it.version || '', t(key), () => getFile(it.id));
-    fill($('l-downloads'), items.filter(i => i.kind !== 'doc').map(i => mk(i,'download')), 'none_open');
-    fill($('l-docs'),      items.filter(i => i.kind === 'doc').map(i => mk(i,'open_doc')), 'none_open');
-    fill($('l-history'),   hist.map(h => li(h.label + (h.version ? ' · '+h.version : ''), h.at ? new Date(h.at).toLocaleString(document.documentElement.lang) : '')), 'none_history');
+    const files = Array.isArray(r.files) ? r.files : [], hist = Array.isArray(r.history) ? r.history : [];
+    const name = {}; files.forEach(f => { name[f.fileId] = f.fileName; });
+    const when = (s) => s ? new Date(s).toLocaleString(document.documentElement.lang) : '';
+    const mk = (f, key) => li(f.fileName, [f.version, f.lane, f.availableUntil ? t('until')+' '+when(f.availableUntil) : ''].filter(Boolean).join(' · '), t(key), () => getFile(f.fileId));
+    fill($('l-downloads'), files.filter(f => f.kind !== 'doc').map(f => mk(f,'download')), 'none_open');
+    fill($('l-docs'),      files.filter(f => f.kind === 'doc').map(f => mk(f,'open_doc')), 'none_open');
+    fill($('l-history'),   hist.map(h => li((name[h.fileId] || h.fileId) + (h.version ? ' · '+h.version : ''), when(h.at))), 'none_history');
   } catch(e) { sessionExpired(e) || say('m-member', errText(e)); }
 }
 
-async function getFile(itemId){
+async function getFile(fileId){
   const s = session(); if(!s) return show();
-  try { const r = await call(API.downloadUrl, {credential:s.credential, itemId}); location.href = r.url; setTimeout(loadHome, 3000); }
+  try { const r = await call(API.downloadUrl, {credential:s.credential, fileId}); location.href = r.url; setTimeout(loadHome, 3000); }
   catch(e) { sessionExpired(e) || say('m-member', errText(e)); }
 }
 
 // 憑據失效(伺服端回 SESSION / UNAUTHENTICATED)⇒ 回登入頁
 function sessionExpired(e){
-  if(e.reason !== 'SESSION' && e.reason !== 'UNAUTHENTICATED') return false;
+  if(!/^CREDENTIAL_(INVALID|EXPIRED|REVOKED)$/.test(e.reason)) return false;
   sessionStorage.removeItem(SKEY); show(); say('m-login', t('e_SESSION')); return true;
 }
 
