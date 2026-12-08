@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>ZXBuilder — Member</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%233b7dff'/%3E%3Cstop offset='100%25' stop-color='%237aa8ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='18' fill='%230a0b0f'/%3E%3Ctext x='50' y='72' font-family='Arial,sans-serif' font-weight='900' font-size='72' fill='url(%23g)' text-anchor='middle'%3EZ%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0b0f;--s1:#13151c;--s2:#1a1d27;--bd:#2a2d3a;--tx:#e4e6ef;--dm:#b0b8cc;--ac:#4f8cff;--ag:rgba(79,140,255,.12);--or:#fb923c;--f:'DM Sans',sans-serif;--m:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}body{background:var(--bg);color:var(--tx);font-family:var(--f);line-height:1.6}a{color:var(--ac);text-decoration:none}
+nav{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 2rem;border-bottom:1px solid var(--bd);background:rgba(10,11,15,.85)}
+nav .links{display:flex;gap:1.2rem;font-size:.9rem;color:var(--dm);align-items:center}
+.lang-sw{display:flex;gap:2px}
+.lbtn{font-size:11px;font-weight:600;padding:4px 8px;border-radius:5px;border:1px solid var(--bd);background:transparent;color:var(--dm);cursor:pointer;font-family:var(--m)}
+.lbtn:hover,.lbtn.active{color:var(--tx);border-color:var(--ac);background:var(--ag)}
+main{max-width:760px;margin:2.5rem auto;padding:0 1.5rem}
+h1{font-size:1.5rem;color:#fff;margin-bottom:.4rem}h2{font-size:1.05rem;color:#fff;margin:1.8rem 0 .6rem}
+.sub{color:var(--dm);font-size:.9rem;margin-bottom:1.5rem}
+.card{background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:1.4rem}
+label{display:block;font-size:.85rem;color:var(--dm);margin:.8rem 0 .3rem}
+input{width:100%;padding:.6rem .8rem;border-radius:8px;border:1px solid var(--bd);background:var(--s2);color:var(--tx);font-size:.95rem;font-family:var(--f)}
+.row{display:flex;gap:.6rem}.row input{flex:1}
+button.btn{background:var(--ac);color:#fff;border:0;padding:.55rem 1.1rem;border-radius:8px;font-weight:600;font-size:.88rem;cursor:pointer;white-space:nowrap}
+button.btn:disabled{opacity:.5;cursor:not-allowed}
+button.link{background:none;border:0;color:var(--ac);cursor:pointer;font-size:.85rem}
+.msg{margin-top:.9rem;font-size:.85rem;min-height:1.2em}.msg.err{color:#ff6b6b}.msg.ok{color:#4ade80}
+ul.list{list-style:none}ul.list li{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.6rem 0;border-bottom:1px solid var(--bd);font-size:.9rem}
+ul.list li:last-child{border-bottom:0}.meta{color:var(--dm);font-size:.8rem}
+.empty{color:var(--dm);font-size:.88rem;padding:.4rem 0}
+.hide{display:none}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../"><img src="../img/zxbuilder-lockup.png" alt="ZXBuilder" style="height:46px;width:auto;display:block"></a>
+  <div class="links">
+    <div class="lang-sw">
+      <button class="lbtn" id="lbtn-en" onclick="setLang('en')">EN</button>
+      <button class="lbtn" id="lbtn-zh" onclick="setLang('zh')">中文</button>
+      <button class="lbtn" id="lbtn-ja" onclick="setLang('ja')">日本語</button>
+      <button class="lbtn" id="lbtn-ko" onclick="setLang('ko')">한국어</button>
+    </div>
+    <a href="../" data-i18n="back_home">Home</a>
+  </div>
+</nav>
+
+<main>
+  <!-- 登入:信箱 → 驗證碼(只收會員名單內信箱;名單判定在伺服端) -->
+  <section id="v-login">
+    <h1 data-i18n="login_title">Member sign-in</h1>
+    <p class="sub" data-i18n="login_sub">Sign in with the company email address registered as a ZXBuilder member. We will email you a verification code.</p>
+    <div class="card">
+      <label for="email" data-i18n="email_label">Company email address</label>
+      <div class="row"><input id="email" type="email" autocomplete="email"><button class="btn" id="b-send" data-i18n="send_code">Send code</button></div>
+      <label for="code" data-i18n="code_label">Verification code</label>
+      <div class="row"><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="12"><button class="btn" id="b-verify" data-i18n="verify">Sign in</button></div>
+      <div class="msg" id="m-login"></div>
+    </div>
+  </section>
+
+  <!-- 會員頁:可下載項 · 文件 · 我的下載紀錄 -->
+  <section id="v-member" class="hide">
+    <h1 data-i18n="member_title">Member downloads</h1>
+    <p class="sub"><span data-i18n="signed_in_as">Signed in as</span> <strong id="who"></strong> · <button class="link" id="b-logout" data-i18n="logout">Sign out</button></p>
+    <h2 data-i18n="sec_downloads">Downloads</h2>
+    <div class="card"><ul class="list" id="l-downloads"></ul></div>
+    <h2 data-i18n="sec_docs">Documents</h2>
+    <div class="card"><ul class="list" id="l-docs"></ul></div>
+    <h2 data-i18n="sec_history">My download history</h2>
+    <div class="card"><ul class="list" id="l-history"></ul></div>
+    <div class="msg" id="m-member"></div>
+  </section>
+</main>
+
+<script>
+// 伺服端呼叫一律相對路徑 /api/<名>(Firebase Hosting 轉送到雲端函式;-FABPATH)。
+// ⚠️ 函式名候 E 席定案(MAJOR500 派工 2026-12-08 22:0x);定案後只改這一處。
+const API = {
+  requestCode: '/api/memberRequestCode',   // in: {email, lang}          out: {}
+  verifyCode:  '/api/memberVerifyCode',    // in: {email, code}          out: {credential, email, exp}
+  home:        '/api/memberHome',          // in: {credential}           out: {items:[{id,label,version,kind:'download'|'doc'}], history:[{at,label,version}]}
+  downloadUrl: '/api/memberDownloadUrl'    // in: {credential, itemId}   out: {url, fileName}
+};
+const SKEY = 'zx_member';
+
+const _T = {
+en:{back_home:'Home',login_title:'Member sign-in',login_sub:'Sign in with the company email address registered as a ZXBuilder member. We will email you a verification code.',email_label:'Company email address',send_code:'Send code',code_label:'Verification code',verify:'Sign in',
+ sent:'A verification code has been sent. Please check your inbox.',bad_email:'Please enter a valid email address.',bad_code:'Please enter the verification code.',
+ member_title:'Member downloads',signed_in_as:'Signed in as',logout:'Sign out',sec_downloads:'Downloads',sec_docs:'Documents',sec_history:'My download history',
+ none_open:'No items are currently available.',none_history:'No downloads yet.',download:'Download',open_doc:'Open',
+ e_NOT_REGISTERED:'This email address is not on the member list. Please contact michael.lin@realitymatrixai.com.',e_CODE_EXPIRED:'The code has expired. Please request a new one.',e_CODE_INVALID:'The code is incorrect.',e_ATTEMPTS_EXHAUSTED:'Too many attempts. Please request a new code.',e_SESSION:'Your session has ended. Please sign in again.',e_generic:'The service is temporarily unavailable. Please try again later.'},
+zh:{back_home:'首頁',login_title:'會員登入',login_sub:'請以已登記為 ZXBuilder 會員之公司信箱登入,我們會寄送驗證碼至該信箱。',email_label:'公司信箱',send_code:'寄送驗證碼',code_label:'驗證碼',verify:'登入',
+ sent:'驗證碼已寄出,請至信箱查收。',bad_email:'請輸入正確的信箱。',bad_code:'請輸入驗證碼。',
+ member_title:'會員下載',signed_in_as:'目前登入',logout:'登出',sec_downloads:'可下載項',sec_docs:'文件',sec_history:'我的下載紀錄',
+ none_open:'目前沒有開放項目',none_history:'尚無下載紀錄',download:'下載',open_doc:'開啟',
+ e_NOT_REGISTERED:'此信箱不在會員名單內,請洽 michael.lin@realitymatrixai.com。',e_CODE_EXPIRED:'驗證碼已過期,請重新寄送。',e_CODE_INVALID:'驗證碼不正確。',e_ATTEMPTS_EXHAUSTED:'嘗試次數過多,請重新寄送驗證碼。',e_SESSION:'登入已逾時,請重新登入。',e_generic:'服務暫時無法使用,請稍後再試。'},
+ja:{back_home:'ホーム',login_title:'会員ログイン',login_sub:'ZXBuilder 会員として登録済みの会社メールアドレスでログインしてください。確認コードをメールでお送りします。',email_label:'会社メールアドレス',send_code:'コードを送信',code_label:'確認コード',verify:'ログイン',
+ sent:'確認コードを送信しました。受信トレイをご確認ください。',bad_email:'正しいメールアドレスを入力してください。',bad_code:'確認コードを入力してください。',
+ member_title:'会員ダウンロード',signed_in_as:'ログイン中',logout:'ログアウト',sec_downloads:'ダウンロード',sec_docs:'ドキュメント',sec_history:'ダウンロード履歴',
+ none_open:'現在公開中の項目はありません。',none_history:'ダウンロード履歴はまだありません。',download:'ダウンロード',open_doc:'開く',
+ e_NOT_REGISTERED:'このメールアドレスは会員名簿にありません。michael.lin@realitymatrixai.com までご連絡ください。',e_CODE_EXPIRED:'コードの有効期限が切れました。再送信してください。',e_CODE_INVALID:'コードが正しくありません。',e_ATTEMPTS_EXHAUSTED:'試行回数が上限に達しました。コードを再送信してください。',e_SESSION:'セッションが終了しました。再度ログインしてください。',e_generic:'サービスは一時的に利用できません。しばらくしてから再度お試しください。'},
+ko:{back_home:'홈',login_title:'회원 로그인',login_sub:'ZXBuilder 회원으로 등록된 회사 이메일 주소로 로그인하십시오. 인증 코드를 이메일로 보내 드립니다.',email_label:'회사 이메일 주소',send_code:'코드 보내기',code_label:'인증 코드',verify:'로그인',
+ sent:'인증 코드를 보냈습니다. 받은편지함을 확인하십시오.',bad_email:'올바른 이메일 주소를 입력하십시오.',bad_code:'인증 코드를 입력하십시오.',
+ member_title:'회원 다운로드',signed_in_as:'로그인 계정',logout:'로그아웃',sec_downloads:'다운로드',sec_docs:'문서',sec_history:'내 다운로드 기록',
+ none_open:'현재 공개된 항목이 없습니다.',none_history:'다운로드 기록이 없습니다.',download:'다운로드',open_doc:'열기',
+ e_NOT_REGISTERED:'이 이메일 주소는 회원 명단에 없습니다. michael.lin@realitymatrixai.com 으로 문의하십시오.',e_CODE_EXPIRED:'코드가 만료되었습니다. 다시 요청하십시오.',e_CODE_INVALID:'코드가 올바르지 않습니다.',e_ATTEMPTS_EXHAUSTED:'시도 횟수를 초과했습니다. 코드를 다시 요청하십시오.',e_SESSION:'세션이 만료되었습니다. 다시 로그인하십시오.',e_generic:'서비스를 일시적으로 사용할 수 없습니다. 잠시 후 다시 시도하십시오.'}
+};
+let LANG = 'en';
+const $ = (id) => document.getElementById(id);
+const t = (k) => (_T[LANG] && _T[LANG][k]) || _T.en[k] || k;
+
+function setLang(lang){
+  if(!_T[lang]) return; LANG = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('.lbtn').forEach(b => b.classList.remove('active'));
+  const ab = $('lbtn-'+lang); if(ab) ab.classList.add('active');
+  localStorage.setItem('zg_lang', lang);   // 與首頁同一鍵,兩頁語言一致
+  document.documentElement.lang = lang==='zh'?'zh-TW':lang;
+  if(!$('v-member').classList.contains('hide')) loadHome();
+}
+
+// 雲端函式呼叫協定(Firebase callable):POST {data} → {result} 或 {error:{status,message,details}}
+async function call(url, data){
+  let r, j;
+  try { r = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({data})}); j = await r.json(); }
+  catch(_) { throw {reason:'generic'}; }
+  if (j && j.error) throw {reason:(j.error.details && j.error.details.reason) || j.error.message || 'generic'};
+  if (!r.ok || !j || !('result' in j)) throw {reason:'generic'};
+  return j.result;
+}
+const errText = (e) => _T.en['e_'+e.reason] ? t('e_'+e.reason) : t('e_generic') + ' (' + String(e.reason||'').replace(/[^A-Z0-9_]/gi,'') + ')';
+function say(id, text, ok){ const m=$(id); m.textContent=text||''; m.className='msg'+(text?(ok?' ok':' err'):''); }
+const session = () => { try { return JSON.parse(sessionStorage.getItem(SKEY)||'null'); } catch(_) { return null; } };
+
+$('b-send').onclick = async () => {
+  const email = $('email').value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return say('m-login', t('bad_email'));
+  $('b-send').disabled = true;
+  try { await call(API.requestCode, {email, lang:LANG}); say('m-login', t('sent'), true); }
+  catch(e) { say('m-login', errText(e)); }
+  finally { $('b-send').disabled = false; }
+};
+
+$('b-verify').onclick = async () => {
+  const email = $('email').value.trim(), code = $('code').value.trim();
+  if(!email) return say('m-login', t('bad_email'));
+  if(!code) return say('m-login', t('bad_code'));
+  $('b-verify').disabled = true;
+  try {
+    const r = await call(API.verifyCode, {email, code});
+    sessionStorage.setItem(SKEY, JSON.stringify({credential:r.credential, email:r.email||email}));
+    say('m-login', ''); show();
+  } catch(e) { say('m-login', errText(e)); }
+  finally { $('b-verify').disabled = false; }
+};
+
+$('b-logout').onclick = () => { sessionStorage.removeItem(SKEY); show(); };
+
+function show(){
+  const s = session();
+  $('v-login').classList.toggle('hide', !!s);
+  $('v-member').classList.toggle('hide', !s);
+  if(s){ $('who').textContent = s.email; loadHome(); }
+}
+
+function li(main, meta, btnText, onClick){
+  const el = document.createElement('li');
+  const left = document.createElement('div'); left.textContent = main;
+  if(meta){ const m=document.createElement('div'); m.className='meta'; m.textContent=meta; left.appendChild(m); }
+  el.appendChild(left);
+  if(btnText){ const b=document.createElement('button'); b.className='btn'; b.textContent=btnText; b.onclick=onClick; el.appendChild(b); }
+  return el;
+}
+function fill(ul, rows, emptyKey){
+  ul.replaceChildren();
+  if(!rows.length){ const e=document.createElement('li'); e.className='empty'; e.textContent=t(emptyKey); ul.appendChild(e); return; }
+  rows.forEach(r => ul.appendChild(r));
+}
+
+async function loadHome(){
+  const s = session(); if(!s) return;
+  say('m-member', '');
+  try {
+    const r = await call(API.home, {credential:s.credential});
+    const items = Array.isArray(r.items) ? r.items : [], hist = Array.isArray(r.history) ? r.history : [];
+    const mk = (it, key) => li(it.label, it.version || '', t(key), () => getFile(it.id));
+    fill($('l-downloads'), items.filter(i => i.kind !== 'doc').map(i => mk(i,'download')), 'none_open');
+    fill($('l-docs'),      items.filter(i => i.kind === 'doc').map(i => mk(i,'open_doc')), 'none_open');
+    fill($('l-history'),   hist.map(h => li(h.label + (h.version ? ' · '+h.version : ''), h.at ? new Date(h.at).toLocaleString(document.documentElement.lang) : '')), 'none_history');
+  } catch(e) { sessionExpired(e) || say('m-member', errText(e)); }
+}
+
+async function getFile(itemId){
+  const s = session(); if(!s) return show();
+  try { const r = await call(API.downloadUrl, {credential:s.credential, itemId}); location.href = r.url; setTimeout(loadHome, 3000); }
+  catch(e) { sessionExpired(e) || say('m-member', errText(e)); }
+}
+
+// 憑據失效(伺服端回 SESSION / UNAUTHENTICATED)⇒ 回登入頁
+function sessionExpired(e){
+  if(e.reason !== 'SESSION' && e.reason !== 'UNAUTHENTICATED') return false;
+  sessionStorage.removeItem(SKEY); show(); say('m-login', t('e_SESSION')); return true;
+}
+
+(function(){
+  const s = localStorage.getItem('zg_lang'), n = navigator.language || '';
+  setLang(s || (n.startsWith('zh')?'zh':n.startsWith('ja')?'ja':n.startsWith('ko')?'ko':'en'));
+  show();
+})();
+</script>
+</body>
+</html>
