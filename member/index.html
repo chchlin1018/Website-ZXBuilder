@@ -50,7 +50,7 @@ ul.list li:last-child{border-bottom:0}.meta{color:var(--dm);font-size:.8rem}
   <!-- 登入:信箱 → 驗證碼(只收會員名單內信箱;名單判定在伺服端) -->
   <section id="v-login">
     <h1 data-i18n="login_title">Member sign-in</h1>
-    <p class="sub" data-i18n="login_sub">Sign in with the company email address registered as a ZXBuilder member. We will email you a verification code.</p>
+    <p class="sub" data-i18n="login_sub">Enter your company email address and select Send code. A 6-digit verification code is sent only to email addresses that we have enabled for member sign-in.</p>
     <div class="card">
       <label for="email" data-i18n="email_label">Company email address</label>
       <div class="row"><input id="email" type="email" autocomplete="email"><button class="btn" id="b-send" data-i18n="send_code">Send code</button></div>
@@ -64,7 +64,7 @@ ul.list li:last-child{border-bottom:0}.meta{color:var(--dm);font-size:.8rem}
   <section id="v-member" class="hide">
     <h1 data-i18n="member_title">Member downloads</h1>
     <p class="sub"><span data-i18n="signed_in_as">Signed in as</span> <strong id="who"></strong> · <button class="link" id="b-logout" data-i18n="logout">Sign out</button></p>
-    <h2 data-i18n="sec_downloads">Downloads</h2>
+    <h2 data-i18n="sec_downloads">Installers available to you</h2>
     <div class="card"><ul class="list" id="l-downloads"></ul></div>
     <h2 data-i18n="sec_docs">Documents</h2>
     <div class="card"><ul class="list" id="l-docs"></ul></div>
@@ -87,27 +87,13 @@ const API = {
 const LOCALE = {en:'en', zh:'zh-TW', ja:'ja', ko:'ko'};
 const SKEY = 'zx_member';
 
+// 會員頁字面 = RM 核定字面卷 R-02 – R-32(02-CPO/APPROVED-r8-customer-screen-text-final-rev2-rm421uitext7-20261210.md · sha256 前八 24aee99d)逐字;{contact_email} 已代入。
+// R-33 依主席裁定不新增;R-34 須待會員頁存下帳號憑據檔才可上畫面,本版不加。e_NOT_REGISTERED 已刪:會員頁收到該結果一律顯示 R-19(e_generic),不附代號(R-10 / R-19)。
 const _T = {
-en:{e_TOO_FREQUENT:'Too many requests. Please wait a moment and try again.',e_FREE_EMAIL:'Please use your company email address.',e_FILE_NOT_AVAILABLE:'This file is not available now.',until:'available until',back_home:'Home',login_title:'Member sign-in',login_sub:'Sign in with the company email address registered as a ZXBuilder member. We will email you a verification code.',email_label:'Company email address',send_code:'Send code',code_label:'Verification code',verify:'Sign in',
- sent:'A verification code has been sent. Please check your inbox.',bad_email:'Please enter a valid email address.',bad_code:'Please enter the verification code.',
- member_title:'Member downloads',signed_in_as:'Signed in as',logout:'Sign out',sec_downloads:'Downloads',sec_docs:'Documents',sec_history:'My download history',
- none_open:'No items are currently available.',none_history:'No downloads yet.',download:'Download',open_doc:'Open',
- e_NOT_REGISTERED:'This email address is not on the member list. Please contact michael.lin@realitymatrixai.com.',e_CODE_EXPIRED:'The code has expired. Please request a new one.',e_CODE_WRONG:'The code is incorrect.',e_ATTEMPTS_EXHAUSTED:'Too many attempts. Please request a new code.',e_SESSION:'Your session has ended. Please sign in again.',e_generic:'The service is temporarily unavailable. Please try again later.'},
-zh:{e_TOO_FREQUENT:'請求過於頻繁,請稍候再試。',e_FREE_EMAIL:'請使用公司信箱。',e_FILE_NOT_AVAILABLE:'此檔目前不開放下載。',until:'開放至',back_home:'首頁',login_title:'會員登入',login_sub:'請以已登記為 ZXBuilder 會員之公司信箱登入,我們會寄送驗證碼至該信箱。',email_label:'公司信箱',send_code:'寄送驗證碼',code_label:'驗證碼',verify:'登入',
- sent:'驗證碼已寄出,請至信箱查收。',bad_email:'請輸入正確的信箱。',bad_code:'請輸入驗證碼。',
- member_title:'會員下載',signed_in_as:'目前登入',logout:'登出',sec_downloads:'可下載項',sec_docs:'文件',sec_history:'我的下載紀錄',
- none_open:'目前沒有開放項目',none_history:'尚無下載紀錄',download:'下載',open_doc:'開啟',
- e_NOT_REGISTERED:'此信箱不在會員名單內,請洽 michael.lin@realitymatrixai.com。',e_CODE_EXPIRED:'驗證碼已過期,請重新寄送。',e_CODE_WRONG:'驗證碼不正確。',e_ATTEMPTS_EXHAUSTED:'嘗試次數過多,請重新寄送驗證碼。',e_SESSION:'登入已逾時,請重新登入。',e_generic:'服務暫時無法使用,請稍後再試。'},
-ja:{e_TOO_FREQUENT:'リクエストが多すぎます。しばらくしてから再度お試しください。',e_FREE_EMAIL:'会社のメールアドレスをご使用ください。',e_FILE_NOT_AVAILABLE:'このファイルは現在ダウンロードできません。',until:'公開期限',back_home:'ホーム',login_title:'会員ログイン',login_sub:'ZXBuilder 会員として登録済みの会社メールアドレスでログインしてください。確認コードをメールでお送りします。',email_label:'会社メールアドレス',send_code:'コードを送信',code_label:'確認コード',verify:'ログイン',
- sent:'確認コードを送信しました。受信トレイをご確認ください。',bad_email:'正しいメールアドレスを入力してください。',bad_code:'確認コードを入力してください。',
- member_title:'会員ダウンロード',signed_in_as:'ログイン中',logout:'ログアウト',sec_downloads:'ダウンロード',sec_docs:'ドキュメント',sec_history:'ダウンロード履歴',
- none_open:'現在公開中の項目はありません。',none_history:'ダウンロード履歴はまだありません。',download:'ダウンロード',open_doc:'開く',
- e_NOT_REGISTERED:'このメールアドレスは会員名簿にありません。michael.lin@realitymatrixai.com までご連絡ください。',e_CODE_EXPIRED:'コードの有効期限が切れました。再送信してください。',e_CODE_WRONG:'コードが正しくありません。',e_ATTEMPTS_EXHAUSTED:'試行回数が上限に達しました。コードを再送信してください。',e_SESSION:'セッションが終了しました。再度ログインしてください。',e_generic:'サービスは一時的に利用できません。しばらくしてから再度お試しください。'},
-ko:{e_TOO_FREQUENT:'요청이 너무 많습니다. 잠시 후 다시 시도하십시오.',e_FREE_EMAIL:'회사 이메일 주소를 사용하십시오.',e_FILE_NOT_AVAILABLE:'이 파일은 현재 다운로드할 수 없습니다.',until:'공개 기한',back_home:'홈',login_title:'회원 로그인',login_sub:'ZXBuilder 회원으로 등록된 회사 이메일 주소로 로그인하십시오. 인증 코드를 이메일로 보내 드립니다.',email_label:'회사 이메일 주소',send_code:'코드 보내기',code_label:'인증 코드',verify:'로그인',
- sent:'인증 코드를 보냈습니다. 받은편지함을 확인하십시오.',bad_email:'올바른 이메일 주소를 입력하십시오.',bad_code:'인증 코드를 입력하십시오.',
- member_title:'회원 다운로드',signed_in_as:'로그인 계정',logout:'로그아웃',sec_downloads:'다운로드',sec_docs:'문서',sec_history:'내 다운로드 기록',
- none_open:'현재 공개된 항목이 없습니다.',none_history:'다운로드 기록이 없습니다.',download:'다운로드',open_doc:'열기',
- e_NOT_REGISTERED:'이 이메일 주소는 회원 명단에 없습니다. michael.lin@realitymatrixai.com 으로 문의하십시오.',e_CODE_EXPIRED:'코드가 만료되었습니다. 다시 요청하십시오.',e_CODE_WRONG:'코드가 올바르지 않습니다.',e_ATTEMPTS_EXHAUSTED:'시도 횟수를 초과했습니다. 코드를 다시 요청하십시오.',e_SESSION:'세션이 만료되었습니다. 다시 로그인하십시오.',e_generic:'서비스를 일시적으로 사용할 수 없습니다. 잠시 후 다시 시도하십시오.'}
+en:{back_home:'Home',page_title:'ZXBuilder — Member',login_title:'Member sign-in',login_sub:'Enter your company email address and select Send code. A 6-digit verification code is sent only to email addresses that we have enabled for member sign-in.',email_label:'Company email address',send_code:'Send code',code_label:'Verification code',verify:'Sign in',sent:'If this email address is enabled for member sign-in, we have sent a verification code to it. Please check your inbox and enter the 6-digit code here within 10 minutes. If no email arrives, please check that the address is entered correctly, or contact michael.lin@realitymatrixai.com.',bad_email:'Please enter a valid company email address.',bad_code:'Please enter the 6-digit verification code.',e_FREE_EMAIL:'Please use your company email address. Free or temporary email services (such as Gmail, Yahoo, Hotmail) cannot be used.',e_TOO_FREQUENT:'Too many requests. Please wait a while, then try again.',e_CODE_WRONG:'The code is incorrect. Please check it and try again. If you received more than one email, use the code in the most recent one.',e_CODE_EXPIRED:'This verification code is no longer valid. Please select Send code to get a new one.',e_ATTEMPTS_EXHAUSTED:'Too many incorrect attempts. This code is no longer valid. Please request a new one.',e_SESSION:'Your sign-in session has ended. Please sign in again.',e_generic:'The service is temporarily unavailable. Please try again later. If the problem continues, please contact michael.lin@realitymatrixai.com.',member_title:'Member downloads',signed_in_as:'Signed in as',logout:'Sign out',sec_downloads:'Installers available to you',sec_docs:'Documents',sec_history:'My download history',download:'Download',open_doc:'Download',until:'Available until',none_open:'There are no installers available to you at the moment. If you need a download, please contact michael.lin@realitymatrixai.com.',none_docs:'There are no documents available at the moment.',none_history:'No downloads yet.',e_FILE_NOT_AVAILABLE:'This file is not available for download right now (the download period may have ended). Please refresh the page. If you need the download, please contact michael.lin@realitymatrixai.com.'},
+zh:{back_home:'首頁',page_title:'ZXBuilder — 會員',login_title:'會員登入',login_sub:'請輸入您的公司電子郵件,然後按「寄送驗證碼」。只有已由本公司開通會員登入的電子郵件,才會收到 6 位數的驗證碼。',email_label:'公司電子郵件',send_code:'寄送驗證碼',code_label:'驗證碼',verify:'登入',sent:'如果這個電子郵件已開通會員登入,我們已把驗證碼寄過去。請查看信件,並在 10 分鐘內於這裡輸入 6 位數的驗證碼。沒有收到信時,請確認電子郵件有沒有輸入錯誤,或來信 michael.lin@realitymatrixai.com。',bad_email:'請輸入正確的公司電子郵件地址。',bad_code:'請輸入 6 位數字的驗證碼。',e_FREE_EMAIL:'請使用公司電子郵件。免費或臨時信箱(如 Gmail、Yahoo、Hotmail)無法使用。',e_TOO_FREQUENT:'操作太頻繁,請稍後再試。',e_CODE_WRONG:'驗證碼不正確,請確認後再輸入一次。如果您收到不只一封驗證信,請使用最新一封裡的驗證碼。',e_CODE_EXPIRED:'這組驗證碼已失效,請按「寄送驗證碼」重新取得。',e_ATTEMPTS_EXHAUSTED:'錯誤次數過多,此驗證碼已失效,請重新寄送驗證碼。',e_SESSION:'登入已失效,請重新登入。',e_generic:'服務暫時無法使用,請稍後再試。若持續發生,請來信 michael.lin@realitymatrixai.com。',member_title:'會員下載',signed_in_as:'登入帳號:',logout:'登出',sec_downloads:'可下載的安裝檔',sec_docs:'文件',sec_history:'我的下載紀錄',download:'下載',open_doc:'下載',until:'下載期限',none_open:'目前沒有開放給您下載的安裝檔。如需下載,請來信 michael.lin@realitymatrixai.com。',none_docs:'目前沒有開放的文件。',none_history:'尚無下載紀錄。',e_FILE_NOT_AVAILABLE:'這個檔案目前沒有開放下載(開放時間可能已過)。請重新整理頁面;如需下載,請來信 michael.lin@realitymatrixai.com。'},
+ja:{back_home:'ホーム',page_title:'ZXBuilder — 会員',login_title:'会員ログイン',login_sub:'会社のメールアドレスを入力し、「確認コードを送信」を押してください。6 桁の確認コードは、当社が会員ログインを有効にしたメールアドレスにのみ送信されます。',email_label:'会社のメールアドレス',send_code:'確認コードを送信',code_label:'確認コード',verify:'ログイン',sent:'このメールアドレスで会員ログインが有効になっている場合、確認コードを送信しました。メールをご確認のうえ、10 分以内に 6 桁の確認コードをここに入力してください。メールが届かない場合は、メールアドレスに誤りがないかご確認いただくか、michael.lin@realitymatrixai.com までお問い合わせください。',bad_email:'正しい会社のメールアドレスを入力してください。',bad_code:'6 桁の数字の確認コードを入力してください。',e_FREE_EMAIL:'会社のメールアドレスをご使用ください。無料・使い捨てのメール(Gmail、Yahoo、Hotmail など)はご利用いただけません。',e_TOO_FREQUENT:'操作が多すぎます。しばらくしてからもう一度お試しください。',e_CODE_WRONG:'確認コードが正しくありません。ご確認のうえ、もう一度入力してください。メールが複数届いている場合は、最新のメールに記載のコードをご使用ください。',e_CODE_EXPIRED:'この確認コードは無効になりました。「確認コードを送信」を押して、新しいコードを取得してください。',e_ATTEMPTS_EXHAUSTED:'誤りが多すぎるため、この確認コードは無効になりました。確認コードを再送信してください。',e_SESSION:'ログインが無効になりました。もう一度ログインしてください。',e_generic:'サービスを一時的にご利用いただけません。しばらくしてからもう一度お試しください。解決しない場合は、michael.lin@realitymatrixai.com までお問い合わせください。',member_title:'会員ダウンロード',signed_in_as:'ログイン中:',logout:'ログアウト',sec_downloads:'ダウンロードできるインストーラー',sec_docs:'ドキュメント',sec_history:'ダウンロード履歴',download:'ダウンロード',open_doc:'ダウンロード',until:'ダウンロード期限',none_open:'現在、ダウンロードできるインストーラーはありません。ダウンロードが必要な場合は、michael.lin@realitymatrixai.com までお問い合わせください。',none_docs:'現在、ご利用いただけるドキュメントはありません。',none_history:'ダウンロード履歴はまだありません。',e_FILE_NOT_AVAILABLE:'このファイルは現在ダウンロードできません(ダウンロード期限が過ぎた可能性があります)。ページを再読み込みしてください。ダウンロードが必要な場合は、michael.lin@realitymatrixai.com までお問い合わせください。'},
+ko:{back_home:'홈',page_title:'ZXBuilder — 회원',login_title:'회원 로그인',login_sub:'회사 이메일 주소를 입력한 후 「확인 코드 보내기」를 눌러 주십시오. 6자리 확인 코드는 당사가 회원 로그인을 허용한 이메일 주소로만 발송됩니다.',email_label:'회사 이메일 주소',send_code:'확인 코드 보내기',code_label:'확인 코드',verify:'로그인',sent:'이 이메일 주소에 회원 로그인이 허용되어 있으면 확인 코드를 보냈습니다. 메일을 확인하고 10분 이내에 6자리 확인 코드를 여기에 입력해 주십시오. 메일이 오지 않으면 이메일 주소를 올바르게 입력했는지 확인하거나 michael.lin@realitymatrixai.com(으)로 문의해 주십시오.',bad_email:'올바른 회사 이메일 주소를 입력해 주십시오.',bad_code:'6자리 숫자로 된 확인 코드를 입력해 주십시오.',e_FREE_EMAIL:'회사 이메일 주소를 사용해 주십시오. 무료 또는 임시 이메일(Gmail, Yahoo, Hotmail 등)은 사용할 수 없습니다.',e_TOO_FREQUENT:'요청이 너무 많습니다. 잠시 후 다시 시도해 주십시오.',e_CODE_WRONG:'확인 코드가 올바르지 않습니다. 확인하신 후 다시 입력해 주십시오. 메일을 여러 통 받으신 경우 가장 최근 메일의 코드를 사용해 주십시오.',e_CODE_EXPIRED:'이 확인 코드는 더 이상 유효하지 않습니다. 「확인 코드 보내기」를 눌러 새 코드를 받아 주십시오.',e_ATTEMPTS_EXHAUSTED:'잘못 입력한 횟수가 너무 많아 이 확인 코드는 더 이상 유효하지 않습니다. 새 확인 코드를 다시 받아 주십시오.',e_SESSION:'로그인이 더 이상 유효하지 않습니다. 다시 로그인해 주십시오.',e_generic:'서비스를 일시적으로 사용할 수 없습니다. 잠시 후 다시 시도해 주십시오. 문제가 계속되면 michael.lin@realitymatrixai.com(으)로 문의해 주십시오.',member_title:'회원 다운로드',signed_in_as:'로그인 계정:',logout:'로그아웃',sec_downloads:'다운로드할 수 있는 설치 파일',sec_docs:'문서',sec_history:'내 다운로드 기록',download:'다운로드',open_doc:'다운로드',until:'다운로드 기한',none_open:'현재 다운로드할 수 있는 설치 파일이 없습니다. 다운로드가 필요하면 michael.lin@realitymatrixai.com(으)로 문의해 주십시오.',none_docs:'현재 이용할 수 있는 문서가 없습니다.',none_history:'다운로드 기록이 아직 없습니다.',e_FILE_NOT_AVAILABLE:'이 파일은 현재 다운로드할 수 없습니다(다운로드 기한이 지났을 수 있습니다). 페이지를 새로 고쳐 주십시오. 다운로드가 필요하면 michael.lin@realitymatrixai.com(으)로 문의해 주십시오.'}
 };
 let LANG = 'en';
 const $ = (id) => document.getElementById(id);
@@ -120,6 +106,7 @@ function setLang(lang){
   const ab = $('lbtn-'+lang); if(ab) ab.classList.add('active');
   localStorage.setItem('zg_lang', lang);   // 與首頁同一鍵,兩頁語言一致
   document.documentElement.lang = lang==='zh'?'zh-TW':lang;
+  document.title = t('page_title');   // R-03 隨語言
   if(!$('v-member').classList.contains('hide')) loadHome();
 }
 
@@ -132,7 +119,7 @@ async function call(url, data){
   if (!r.ok || !j || !('result' in j)) throw {reason:'generic'};
   return j.result;
 }
-const errText = (e) => _T.en['e_'+e.reason] ? t('e_'+e.reason) : t('e_generic') + ' (' + String(e.reason||'').replace(/[^A-Z0-9_]/gi,'') + ')';
+const errText = (e) => _T.en['e_'+e.reason] ? t('e_'+e.reason) : t('e_generic');   // R-19:不附原因代號;NOT_REGISTERED 亦落此句(R-10)
 function say(id, text, ok){ const m=$(id); m.textContent=text||''; m.className='msg'+(text?(ok?' ok':' err'):''); }
 const session = () => { try { return JSON.parse(sessionStorage.getItem(SKEY)||'null'); } catch(_) { return null; } };
 
@@ -191,7 +178,7 @@ async function loadHome(){
     const when = (s) => s ? new Date(s).toLocaleString(document.documentElement.lang) : '';
     const mk = (f, key) => li(f.fileName, [f.version, f.lane, f.availableUntil ? t('until')+' '+when(f.availableUntil) : ''].filter(Boolean).join(' · '), t(key), () => getFile(f.fileId));
     fill($('l-downloads'), files.filter(f => f.kind !== 'doc').map(f => mk(f,'download')), 'none_open');
-    fill($('l-docs'),      files.filter(f => f.kind === 'doc').map(f => mk(f,'open_doc')), 'none_open');
+    fill($('l-docs'),      files.filter(f => f.kind === 'doc').map(f => mk(f,'open_doc')), 'none_docs');   // R-30(與 R-29 分鍵)
     fill($('l-history'),   hist.map(h => li((name[h.fileId] || h.fileId) + (h.version ? ' · '+h.version : ''), when(h.at))), 'none_history');
   } catch(e) { sessionExpired(e) || say('m-member', errText(e)); }
 }
