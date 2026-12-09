@@ -1,0 +1,89 @@
+# 5811-r8 -FABPATH · 官網部署到 Firebase Hosting(含限時下載檔 /d/<path>/<asset>)
+# 設計稿:外掛庫 0424/DESIGN-5811-r8-FABPATH-timed-download-on-firebase-hosting-h4-287-4660599e-20261209-0800.md §2 · §4
+# 每次都重建整站:官網庫 main 之內容 + 此刻開放中之下載檔(Firestore dl_grants);過了迄時之檔不放 ⇒ 新版上線即移除。
+#
+# ⛔ 啟用前什麼都不做:須於官網庫 Settings → Variables 設 HOSTING_DEPLOY_ENABLED=true(Michael 12/12 一次性設定時)。
+# 需之設定(皆 Michael 一次性;本檔不含任何金鑰):
+#   vars.GCP_WIF_PROVIDER   免金鑰換身分之提供者全名(projects/<號>/locations/global/workloadIdentityPools/<池>/providers/<名>)
+#   vars.GCP_DEPLOY_SA      部署用服務帳號(角色:Firebase Hosting 管理 · Firestore 讀)
+#   vars.FIREBASE_PROJECT   預設 reality-dev-center
+#   vars.HOSTING_CHANNEL    預設 test(預覽頻道);正式站切換後設 live
+#   vars.DIST_REPO          放安裝檔之私有庫(owner/name)
+#   secrets.DIST_READ_TOKEN 私有庫 Contents 唯讀之細粒度權杖(B)
+name: Deploy to Firebase Hosting
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "*/15 * * * *"
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: site-deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: vars.HOSTING_DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PROJECT: ${{ vars.FIREBASE_PROJECT || 'reality-dev-center' }}
+      CHANNEL: ${{ vars.HOSTING_CHANNEL || 'test' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SA }}
+      - name: Install pinned tools
+        run: npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/tools" firebase-admin@12.7.0 firebase-tools@15.38.1
+      - id: links
+        name: Select open download links (Firestore)
+        env:
+          NODE_PATH: ${{ runner.temp }}/tools/node_modules
+        run: |
+          node .github/scripts/live-links.cjs "$RUNNER_TEMP/links.tsv" --project "$PROJECT" | tee "$RUNNER_TEMP/links.log"
+          tail -n 1 "$RUNNER_TEMP/links.log" | tr ' ' '\n' >> "$GITHUB_OUTPUT"
+      - name: Skip quiet schedule runs
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ steps.links.outputs.live }}" = "0" ] && [ "${{ steps.links.outputs.recent }}" = "0" ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"; echo "schedule: nothing open or recently closed -- no deploy"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Stage site and place files
+        if: steps.gate.outputs.run == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.DIST_READ_TOKEN }}
+          DIST_REPO: ${{ vars.DIST_REPO }}
+        run: |
+          set -euo pipefail
+          rsync -a --exclude .git --exclude .github --exclude CNAME --exclude README.md \
+            --exclude firebase.json --exclude .firebaserc --exclude _site ./ _site/
+          test -f _site/index.html
+          while IFS=$'\t' read -r p tag asset sha; do
+            [ -n "$p" ] || continue
+            mkdir -p "_site/d/$p"
+            gh release download "$tag" -R "$DIST_REPO" -p "$asset" -D "_site/d/$p"
+            echo "$sha  _site/d/$p/$asset" | sha256sum -c --quiet
+            echo "placed path8=$(printf %s "$p" | sha256sum | cut -c1-8) asset=$asset"
+          done < "$RUNNER_TEMP/links.tsv"
+          echo "staged files=$(find _site -type f | wc -l)"
+      - name: Deploy
+        if: steps.gate.outputs.run == 'true'
+        env:
+          FIREBASE_CLI: ${{ runner.temp }}/tools/node_modules/.bin/firebase
+        run: |
+          set -euo pipefail
+          if [ "$CHANNEL" = "live" ]; then
+            "$FIREBASE_CLI" deploy --only hosting --project "$PROJECT" --non-interactive
+          else
+            "$FIREBASE_CLI" hosting:channel:deploy "$CHANNEL" --expires 7d --project "$PROJECT" --non-interactive
+          fi

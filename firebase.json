@@ -1,0 +1,42 @@
+{
+  "//": "5811-r8 -FABPATH · 官網庫之 Firebase Hosting 設定(部署工作 .github/workflows/deploy-hosting.yml 用)。rewrites 自外掛庫 firebase/firebase.json hosting 段照搬,兩處須同改。public = 部署工作暫存之 _site(含 d/<path>/<asset> 限時下載檔)。",
+  "hosting": {
+    "public": "_site",
+    "ignore": [
+      "**/.*",
+      "**/node_modules/**",
+      "CNAME",
+      "README.md"
+    ],
+    "rewrites": [
+      {
+        "source": "/api/memberRequestCode",
+        "function": {
+          "functionId": "memberRequestCode",
+          "region": "asia-east1"
+        }
+      },
+      {
+        "source": "/api/memberVerifyCode",
+        "function": {
+          "functionId": "memberVerifyCode",
+          "region": "asia-east1"
+        }
+      },
+      {
+        "source": "/api/memberHome",
+        "function": {
+          "functionId": "memberHome",
+          "region": "asia-east1"
+        }
+      },
+      {
+        "source": "/api/memberDownloadUrl",
+        "function": {
+          "functionId": "memberDownloadUrl",
+          "region": "asia-east1"
+        }
+      }
+    ]
+  }
+}
