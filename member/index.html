@@ -47,7 +47,6 @@ ul.list li:last-child{border-bottom:0}.meta{color:var(--dm);font-size:.8rem}
 </nav>
 
 <main>
-  <!-- 登入:信箱 → 驗證碼(只收會員名單內信箱;名單判定在伺服端) -->
   <section id="v-login">
     <h1 data-i18n="login_title">Member sign-in</h1>
     <p class="sub" data-i18n="login_sub">Enter your company email address and select Send code. A 6-digit verification code is sent only to email addresses that we have enabled for member sign-in.</p>
@@ -75,9 +74,6 @@ ul.list li:last-child{border-bottom:0}.meta{color:var(--dm);font-size:.8rem}
 </main>
 
 <script>
-// 伺服端呼叫一律相對路徑 /api/<名>(Firebase Hosting 轉送到雲端函式;-FABPATH)。
-// ⚠️ 函式名候 E 席定案(MAJOR500 派工 2026-12-08 22:0x);定案後只改這一處。
-// 實名與欄位 = E 席 c8ea17353f(dlgate/core.js:validate · listMyDownloads · getDownloadUrl);每呼叫另帶 purpose / locale / clientRequestId(見 call())。
 const API = {
   requestCode: '/api/memberRequestCode',   // in: {email}                out: {sent}
   verifyCode:  '/api/memberVerifyCode',    // in: {email, code}          out: {credential, registrationId, expiresAt, scope}
@@ -87,8 +83,6 @@ const API = {
 const LOCALE = {en:'en', zh:'zh-TW', ja:'ja', ko:'ko'};
 const SKEY = 'zx_member';
 
-// 會員頁字面 = RM 核定字面卷 R-02 – R-32(02-CPO/APPROVED-r8-customer-screen-text-final-rev2-rm421uitext7-20261210.md · sha256 前八 24aee99d)逐字;{contact_email} 已代入。
-// R-33 依主席裁定不新增;R-34 須待會員頁存下帳號憑據檔才可上畫面,本版不加。e_NOT_REGISTERED 已刪:會員頁收到該結果一律顯示 R-19(e_generic),不附代號(R-10 / R-19)。
 const _T = {
 en:{back_home:'Home',page_title:'ZXBuilder — Member',login_title:'Member sign-in',login_sub:'Enter your company email address and select Send code. A 6-digit verification code is sent only to email addresses that we have enabled for member sign-in.',email_label:'Company email address',send_code:'Send code',code_label:'Verification code',verify:'Sign in',sent:'If this email address is enabled for member sign-in, we have sent a verification code to it. Please check your inbox and enter the 6-digit code here within 10 minutes. If no email arrives, please check that the address is entered correctly, or contact michael.lin@realitymatrixai.com.',bad_email:'Please enter a valid company email address.',bad_code:'Please enter the 6-digit verification code.',e_FREE_EMAIL:'Please use your company email address. Free or temporary email services (such as Gmail, Yahoo, Hotmail) cannot be used.',e_TOO_FREQUENT:'Too many requests. Please wait a while, then try again.',e_CODE_WRONG:'The code is incorrect. Please check it and try again. If you received more than one email, use the code in the most recent one.',e_CODE_EXPIRED:'This verification code is no longer valid. Please select Send code to get a new one.',e_ATTEMPTS_EXHAUSTED:'Too many incorrect attempts. This code is no longer valid. Please request a new one.',e_SESSION:'Your sign-in session has ended. Please sign in again.',e_generic:'The service is temporarily unavailable. Please try again later. If the problem continues, please contact michael.lin@realitymatrixai.com.',member_title:'Member downloads',signed_in_as:'Signed in as',logout:'Sign out',sec_downloads:'Installers available to you',sec_docs:'Documents',sec_history:'My download history',download:'Download',open_doc:'Download',until:'Available until',none_open:'There are no installers available to you at the moment. If you need a download, please contact michael.lin@realitymatrixai.com.',none_docs:'There are no documents available at the moment.',none_history:'No downloads yet.',e_FILE_NOT_AVAILABLE:'This file is not available for download right now (the download period may have ended). Please refresh the page. If you need the download, please contact michael.lin@realitymatrixai.com.'},
 zh:{back_home:'首頁',page_title:'ZXBuilder — 會員',login_title:'會員登入',login_sub:'請輸入您的公司電子郵件,然後按「寄送驗證碼」。只有已由本公司開通會員登入的電子郵件,才會收到 6 位數的驗證碼。',email_label:'公司電子郵件',send_code:'寄送驗證碼',code_label:'驗證碼',verify:'登入',sent:'如果這個電子郵件已開通會員登入,我們已把驗證碼寄過去。請查看信件,並在 10 分鐘內於這裡輸入 6 位數的驗證碼。沒有收到信時,請確認電子郵件有沒有輸入錯誤,或來信 michael.lin@realitymatrixai.com。',bad_email:'請輸入正確的公司電子郵件地址。',bad_code:'請輸入 6 位數字的驗證碼。',e_FREE_EMAIL:'請使用公司電子郵件。免費或臨時信箱(如 Gmail、Yahoo、Hotmail)無法使用。',e_TOO_FREQUENT:'操作太頻繁,請稍後再試。',e_CODE_WRONG:'驗證碼不正確,請確認後再輸入一次。如果您收到不只一封驗證信,請使用最新一封裡的驗證碼。',e_CODE_EXPIRED:'這組驗證碼已失效,請按「寄送驗證碼」重新取得。',e_ATTEMPTS_EXHAUSTED:'錯誤次數過多,此驗證碼已失效,請重新寄送驗證碼。',e_SESSION:'登入已失效,請重新登入。',e_generic:'服務暫時無法使用,請稍後再試。若持續發生,請來信 michael.lin@realitymatrixai.com。',member_title:'會員下載',signed_in_as:'登入帳號:',logout:'登出',sec_downloads:'可下載的安裝檔',sec_docs:'文件',sec_history:'我的下載紀錄',download:'下載',open_doc:'下載',until:'下載期限',none_open:'目前沒有開放給您下載的安裝檔。如需下載,請來信 michael.lin@realitymatrixai.com。',none_docs:'目前沒有開放的文件。',none_history:'尚無下載紀錄。',e_FILE_NOT_AVAILABLE:'這個檔案目前沒有開放下載(開放時間可能已過)。請重新整理頁面;如需下載,請來信 michael.lin@realitymatrixai.com。'},
@@ -106,7 +100,7 @@ function setLang(lang){
   const ab = $('lbtn-'+lang); if(ab) ab.classList.add('active');
   localStorage.setItem('zg_lang', lang);   // 與首頁同一鍵,兩頁語言一致
   document.documentElement.lang = lang==='zh'?'zh-TW':lang;
-  document.title = t('page_title');   // R-03 隨語言
+  document.title = t('page_title');
   if(!$('v-member').classList.contains('hide')) loadHome();
 }
 
@@ -119,7 +113,7 @@ async function call(url, data){
   if (!r.ok || !j || !('result' in j)) throw {reason:'generic'};
   return j.result;
 }
-const errText = (e) => _T.en['e_'+e.reason] ? t('e_'+e.reason) : t('e_generic');   // R-19:不附原因代號;NOT_REGISTERED 亦落此句(R-10)
+const errText = (e) => _T.en['e_'+e.reason] ? t('e_'+e.reason) : t('e_generic');
 function say(id, text, ok){ const m=$(id); m.textContent=text||''; m.className='msg'+(text?(ok?' ok':' err'):''); }
 const session = () => { try { return JSON.parse(sessionStorage.getItem(SKEY)||'null'); } catch(_) { return null; } };
 
@@ -178,7 +172,7 @@ async function loadHome(){
     const when = (s) => s ? new Date(s).toLocaleString(document.documentElement.lang) : '';
     const mk = (f, key) => li(f.fileName, [f.version, f.lane, f.availableUntil ? t('until')+' '+when(f.availableUntil) : ''].filter(Boolean).join(' · '), t(key), () => getFile(f.fileId));
     fill($('l-downloads'), files.filter(f => f.kind !== 'doc').map(f => mk(f,'download')), 'none_open');
-    fill($('l-docs'),      files.filter(f => f.kind === 'doc').map(f => mk(f,'open_doc')), 'none_docs');   // R-30(與 R-29 分鍵)
+    fill($('l-docs'),      files.filter(f => f.kind === 'doc').map(f => mk(f,'open_doc')), 'none_docs');
     fill($('l-history'),   hist.map(h => li((name[h.fileId] || h.fileId) + (h.version ? ' · '+h.version : ''), when(h.at))), 'none_history');
   } catch(e) { sessionExpired(e) || say('m-member', errText(e)); }
 }
