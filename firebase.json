@@ -36,6 +36,13 @@
           "functionId": "memberDownloadUrl",
           "region": "asia-east1"
         }
+      },
+      {
+        "source": "/api/licV1",
+        "function": {
+          "functionId": "licV1",
+          "region": "asia-east1"
+        }
       }
     ]
   }
