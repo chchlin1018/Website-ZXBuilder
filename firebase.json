@@ -8,6 +8,17 @@
       "CNAME",
       "README.md"
     ],
+    "headers": [
+      {
+        "regex": "^/(?:[^a].*|a[^p].*|ap[^i].*|api[^/].*|a|ap|api)?$",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "max-age=600"
+          }
+        ]
+      }
+    ],
     "rewrites": [
       {
         "source": "/api/memberRequestCode",
