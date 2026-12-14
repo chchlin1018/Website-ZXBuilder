@@ -49,6 +49,41 @@
         }
       },
       {
+        "source": "/api/dlgateRequestCode",
+        "function": {
+          "functionId": "dlgateRequestCode",
+          "region": "asia-east1"
+        }
+      },
+      {
+        "source": "/api/dlgateVerifyCode",
+        "function": {
+          "functionId": "dlgateVerifyCode",
+          "region": "asia-east1"
+        }
+      },
+      {
+        "source": "/api/stepBRequestCode",
+        "function": {
+          "functionId": "stepBRequestCode",
+          "region": "asia-east1"
+        }
+      },
+      {
+        "source": "/api/memberProfile",
+        "function": {
+          "functionId": "memberProfile",
+          "region": "asia-east1"
+        }
+      },
+      {
+        "source": "/api/memberMachineRequest",
+        "function": {
+          "functionId": "memberMachineRequest",
+          "region": "asia-east1"
+        }
+      },
+      {
         "source": "/api/licV1",
         "function": {
           "functionId": "licV1",
