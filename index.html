@@ -337,6 +337,7 @@ en:{
   e_TOO_FREQUENT:'Too many requests. Please wait a while, then try again.',
   e_CODE_WRONG:'The code is incorrect. Please check it and try again. If you received more than one email, use the code in the most recent one.',
   e_CODE_EXPIRED:'This verification code is no longer valid. Please select Send verification code to get a new one.',
+  e_CONSENT_INCOMPLETE:'Please confirm every item before continuing. If you have already checked every item, reload this page and try again.',
   e_ATTEMPTS_EXHAUSTED:'Too many incorrect attempts. This code is no longer valid. Please request a new one.',
   e_generic:'The service is temporarily unavailable. Please try again later. If the problem continues, please contact michael.lin@realitymatrixai.com.',
 dl_gate_note:'To download, first complete the <a href="#apply" style="color:#FFD700">trial application</a> (Step A). After we enable your account, sign in to the <a href="member/" style="color:#FFD700">Member area</a> to download.',
@@ -406,6 +407,7 @@ zh:{
   e_TOO_FREQUENT:'操作太頻繁,請稍後再試。',
   e_CODE_WRONG:'驗證碼不正確,請確認後再輸入一次。如果您收到不只一封驗證信,請使用最新一封裡的驗證碼。',
   e_CODE_EXPIRED:'這組驗證碼已失效,請按「寄送驗證碼」重新取得。',
+  e_CONSENT_INCOMPLETE:'請逐項確認後再送出。若已全部勾選,請重新整理本頁後再試一次。',
   e_ATTEMPTS_EXHAUSTED:'錯誤次數過多,此驗證碼已失效,請重新寄送驗證碼。',
   e_generic:'服務暫時無法使用,請稍後再試。若持續發生,請來信 michael.lin@realitymatrixai.com。',
 dl_gate_note:'下載前請先完成<a href="#apply" style="color:#FFD700">試用申請</a>(步驟 A);本公司開通後,請登入<a href="member/" style="color:#FFD700">會員區</a>下載。',
@@ -475,6 +477,7 @@ ja:{
   e_TOO_FREQUENT:'操作が多すぎます。しばらくしてからもう一度お試しください。',
   e_CODE_WRONG:'確認コードが正しくありません。ご確認のうえ、もう一度入力してください。メールが複数届いている場合は、最新のメールに記載のコードをご使用ください。',
   e_CODE_EXPIRED:'この確認コードは無効になりました。「確認コードを送信」を押して、新しいコードを取得してください。',
+  e_CONSENT_INCOMPLETE:'各項目をご確認のうえ、お進みください。すべてにチェック済みの場合は、このページを再読み込みしてもう一度お試しください。',
   e_ATTEMPTS_EXHAUSTED:'誤りが多すぎるため、この確認コードは無効になりました。確認コードを再送信してください。',
   e_generic:'サービスを一時的にご利用いただけません。しばらくしてからもう一度お試しください。解決しない場合は、michael.lin@realitymatrixai.com までお問い合わせください。',
 dl_gate_note:'ダウンロードの前に、まず<a href="#apply" style="color:#FFD700">トライアルのお申し込み</a>(ステップ A)を完了してください。当社で有効化した後、<a href="member/" style="color:#FFD700">会員エリア</a>にログインしてダウンロードしてください。',
@@ -544,6 +547,7 @@ ko:{
   e_TOO_FREQUENT:'요청이 너무 많습니다. 잠시 후 다시 시도해 주십시오.',
   e_CODE_WRONG:'확인 코드가 올바르지 않습니다. 확인하신 후 다시 입력해 주십시오. 메일을 여러 통 받으신 경우 가장 최근 메일의 코드를 사용해 주십시오.',
   e_CODE_EXPIRED:'이 확인 코드는 더 이상 유효하지 않습니다. 「확인 코드 보내기」를 눌러 새 코드를 받아 주십시오.',
+  e_CONSENT_INCOMPLETE:'각 항목을 확인한 후 진행해 주십시오. 모두 선택하셨다면 이 페이지를 새로 고친 후 다시 시도해 주십시오.',
   e_ATTEMPTS_EXHAUSTED:'잘못 입력한 횟수가 너무 많아 이 확인 코드는 더 이상 유효하지 않습니다. 새 확인 코드를 다시 받아 주십시오.',
   e_generic:'서비스를 일시적으로 사용할 수 없습니다. 잠시 후 다시 시도해 주십시오. 문제가 계속되면 michael.lin@realitymatrixai.com(으)로 문의해 주십시오.',
 dl_gate_note:'다운로드하려면 먼저 <a href="#apply" style="color:#FFD700">체험판 신청</a>(단계 A)을 완료해 주십시오. 당사가 활성화한 후 <a href="member/" style="color:#FFD700">회원 영역</a>에 로그인하여 다운로드하십시오.',
@@ -575,7 +579,11 @@ dl_gate_note:'다운로드하려면 먼저 <a href="#apply" style="color:#FFD700
 // CONSENT_VERSION = 佔位值(≤64 字;伺服端現只有一欄 consentVersion),定稿由 RM 給。
 const AP_API = { requestCode: '/api/dlgateRequestCode', verifyCode: '/api/dlgateVerifyCode' };
 const AP_LOCALE = { en: 'en', zh: 'zh-TW', ja: 'ja', ko: 'ko' };
-const AP_CONSENT_VERSION = 'PLACEHOLDER-eula-1.3.4/privacy-TBD/ck-v0';
+const AP_CONSENT_VERSION = 'PLACEHOLDER-eula-1.3.4/privacy-TBD/ck-v1';
+// 同意紀錄欄(B4 雲端 7fcecb1d20):consentItems 鍵 = 勾選框 id,八鍵全 true;缺鍵 / 多鍵 / false / 未知版本 ⇒ CONSENT_INCOMPLETE。
+// consentTextVersion:U-4 第 7 項未裁 = ck-v1(裁後 ck-v2 加一鍵);privacyVersion = 佔位,定值由 RM 給。
+const AP_CONSENT = { consentTextVersion: 'ck-v1', termsVersion: '1.3.4', privacyVersion: 'privacy-TBD', productAppendix: ['ZXBuilder'] };
+const apConsentItems = () => Object.fromEntries([...document.querySelectorAll('.a-ck')].map((c) => [c.id, c.checked]));
 const AP_SKEY = 'zx_member';   // 與 member/index.html 同一鍵:有會員憑據 = 已開通並登入
 let AP_LANG = 'en';
 const ap$ = (id) => document.getElementById(id);
@@ -630,7 +638,7 @@ ap$('b-a-send').onclick = async () => {
   const f = apFields();
   if (!apCheckFields(f)) return;
   ap$('b-a-send').disabled = true;
-  try { await apCall(AP_API.requestCode, Object.assign({ consentVersion: AP_CONSENT_VERSION }, f)); apSay(apT('fa_sent'), true); }
+  try { await apCall(AP_API.requestCode, Object.assign({ consentVersion: AP_CONSENT_VERSION, consentItems: apConsentItems() }, AP_CONSENT, f)); apSay(apT('fa_sent'), true); }
   catch (e) { apSay(apErr(e)); }
   finally { apGate(); }
 };
