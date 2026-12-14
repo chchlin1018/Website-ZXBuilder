@@ -98,9 +98,9 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--bd);font-s
 .ckr{display:flex;gap:.6rem;align-items:flex-start;font-size:.88rem;padding:.42rem 0;border-top:1px solid #1d2030;cursor:pointer}
 .ckr:first-of-type{border-top:none}.ckr input{flex:0 0 18px;width:18px;height:18px;margin-top:3px;accent-color:var(--ac)}
 .ckr.ckr-sep{border-top:1px solid var(--bd);margin-top:.3rem;padding-top:.7rem}
-.ckr.need{outline:1px solid var(--or);outline-offset:2px;border-radius:4px}
 .agree .src{display:block;font-size:.72rem;color:#7c8396;margin-top:.1rem}
 .ap-row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.ap-dlg{margin:auto;max-width:760px;width:calc(100% - 2rem);background:var(--s1);color:var(--tx);border:1px solid var(--bd);border-radius:14px;padding:1.3rem 1.4rem;max-height:90vh;overflow:auto}.ap-dlg::backdrop{background:rgba(0,0,0,.7)}.ap-dlg .agree{margin:0 0 1rem}.ap-dlg-act{justify-content:flex-end}.ap-btn-sec{background:transparent;border:1px solid var(--bd);color:var(--dm)}
 .ap-btn{width:auto}.ap-btn:disabled{background:var(--s2);color:#6b7287;border:1px solid var(--bd);cursor:not-allowed;transform:none;box-shadow:none}
 .ap-note{font-size:.8rem;color:var(--dm);margin-top:.7rem}.ap-row .ap-note{margin:0;flex:1;min-width:14rem}
 .ap-msg{margin-top:.9rem;font-size:.86rem;min-height:1.2em}.ap-msg.err{color:#ff6b6b}.ap-msg.ok{color:#4ade80}
@@ -215,32 +215,38 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--bd);font-s
         <div class="fl"><label for="a_email" data-i18n="fa_email">Company email *</label><input id="a_email" type="email" maxlength="254" autocomplete="email" data-i18n-placeholder="fa_email_ph" placeholder="name@your-company.com"><div class="fl-hint" data-i18n="fa_email_hint">Please use your company email. Free email services (such as Gmail, Outlook.com, Yahoo) cannot be used.</div></div>
       </div>
 
-      <div class="agree" id="a-agree">
-        <h3 data-i18n="ck_h">Please confirm each item (all items must be checked before a code can be sent)</h3>
-        <p class="lead" data-i18n="ck_lead">These are the main restrictions during the trial. The signed documents and the Software License Terms govern in full.</p>
-        <label class="ckr"><input type="checkbox" class="a-ck" id="ck1"><span><span data-i18n="ck1">I will use the software only for evaluation, testing or demonstration, and not for production or other commercial purposes.</span><span class="src" data-i18n="ck1_src">Basis: Software License Terms, Section 1.2</span></span></label>
-        <label class="ckr"><input type="checkbox" class="a-ck" id="ck2"><span><span data-i18n="ck2">I will not reverse engineer, decompile or disassemble the software or any of its components, or otherwise attempt to derive its source code or internal structure.</span><span class="src" data-i18n="ck2_src">Basis: Software License Terms, Section 2.2.1</span></span></label>
-        <label class="ckr"><input type="checkbox" class="a-ck" id="ck3"><span><span data-i18n="ck3">I will not circumvent, disable, remove, bypass or interfere with license keys, activation mechanisms or other license controls, and will not use license keys not provided by the company.</span><span class="src" data-i18n="ck3_src">Basis: Software License Terms, Section 3.3</span></span></label>
-        <label class="ckr"><input type="checkbox" class="a-ck" id="ck4"><span><span data-i18n="ck4">I will not transfer, sublicense, rent, sell, lend, distribute or otherwise make the software available to any other person or company.</span><span class="src" data-i18n="ck4_src">Basis: Software License Terms, Section 2.2.4</span></span></label>
-        <label class="ckr"><input type="checkbox" class="a-ck" id="ck5"><span><span data-i18n="ck5">I will not publish or disclose to any third party any evaluation, performance or benchmark results of the software without the company's prior written consent.</span><span class="src" data-i18n="ck5_src">Basis: Software License Terms, Section 2.2.7</span></span></label>
-        <label class="ckr"><input type="checkbox" class="a-ck" id="ck6"><span><span data-i18n="ck6">I will not use the software, or its structure, formats or operation learned through its use, to develop, test or support any product or service that competes with the company's products.</span><span class="src" data-i18n="ck6_src">Basis: Software License Terms, Section 2.2.6</span></span></label>
-        <label class="ckr ckr-sep"><input type="checkbox" class="a-ck" id="ck_consent"><span><b data-i18n="ck_consent">I confirm that I am authorized to act for the company I have registered, and that I have read and, on behalf of that company, accept the <a href="/terms/" target="_blank" rel="noopener">Software License Terms (Version 1.3.4)</a> and the applicable product appendix.</b><span class="src" data-i18n="ck_consent_src">The full terms can be opened and downloaded · the English version of the terms is the official text</span></span></label>
-        <label class="ckr"><input type="checkbox" class="a-ck" id="ck_privacy"><span data-i18n="ck_privacy">I have read the <a href="/privacy/" target="_blank" rel="noopener">Privacy Notice</a> and understand the purposes for which the company collects and uses the information above.</span></label>
-      </div>
-
       <div class="ap-row">
-        <button type="button" class="btn btn-ac ap-btn" id="b-a-send" disabled data-i18n="fa_send">Send verification code</button>
-        <span class="ap-note" id="a-gate-hint" data-i18n="fa_gate_hint">Check every item above to enable this button. A 6-digit code is then sent to your company email and is valid for 10 minutes.</span>
+        <button type="button" class="btn btn-ac ap-btn" id="b-a-send" data-i18n="fa_send">Send verification code</button>
+        <span class="ap-note" id="a-gate-hint" data-i18n="fa_gate_hint">When you select this button, a window lists the trial conditions. After you agree to every item, we send a 6-digit code to your company email (valid for 10 minutes).</span>
       </div>
       <div class="ap-row" style="margin-top:1rem">
         <div class="fl" style="margin:0;max-width:16rem;flex:1"><label for="a_code" data-i18n="fa_code">Verification code</label><input id="a_code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" data-i18n-placeholder="fa_code_ph" placeholder="6 digits"></div>
-        <button type="button" class="btn btn-ac ap-btn" id="b-a-submit" disabled data-i18n="fa_submit" style="align-self:flex-end">Submit application</button>
+        <button type="button" class="btn btn-ac ap-btn" id="b-a-submit" data-i18n="fa_submit" style="align-self:flex-end">Submit application</button>
       </div>
       <div class="ap-msg" id="m-a" role="status"></div>
       <p class="ap-note" data-i18n="fa_privacy_note">We use this information only to issue and support your trial license. See the <a href="/privacy/" target="_blank" rel="noopener">Privacy Notice</a>.</p>
       </form>
       <div class="ap-ok" id="a-done" style="display:none" data-i18n="fa_ok"><b>We have received your company email verification request.</b><br>We will check whether your company has signed the Trial Agreement. When the check is complete, we will email you to let you know you can sign in to the Member area to download and install.<br>If your company has not yet signed, we will contact you by email.</div>
     </div>
+  <!-- 步驟 A 同意視窗(執行長 07:30:勾選不鋪在頁上,按鈕後跳出;關窗 = 未同意,不送任何資料)-->
+  <dialog id="ap-dlg" class="ap-dlg">
+    <div class="agree" id="a-agree">
+      <h3 data-i18n="ck_h">Please confirm each item (all items must be checked before a code can be sent)</h3>
+      <p class="lead" data-i18n="ck_lead">These are the main restrictions during the trial. The signed documents and the Software License Terms govern in full.</p>
+      <label class="ckr"><input type="checkbox" class="a-ck" id="ck1"><span><span data-i18n="ck1">I will use the software only for evaluation, testing or demonstration, and not for production or other commercial purposes.</span><span class="src" data-i18n="ck1_src">Basis: Software License Terms, Section 1.2</span></span></label>
+      <label class="ckr"><input type="checkbox" class="a-ck" id="ck2"><span><span data-i18n="ck2">I will not reverse engineer, decompile or disassemble the software or any of its components, or otherwise attempt to derive its source code or internal structure.</span><span class="src" data-i18n="ck2_src">Basis: Software License Terms, Section 2.2.1</span></span></label>
+      <label class="ckr"><input type="checkbox" class="a-ck" id="ck3"><span><span data-i18n="ck3">I will not circumvent, disable, remove, bypass or interfere with license keys, activation mechanisms or other license controls, and will not use license keys not provided by the company.</span><span class="src" data-i18n="ck3_src">Basis: Software License Terms, Section 3.3</span></span></label>
+      <label class="ckr"><input type="checkbox" class="a-ck" id="ck4"><span><span data-i18n="ck4">I will not transfer, sublicense, rent, sell, lend, distribute or otherwise make the software available to any other person or company.</span><span class="src" data-i18n="ck4_src">Basis: Software License Terms, Section 2.2.4</span></span></label>
+      <label class="ckr"><input type="checkbox" class="a-ck" id="ck5"><span><span data-i18n="ck5">I will not publish or disclose to any third party any evaluation, performance or benchmark results of the software without the company's prior written consent.</span><span class="src" data-i18n="ck5_src">Basis: Software License Terms, Section 2.2.7</span></span></label>
+      <label class="ckr"><input type="checkbox" class="a-ck" id="ck6"><span><span data-i18n="ck6">I will not use the software, or its structure, formats or operation learned through its use, to develop, test or support any product or service that competes with the company's products.</span><span class="src" data-i18n="ck6_src">Basis: Software License Terms, Section 2.2.6</span></span></label>
+      <label class="ckr ckr-sep"><input type="checkbox" class="a-ck" id="ck_consent"><span><b data-i18n="ck_consent">I confirm that I am authorized to act for the company I have registered, and that I have read and, on behalf of that company, accept the <a href="/terms/" target="_blank" rel="noopener">Software License Terms (Version 1.3.4)</a> and the applicable product appendix.</b><span class="src" data-i18n="ck_consent_src">The full terms can be opened and downloaded · the English version of the terms is the official text</span></span></label>
+      <label class="ckr"><input type="checkbox" class="a-ck" id="ck_privacy"><span data-i18n="ck_privacy">I have read the <a href="/privacy/" target="_blank" rel="noopener">Privacy Notice</a> and understand the purposes for which the company collects and uses the information above.</span></label>
+    </div>
+    <div class="ap-row ap-dlg-act">
+      <button type="button" class="btn btn-ac ap-btn" id="b-dlg-ok" disabled data-i18n="dlg_ok">Agree and continue</button>
+      <button type="button" class="btn ap-btn ap-btn-sec" id="b-dlg-cancel" data-i18n="dlg_cancel">Cancel</button>
+    </div>
+  </dialog>
   </div>
 </section>
 
@@ -293,6 +299,7 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--bd);font-s
 <script>
 const _ZG={
 en:{
+  dlg_ok:'Agree and continue',dlg_cancel:'Cancel',
   nav_member:'Member sign-in',
   ap_title:'Apply for a Trial',ap_sub:'ZXBuilder is provided for evaluation to business users only. Please follow the steps below in order.',
   ap_pre_h:'Before you apply, please contact us',
@@ -324,7 +331,7 @@ en:{
   ck_consent:'I confirm that I am authorized to act for the company I have registered, and that I have read and, on behalf of that company, accept the <a href="/terms/" target="_blank" rel="noopener">Software License Terms (Version 1.3.4)</a> and the applicable product appendix.',
   ck_consent_src:'The full terms can be opened and downloaded · the English version of the terms is the official text',
   ck_privacy:'I have read the <a href="/privacy/" target="_blank" rel="noopener">Privacy Notice</a> and understand the purposes for which the company collects and uses the information above.',
-  fa_send:'Send verification code',fa_gate_hint:'Check every item above to enable this button. A 6-digit code is then sent to your company email and is valid for 10 minutes.',
+  fa_send:'Send verification code',fa_gate_hint:'When you select this button, a window lists the trial conditions. After you agree to every item, we send a 6-digit code to your company email (valid for 10 minutes).',
   fa_code:'Verification code',fa_code_ph:'6 digits',fa_submit:'Submit application',
   fa_privacy_note:'We use this information only to issue and support your trial license. See the <a href="/privacy/" target="_blank" rel="noopener">Privacy Notice</a>.',
   fa_ok:'<b>We have received your company email verification request.</b><br>We will check whether your company has signed the Trial Agreement. When the check is complete, we will email you to let you know you can sign in to the Member area to download and install.<br>If your company has not yet signed, we will contact you by email.',
@@ -363,6 +370,7 @@ dl_gate_note:'To download, first complete the <a href="#apply" style="color:#FFD
   nav_services:'Services',sv_title:'ZXBuilder Software Services',sv_sub:'Beyond the downloadable Revit plug-in, Reality Matrix AI Inc. provides the following software services under the ZXBuilder name.',sv1h:'Online Licensing &amp; Trial-Key Service',sv1p:'A hosted service operated by Reality Matrix AI: submit your Machine Code on this site and the ZXBuilder license service issues a 30-day trial key. Enterprise and Individual licenses are issued and activated through the same service.',sv2h:'Software Design &amp; Development',sv2p:'We design, develop and maintain ZXBuilder &mdash; computer software for converting, translating and exchanging 3D model and BIM data between OpenUSD and Autodesk Revit &mdash; and develop customer-specific USD part libraries (ZF USDC) and USD &harr; Revit data-exchange workflows on request.',sv3h:'Software Updates &amp; Maintenance',sv3p:'Regular ZXBuilder releases with What&apos;s New notes, corrective updates, and maintenance for licensed customers. Upgrade by installing the latest version.',sv4h:'Technical Consulting, Integration &amp; Training',sv4p:'Consulting on USD &harr; Autodesk Revit deployment for industrial digital twins, integration support for your BIM and OpenUSD pipelines, and training for engineering teams. Priority support &amp; training are included with Enterprise licenses.',sv_cta:'Ask about ZXBuilder services',ftr_tm:'ZXBuilder&trade;, the Z logo, Reality Matrix AI&trade; and the cube logo are trademarks of Reality Matrix AI Inc.'
 },
 zh:{
+  dlg_ok:'同意並繼續',dlg_cancel:'取消',
   nav_member:'會員登入',
   ap_title:'申請試用',ap_sub:'ZXBuilder 只提供給企業用戶測試。請依下列順序辦理。',
   ap_pre_h:'申請之前,請先與我們聯繫',
@@ -394,7 +402,7 @@ zh:{
   ck_consent:'本人確認有權代表所登記之公司,並已閱讀及代表該公司同意接受<a href="/terms/" target="_blank" rel="noopener">《軟體授權條款》(第 1.3.4 版)</a>及適用之產品附錄。',
   ck_consent_src:'可開啟並下載條款全文 · 條款之英文版為正式文本',
   ck_privacy:'本人已閱讀<a href="/privacy/" target="_blank" rel="noopener">隱私權聲明</a>,知悉本公司蒐集上列資料之目的與使用方式。',
-  fa_send:'寄送驗證碼',fa_gate_hint:'上列各項全部勾選後才能按。按下後,我們會寄 6 位數驗證碼到您的公司信箱,10 分鐘內有效。',
+  fa_send:'寄送驗證碼',fa_gate_hint:'按下後會先跳出視窗,列出試用條件;逐項勾選同意後,我們才寄 6 位數驗證碼到您的公司信箱,10 分鐘內有效。',
   fa_code:'驗證碼',fa_code_ph:'6 位數字',fa_submit:'送出申請',
   fa_privacy_note:'我們只用這些資料核發與支援您的試用授權。詳見<a href="/privacy/" target="_blank" rel="noopener">隱私權聲明</a>。',
   fa_ok:'<b>已收到您的公司信箱認證申請。</b><br>本公司會核對貴公司試用合約之簽署狀態;核對完成後,會寄信到您的公司信箱,告訴您可以登入會員區下載安裝。<br>若貴公司尚未簽署,我們會以電子郵件與您聯繫。',
@@ -433,6 +441,7 @@ dl_gate_note:'下載前請先完成<a href="#apply" style="color:#FFD700">試用
   nav_services:'服務',sv_title:'ZXBuilder 軟體服務',sv_sub:'除可下載的 Revit 外掛程式之外，實矩科技 Reality Matrix AI Inc. 以 ZXBuilder 名義提供下列軟體服務。',sv1h:'線上授權與試用金鑰服務',sv1p:'由實矩科技營運的線上服務：在本站提交 Machine Code，ZXBuilder 授權服務即核發 30 天試用金鑰；企業版與個人版授權亦經由同一服務核發與啟用。',sv2h:'軟體設計與開發',sv2p:'我們設計、開發並維護 ZXBuilder —— 在 OpenUSD 與 Autodesk Revit 之間轉換、翻譯與交換 3D 模型與 BIM 資料的電腦軟體；並可依需求為客戶開發專屬 USD 零件庫（ZF USDC）與 USD &harr; Revit 資料交換流程。',sv3h:'軟體更新與維護',sv3p:'定期發布 ZXBuilder 新版並附版本說明，提供修正更新與授權客戶之維護服務；安裝最新版本即可升級。',sv4h:'技術諮詢、導入整合與教育訓練',sv4p:'提供工業數位孿生之 USD &harr; Autodesk Revit 導入諮詢、BIM 與 OpenUSD 流程整合支援，以及工程團隊教育訓練；企業版授權內含優先支援與教育訓練。',sv_cta:'洽詢 ZXBuilder 服務',ftr_tm:'ZXBuilder&trade;、Z 圖形標誌、Reality Matrix AI&trade; 與立方體圖形標誌均為 Reality Matrix AI Inc.（實矩科技）之商標。'
 },
 ja:{
+  dlg_ok:'同意して続行',dlg_cancel:'キャンセル',
   nav_member:'会員ログイン',
   ap_title:'トライアルのお申し込み',ap_sub:'ZXBuilder は法人のお客様の評価用にのみ提供しています。以下の順序でお手続きください。',
   ap_pre_h:'お申し込みの前に、当社までご連絡ください',
@@ -464,7 +473,7 @@ ja:{
   ck_consent:'私は、登録した会社を代表する権限を有し、<a href="/terms/" target="_blank" rel="noopener">「ソフトウェアライセンス条項」(第 1.3.4 版)</a>および適用される製品付属書を読み、当該会社を代表してこれに同意することを確認します。',
   ck_consent_src:'条項全文を開いてダウンロードできます · 条項は英語版が正式な文書です',
   ck_privacy:'<a href="/privacy/" target="_blank" rel="noopener">プライバシーに関する通知</a>を読み、当社が上記の情報を収集する目的と利用方法を理解しました。',
-  fa_send:'確認コードを送信',fa_gate_hint:'上記のすべての項目にチェックすると押せるようになります。押すと 6 桁の確認コードを会社メールアドレスにお送りします(有効期限 10 分)。',
+  fa_send:'確認コードを送信',fa_gate_hint:'押すと試用条件を一覧にしたウィンドウが開きます。すべての項目に同意すると、6 桁の確認コードを会社メールアドレスにお送りします(有効期限 10 分)。',
   fa_code:'確認コード',fa_code_ph:'6 桁の数字',fa_submit:'申し込みを送信',
   fa_privacy_note:'これらの情報は、トライアルライセンスの発行およびサポートのためにのみ使用します。詳しくは<a href="/privacy/" target="_blank" rel="noopener">プライバシーに関する通知</a>をご覧ください。',
   fa_ok:'<b>会社メールアドレス認証のお申し込みを受け付けました。</b><br>当社にて貴社のトライアル契約の締結状況を確認します。確認が完了しましたら、会員エリアにログインしてダウンロード・インストールいただける旨をメールでお知らせします。<br>貴社がまだ締結されていない場合は、メールにてご連絡します。',
@@ -503,6 +512,7 @@ dl_gate_note:'ダウンロードの前に、まず<a href="#apply" style="color:
   nav_services:'サービス',sv_title:'ZXBuilder ソフトウェアサービス',sv_sub:'ダウンロード型 Revit プラグインに加え、Reality Matrix AI Inc. は ZXBuilder の名称で以下のソフトウェアサービスを提供します。',sv1h:'オンラインライセンス・トライアルキー発行サービス',sv1p:'Reality Matrix AI が運用するホスト型サービス：本サイトで Machine Code を送信すると、ZXBuilder ライセンスサービスが 30 日間のトライアルキーを発行します。Enterprise / Individual ライセンスも同じサービスで発行・有効化されます。',sv2h:'ソフトウェアの設計・開発',sv2p:'OpenUSD と Autodesk Revit の間で 3D モデルおよび BIM データを変換・翻訳・交換するソフトウェア ZXBuilder を設計・開発・保守し、ご要望に応じて顧客専用の USD パーツライブラリ（ZF USDC）や USD &harr; Revit データ交換ワークフローを開発します。',sv3h:'ソフトウェアの更新・保守',sv3p:'リリースノート付きの定期リリース、修正アップデート、ライセンス顧客向けの保守を提供します。最新版をインストールするだけでアップグレードできます。',sv4h:'技術コンサルティング・導入・トレーニング',sv4p:'産業用デジタルツイン向け USD &harr; Autodesk Revit 導入のコンサルティング、BIM / OpenUSD パイプラインとの統合支援、エンジニアリングチーム向けトレーニングを提供します。Enterprise ライセンスには優先サポートとトレーニングが含まれます。',sv_cta:'ZXBuilder サービスについて問い合わせる',ftr_tm:'ZXBuilder&trade;、Z ロゴ、Reality Matrix AI&trade; およびキューブロゴは Reality Matrix AI Inc. の商標です。'
 },
 ko:{
+  dlg_ok:'동의하고 계속',dlg_cancel:'취소',
   nav_member:'회원 로그인',
   ap_title:'체험판 신청',ap_sub:'ZXBuilder는 기업 고객의 평가용으로만 제공됩니다. 아래 순서대로 진행해 주십시오.',
   ap_pre_h:'신청하기 전에 먼저 당사에 연락해 주십시오',
@@ -534,7 +544,7 @@ ko:{
   ck_consent:'본인은 등록한 회사를 대표할 권한이 있으며, <a href="/terms/" target="_blank" rel="noopener">「소프트웨어 라이선스 약관」(제1.3.4판)</a> 및 적용되는 제품 부속서를 읽고 해당 회사를 대표하여 이에 동의함을 확인합니다.',
   ck_consent_src:'약관 전문을 열고 다운로드할 수 있습니다 · 약관은 영문판이 정식 문서입니다',
   ck_privacy:'<a href="/privacy/" target="_blank" rel="noopener">개인정보 처리 고지</a>를 읽었으며, 당사가 위 정보를 수집하는 목적과 이용 방법을 이해했습니다.',
-  fa_send:'확인 코드 보내기',fa_gate_hint:'위 항목을 모두 선택하면 누를 수 있습니다. 누르면 6자리 확인 코드를 회사 이메일로 보내 드리며 10분간 유효합니다.',
+  fa_send:'확인 코드 보내기',fa_gate_hint:'누르면 체험 조건을 나열한 창이 열립니다. 모든 항목에 동의하면 6자리 확인 코드를 회사 이메일로 보내 드리며 10분간 유효합니다.',
   fa_code:'확인 코드',fa_code_ph:'6자리 숫자',fa_submit:'신청 제출',
   fa_privacy_note:'이 정보는 체험판 라이선스 발급 및 지원 목적으로만 사용합니다. 자세한 내용은 <a href="/privacy/" target="_blank" rel="noopener">개인정보 처리 고지</a>를 참조하십시오.',
   fa_ok:'<b>회사 이메일 인증 신청이 접수되었습니다.</b><br>당사가 귀사의 체험 계약 체결 상태를 확인합니다. 확인이 완료되면 회원 영역에 로그인하여 다운로드 및 설치할 수 있다는 안내를 메일로 보내 드립니다.<br>귀사가 아직 체결하지 않은 경우 이메일로 연락드리겠습니다.',
@@ -602,21 +612,17 @@ async function apCall(url, data) {
   return j.result;
 }
 const apErr = (e) => (_ZG.en['e_' + e.reason] ? apT('e_' + e.reason) : apT('e_generic'));
-// 勾選閘:八項全勾才可按「寄送驗證碼」與「送出申請」(U-5:特批亦不免勾選 ⇒ 無任何略過分支)
+// 同意視窗之勾選閘:八項全勾才可按「同意並繼續」(U-5:特批亦不免勾選 ⇒ 無任何略過分支)。
+// apAgreed 只在按「同意並繼續」關窗時為 true;取消 / Esc / 關窗 = 未同意,不送任何資料(含請碼)。
 const apAllChecked = () => [...document.querySelectorAll('.a-ck')].every((c) => c.checked);
-function apGate() {
-  const ok = apAllChecked();
-  ap$('b-a-send').disabled = !ok;
-  ap$('b-a-submit').disabled = !ok;
-  document.querySelectorAll('.a-ck').forEach((c) => c.closest('.ckr').classList.remove('need'));
-}
+let apAgreed = false;
+function apGate() { ap$('b-dlg-ok').disabled = !apAllChecked(); }
 function apFields() {
   return { name: ap$('a_name').value.trim(), title: ap$('a_title').value.trim(), company: ap$('a_company').value.trim(), email: ap$('a_email').value.trim() };
 }
 function apCheckFields(f) {
   if (!f.name || !f.title || !f.company || !f.email) { apSay(apT('fa_bad_fields')); return false; }
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email)) { apSay(apT('fa_bad_email')); return false; }
-  if (!apAllChecked()) { document.querySelectorAll('.a-ck').forEach((c) => { if (!c.checked) c.closest('.ckr').classList.add('need'); }); apSay(apT('fa_need_all')); return false; }
   return true;
 }
 // 兩顆按鈕之狀態:未證明身分 ⇒ A 現在請按這裡 / B 尚不可按;本分頁已有會員憑據(已開通並登入)⇒ A 已完成 / B 現在請按這裡
@@ -633,24 +639,32 @@ function apRenderSteps() {
     ap$('btn-b-signin').style.display = 'none';
   }
 }
-ap$('fA').addEventListener('change', (e) => { if (e.target.classList.contains('a-ck')) apGate(); });
-ap$('b-a-send').onclick = async () => {
+ap$('ap-dlg').addEventListener('change', (e) => { if (e.target.classList.contains('a-ck')) apGate(); });
+ap$('ap-dlg').addEventListener('close', () => { apAgreed = ap$('ap-dlg').returnValue === 'ok' && apAllChecked(); });
+ap$('b-a-send').onclick = () => {
+  if (!apCheckFields(apFields())) return;
+  apSay(''); apGate(); ap$('ap-dlg').returnValue = ''; ap$('ap-dlg').showModal();
+};
+ap$('b-dlg-cancel').onclick = () => ap$('ap-dlg').close('cancel');
+ap$('b-dlg-ok').onclick = async () => {
+  if (!apAllChecked()) return;
+  ap$('ap-dlg').close('ok');
   const f = apFields();
-  if (!apCheckFields(f)) return;
   ap$('b-a-send').disabled = true;
   try { await apCall(AP_API.requestCode, Object.assign({ consentVersion: AP_CONSENT_VERSION, consentItems: apConsentItems() }, AP_CONSENT, f)); apSay(apT('fa_sent'), true); }
   catch (e) { apSay(apErr(e)); }
-  finally { apGate(); }
+  finally { ap$('b-a-send').disabled = false; }
 };
 ap$('b-a-submit').onclick = async () => {
   const f = apFields(), code = ap$('a_code').value.trim();
   if (!apCheckFields(f)) return;
+  if (!apAgreed) return apSay(apT('fa_need_all'));
   if (!/^\d{6}$/.test(code)) return apSay(apT('fa_bad_code'));
   ap$('b-a-submit').disabled = true;
   try {
     await apCall(AP_API.verifyCode, { email: f.email, code });
     ap$('fA').style.display = 'none'; ap$('a-done').style.display = 'block'; apSay('');
-  } catch (e) { apSay(apErr(e)); apGate(); }
+  } catch (e) { apSay(apErr(e)); ap$('b-a-submit').disabled = false; }
 };
 function setLang(lang){
   const t=_ZG[lang]; if(!t) return;
