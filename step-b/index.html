@@ -80,10 +80,10 @@ button.link{background:none;border:0;color:var(--ac);cursor:pointer;font-size:.8
 </main>
 
 <script>
-// 5811-r8 官網步驟 B(C5811R8-W 87017466)。字面皆為佔位鍵(_T),定稿由 RM 給。
-// 介面(外掛主管 ANSWER-0704 + B4 直回 07:0x):請碼 stepBRequestCode(未完成步驟 A ⇒ STEP_A_REQUIRED,U-6)· 驗碼 memberVerifyCode ·
+// 官網步驟 B。字面皆為佔位鍵(_T),定稿後換值。
+// 介面:請碼 stepBRequestCode(未完成步驟 A ⇒ STEP_A_REQUIRED)· 驗碼 memberVerifyCode ·
 //   送出 memberMachineRequest {credential, machineCode} → {received, duplicate, registrationId};格式不合 MACHINE_CODE_FORMAT;未開通 NOT_REGISTERED ·
-//   唯讀四欄 = memberProfile {credential} → {name,title,company,email}(B4 07:1x 改定:memberHome 回應形不動)。
+//   唯讀四欄 = memberProfile {credential} → {name,title,company,email}(memberHome 回應形不動)。
 const API = {
   requestCode: '/api/stepBRequestCode',
   verifyCode:  '/api/memberVerifyCode',

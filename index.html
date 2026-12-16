@@ -73,7 +73,7 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--bd);font-s
 .svc-brand .svc-word{color:#fff;font-weight:800;font-size:1.35rem;letter-spacing:-.02em}
 .ftr-tm{display:block;margin-top:.6rem;font-size:.74rem;color:rgba(255,255,255,.55);line-height:1.6}
 @media(max-width:700px){.svc-grid{grid-template-columns:1fr}}
-/* 5811-r8 兩步申請區(C5811R8-W) */
+/* 兩步申請區 */
 .ap-wrap{max-width:1000px}
 .ap-pre{border:1px solid var(--or);background:var(--og);border-radius:12px;padding:1.2rem 1.4rem}
 .ap-pre h3{color:var(--or);font-size:1.05rem;margin-bottom:.45rem}.ap-pre p{font-size:.92rem}.ap-pre .ap-pre2{margin-top:.5rem;font-size:.84rem;color:var(--dm)}
@@ -179,7 +179,7 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--bd);font-s
   <p>OpenUSD holds the industrial digital twin. Your MEP team works in Autodesk Revit. ZXBuilder bridges them — bringing USD precision into Revit, and syncing Revit MEP back to USD.</p>
 </section>
 
-<!-- 5811-r8 官網兩步申請(C5811R8-W 87017466):申請前須知 + 路線圖 + 兩顆按鈕 + 步驟 A 表單。字面皆為佔位鍵(_ZG 之 ap_ / fa_ / ck_ / tag_ / rd_ 鍵),定稿由 RM 給後換值 -->
+<!-- 官網兩步申請:申請前須知 + 路線圖 + 兩顆按鈕 + 步驟 A 表單。字面皆為佔位鍵(_ZG 之 ap_ / fa_ / ck_ / tag_ / rd_ 鍵),定稿後換值 -->
 <section class="section ap-wrap" id="apply">
   <div style="text-align:center;margin-bottom:1.4rem"><h2 style="font-size:1.5rem;color:#fff" data-i18n="ap_title">Apply for a Trial</h2><p style="color:var(--dm);font-size:.9rem;margin-top:.5rem" data-i18n="ap_sub">ZXBuilder is provided for evaluation to business users only. Please follow the steps below in order.</p></div>
   <div class="ap-pre" id="ap-pre">
@@ -228,7 +228,7 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--bd);font-s
       </form>
       <div class="ap-ok" id="a-done" style="display:none" data-i18n="fa_ok"><b>We have received your company email verification request.</b><br>We will check whether your company has signed the Trial Agreement. When the check is complete, we will email you to let you know you can sign in to the Member area to download and install.<br>If your company has not yet signed, we will contact you by email.</div>
     </div>
-  <!-- 步驟 A 同意視窗(執行長 07:30:勾選不鋪在頁上,按鈕後跳出;關窗 = 未同意,不送任何資料)-->
+  <!-- 步驟 A 同意視窗(勾選不鋪在頁上,按鈕後跳出;關窗 = 未同意,不送任何資料)-->
   <dialog id="ap-dlg" class="ap-dlg">
     <div class="agree" id="a-agree">
       <h3 data-i18n="ck_h">Please confirm each item (all items must be checked before a code can be sent)</h3>
@@ -584,15 +584,15 @@ dl_gate_note:'다운로드하려면 먼저 <a href="#apply" style="color:#FFD700
   nav_services:'서비스',nav_member:'회원 로그인',sv_title:'ZXBuilder 소프트웨어 서비스',sv_sub:'다운로드형 Revit 플러그인 외에도 Reality Matrix AI Inc.는 ZXBuilder 이름으로 다음 소프트웨어 서비스를 제공합니다.',sv1h:'온라인 라이선스 및 체험 키 발급 서비스',sv1p:'Reality Matrix AI가 운영하는 호스팅 서비스: 이 사이트에서 Machine Code를 제출하면 ZXBuilder 라이선스 서비스가 30일 체험 키를 발급합니다. Enterprise / Individual 라이선스도 동일한 서비스를 통해 발급 및 활성화됩니다.',sv2h:'소프트웨어 설계 및 개발',sv2p:'OpenUSD와 Autodesk Revit 간에 3D 모델 및 BIM 데이터를 변환·번역·교환하는 소프트웨어 ZXBuilder를 설계·개발·유지보수하며, 요청 시 고객 전용 USD 부품 라이브러리(ZF USDC)와 USD &harr; Revit 데이터 교환 워크플로를 개발합니다.',sv3h:'소프트웨어 업데이트 및 유지보수',sv3p:'릴리스 노트가 포함된 정기 릴리스, 수정 업데이트, 라이선스 고객을 위한 유지보수를 제공합니다. 최신 버전을 설치하면 업그레이드됩니다.',sv4h:'기술 컨설팅, 통합 및 교육',sv4p:'산업용 디지털 트윈을 위한 USD &harr; Autodesk Revit 도입 컨설팅, BIM 및 OpenUSD 파이프라인 통합 지원, 엔지니어링 팀 교육을 제공합니다. Enterprise 라이선스에는 우선 지원과 교육이 포함됩니다.',sv_cta:'ZXBuilder 서비스 문의',ftr_tm:'ZXBuilder&trade;, Z 로고, Reality Matrix AI&trade; 및 큐브 로고는 Reality Matrix AI Inc.의 상표입니다.'
 }
 };
-// ── 5811-r8 兩步申請 · 步驟 A(C5811R8-W 87017466)────────────────────────────
+// ── 兩步申請 · 步驟 A ────────────────────────────
 // 呼叫協定同 member/index.html:108(Firebase callable:POST {data} → {result} / {error:{details:{reason}}})。
-// 寄碼 / 驗碼 = dlgate 官網用途(purpose:'website';伺服端 dlgate/core.js validate():四欄 + consentVersion);驗成即建登記(待核),不寫會員憑據。
-// CONSENT_VERSION = 佔位值(≤64 字;伺服端現只有一欄 consentVersion),定稿由 RM 給。
+// 寄碼 / 驗碼 = dlgate 官網用途(purpose:'website';伺服端驗四欄 + consentVersion);驗成即建登記(待核),不寫會員憑據。
+// CONSENT_VERSION = 佔位值(≤64 字;伺服端現只有一欄 consentVersion),定稿後換值。
 const AP_API = { requestCode: '/api/dlgateRequestCode', verifyCode: '/api/dlgateVerifyCode' };
 const AP_LOCALE = { en: 'en', zh: 'zh-TW', ja: 'ja', ko: 'ko' };
 const AP_CONSENT_VERSION = 'PLACEHOLDER-eula-1.3.4/privacy-TBD/ck-v2';
-// 同意紀錄欄(B4 雲端 7fcecb1d20 · ck-v2 九鍵):consentItems 鍵 = 勾選框 id,全 true;缺鍵 / 多鍵 / false / 未知版本 ⇒ CONSENT_INCOMPLETE。
-// consentTextVersion:ck-v2 = 九鍵(第 7 項 ck7 依執行長 07:33 加入 · MAJOR500 ORDER-0743);privacyVersion = 佔位,定值由 RM 給。
+// 同意紀錄欄(ck-v2 九鍵):consentItems 鍵 = 勾選框 id,全 true;缺鍵 / 多鍵 / false / 未知版本 ⇒ CONSENT_INCOMPLETE。
+// consentTextVersion:ck-v2 = 九鍵(含第 7 項 ck7);privacyVersion = 佔位,定值後換。
 const AP_CONSENT = { consentTextVersion: 'ck-v2', termsVersion: '1.3.4', privacyVersion: 'privacy-TBD', productAppendix: ['ZXBuilder'] };
 const apConsentItems = () => Object.fromEntries([...document.querySelectorAll('.a-ck')].map((c) => [c.id, c.checked]));
 const AP_SKEY = 'zx_member';   // 與 member/index.html 同一鍵:有會員憑據 = 已開通並登入
@@ -613,7 +613,7 @@ async function apCall(url, data) {
   return j.result;
 }
 const apErr = (e) => (_ZG.en['e_' + e.reason] ? apT('e_' + e.reason) : apT('e_generic'));
-// 同意視窗之勾選閘:九項全勾才可按「同意並繼續」(U-5:特批亦不免勾選 ⇒ 無任何略過分支)。
+// 同意視窗之勾選閘:九項全勾才可按「同意並繼續」(特批亦不免勾選 ⇒ 無任何略過分支)。
 // apAgreed 只在按「同意並繼續」關窗時為 true;取消 / Esc / 關窗 = 未同意,不送任何資料(含請碼)。
 const apAllChecked = () => [...document.querySelectorAll('.a-ck')].every((c) => c.checked);
 let apAgreed = false;
