@@ -205,7 +205,8 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--bd);font-s
   <div class="card" id="formA" style="margin-top:1.2rem">
     <div class="card-h"><span class="pill" data-i18n="fa_pill">Step A</span><h2 data-i18n="fa_h">Verify your company email</h2></div>
     <div class="card-b">
-      <form id="fA" onsubmit="return false" novalidate>
+      <p data-i18n="ap_interim">Trial applications will open soon. Please email us at <a href="mailto:michael.lin@realitymatrixai.com">michael.lin@realitymatrixai.com</a>.</p>
+      <form id="fA" onsubmit="return false" novalidate hidden>
       <div class="rw">
         <div class="fl"><label for="a_name" data-i18n="fa_name">Full name *</label><input id="a_name" type="text" maxlength="80" autocomplete="name" data-i18n-placeholder="fa_name_ph" placeholder="Your full name"></div>
         <div class="fl"><label for="a_title" data-i18n="fa_jobtitle">Job title *</label><input id="a_title" type="text" maxlength="80" autocomplete="organization-title" data-i18n-placeholder="fa_jobtitle_ph" placeholder="e.g. MEP BIM Engineer"></div>
@@ -336,6 +337,7 @@ en:{
   fa_code:'Verification code',fa_code_ph:'6 digits',fa_submit:'Submit application',
   fa_privacy_note:'We use this information only to issue and support your trial license. See the <a href="/privacy/" target="_blank" rel="noopener">Privacy Notice</a>.',
   fa_ok:'<b>We have received your company email verification request.</b><br>We will check whether your company has signed the Trial Agreement. When the check is complete, we will email you to let you know you can sign in to the Member area to download and install.<br>If your company has not yet signed, we will contact you by email.',
+  ap_interim:'Trial applications will open soon. Please email us at <a href="mailto:michael.lin@realitymatrixai.com">michael.lin@realitymatrixai.com</a>.',
   fa_sent:'We have sent a 6-digit verification code to this email. Enter it below within 10 minutes, then select Submit application.',
   fa_bad_fields:'Please fill in your full name, job title, company and company email.',fa_bad_email:'Please enter a valid company email address.',fa_bad_code:'Please enter the 6-digit verification code.',
   fa_need_all:'Please confirm every item before continuing.',
@@ -407,6 +409,7 @@ zh:{
   fa_code:'驗證碼',fa_code_ph:'6 位數字',fa_submit:'送出申請',
   fa_privacy_note:'我們只用這些資料核發與支援您的試用授權。詳見<a href="/privacy/" target="_blank" rel="noopener">隱私權聲明</a>。',
   fa_ok:'<b>已收到您的公司信箱認證申請。</b><br>本公司會核對貴公司試用合約之簽署狀態;核對完成後,會寄信到您的公司信箱,告訴您可以登入會員區下載安裝。<br>若貴公司尚未簽署,我們會以電子郵件與您聯繫。',
+  ap_interim:'試用申請即將開放,請來信 <a href="mailto:michael.lin@realitymatrixai.com">michael.lin@realitymatrixai.com</a>。',
   fa_sent:'我們已把 6 位數驗證碼寄到這個信箱。請在 10 分鐘內填入下方,再按「送出申請」。',
   fa_bad_fields:'請填寫姓名、職稱、公司與公司信箱。',fa_bad_email:'請輸入正確的公司電子郵件地址。',fa_bad_code:'請輸入 6 位數字的驗證碼。',
   fa_need_all:'請逐項確認後再送出。',
@@ -478,6 +481,7 @@ ja:{
   fa_code:'確認コード',fa_code_ph:'6 桁の数字',fa_submit:'申し込みを送信',
   fa_privacy_note:'これらの情報は、トライアルライセンスの発行およびサポートのためにのみ使用します。詳しくは<a href="/privacy/" target="_blank" rel="noopener">プライバシーに関する通知</a>をご覧ください。',
   fa_ok:'<b>会社メールアドレス認証のお申し込みを受け付けました。</b><br>当社にて貴社のトライアル契約の締結状況を確認します。確認が完了しましたら、会員エリアにログインしてダウンロード・インストールいただける旨をメールでお知らせします。<br>貴社がまだ締結されていない場合は、メールにてご連絡します。',
+  ap_interim:'トライアルのお申し込みは近日受付開始予定です。<a href="mailto:michael.lin@realitymatrixai.com">michael.lin@realitymatrixai.com</a> までメールでご連絡ください。',
   fa_sent:'このメールアドレスに 6 桁の確認コードを送信しました。10 分以内に下に入力し、「申し込みを送信」を押してください。',
   fa_bad_fields:'氏名、役職、会社名、会社メールアドレスを入力してください。',fa_bad_email:'正しい会社のメールアドレスを入力してください。',fa_bad_code:'6 桁の数字の確認コードを入力してください。',
   fa_need_all:'各項目をご確認のうえ、お進みください。',
@@ -549,6 +553,7 @@ ko:{
   fa_code:'확인 코드',fa_code_ph:'6자리 숫자',fa_submit:'신청 제출',
   fa_privacy_note:'이 정보는 체험판 라이선스 발급 및 지원 목적으로만 사용합니다. 자세한 내용은 <a href="/privacy/" target="_blank" rel="noopener">개인정보 처리 고지</a>를 참조하십시오.',
   fa_ok:'<b>회사 이메일 인증 신청이 접수되었습니다.</b><br>당사가 귀사의 체험 계약 체결 상태를 확인합니다. 확인이 완료되면 회원 영역에 로그인하여 다운로드 및 설치할 수 있다는 안내를 메일로 보내 드립니다.<br>귀사가 아직 체결하지 않은 경우 이메일로 연락드리겠습니다.',
+  ap_interim:'체험판 신청은 곧 시작될 예정입니다. <a href="mailto:michael.lin@realitymatrixai.com">michael.lin@realitymatrixai.com</a>으로 이메일을 보내 주십시오.',
   fa_sent:'이 이메일 주소로 6자리 확인 코드를 보냈습니다. 10분 이내에 아래에 입력한 후 「신청 제출」을 눌러 주십시오.',
   fa_bad_fields:'이름, 직함, 회사, 회사 이메일을 입력해 주십시오.',fa_bad_email:'올바른 회사 이메일 주소를 입력해 주십시오.',fa_bad_code:'6자리 숫자로 된 확인 코드를 입력해 주십시오.',
   fa_need_all:'각 항목을 확인한 후 진행해 주십시오.',
