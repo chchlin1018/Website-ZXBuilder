@@ -179,7 +179,7 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--bd);font-s
   <p>OpenUSD holds the industrial digital twin. Your MEP team works in Autodesk Revit. ZXBuilder bridges them — bringing USD precision into Revit, and syncing Revit MEP back to USD.</p>
 </section>
 
-<!-- 官網兩步申請:申請前須知 + 路線圖 + 兩顆按鈕 + 步驟 A 表單。字面皆為佔位鍵(_ZG 之 ap_ / fa_ / ck_ / tag_ / rd_ 鍵),定稿後換值 -->
+<!-- 兩步申請:申請前須知 + 路線圖 + 兩顆按鈕 + 步驟 A 表單 -->
 <section class="section ap-wrap" id="apply">
   <div style="text-align:center;margin-bottom:1.4rem"><h2 style="font-size:1.5rem;color:#fff" data-i18n="ap_title">Apply for a Trial</h2><p style="color:var(--dm);font-size:.9rem;margin-top:.5rem" data-i18n="ap_sub">ZXBuilder is provided for evaluation to business users only. Please follow the steps below in order.</p></div>
   <div class="ap-pre" id="ap-pre">
@@ -590,17 +590,14 @@ dl_gate_note:'다운로드하려면 먼저 <a href="#apply" style="color:#FFD700
 }
 };
 // ── 兩步申請 · 步驟 A ────────────────────────────
-// 呼叫協定同 member/index.html:108(Firebase callable:POST {data} → {result} / {error:{details:{reason}}})。
-// 寄碼 / 驗碼 = dlgate 官網用途(purpose:'website';伺服端驗四欄 + consentVersion);驗成即建登記(待核),不寫會員憑據。
-// CONSENT_VERSION = 佔位值(≤64 字;伺服端現只有一欄 consentVersion),定稿後換值。
+// 寄驗證碼與驗碼;驗成即建立申請(待核)。
 const AP_API = { requestCode: '/api/dlgateRequestCode', verifyCode: '/api/dlgateVerifyCode' };
 const AP_LOCALE = { en: 'en', zh: 'zh-TW', ja: 'ja', ko: 'ko' };
 const AP_CONSENT_VERSION = 'PLACEHOLDER-eula-1.3.4/privacy-TBD/ck-v2';
-// 同意紀錄欄(ck-v2 九鍵):consentItems 鍵 = 勾選框 id,全 true;缺鍵 / 多鍵 / false / 未知版本 ⇒ CONSENT_INCOMPLETE。
-// consentTextVersion:ck-v2 = 九鍵(含第 7 項 ck7);privacyVersion = 佔位,定值後換。
+// 同意紀錄:各勾選框之勾選狀態。
 const AP_CONSENT = { consentTextVersion: 'ck-v2', termsVersion: '1.3.4', privacyVersion: 'privacy-TBD', productAppendix: ['ZXBuilder'] };
 const apConsentItems = () => Object.fromEntries([...document.querySelectorAll('.a-ck')].map((c) => [c.id, c.checked]));
-const AP_SKEY = 'zx_member';   // 與 member/index.html 同一鍵:有會員憑據 = 已開通並登入
+const AP_SKEY = 'zx_member';   // 與會員頁同一鍵:有會員憑據 = 已開通並登入
 let AP_LANG = 'en';
 const ap$ = (id) => document.getElementById(id);
 const apT = (k) => (_ZG[AP_LANG] && _ZG[AP_LANG][k]) || _ZG.en[k] || k;

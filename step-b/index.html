@@ -80,10 +80,7 @@ button.link{background:none;border:0;color:var(--ac);cursor:pointer;font-size:.8
 </main>
 
 <script>
-// 官網步驟 B。字面皆為佔位鍵(_T),定稿後換值。
-// 介面:請碼 stepBRequestCode(未完成步驟 A ⇒ STEP_A_REQUIRED)· 驗碼 memberVerifyCode ·
-//   送出 memberMachineRequest {credential, machineCode} → {received, duplicate, registrationId};格式不合 MACHINE_CODE_FORMAT;未開通 NOT_REGISTERED ·
-//   唯讀四欄 = memberProfile {credential} → {name,title,company,email}(memberHome 回應形不動)。
+// 步驟 B:以公司信箱登入後送出機器碼。
 const API = {
   requestCode: '/api/stepBRequestCode',
   verifyCode:  '/api/memberVerifyCode',
@@ -194,7 +191,7 @@ function setLang(lang){
   document.title = t('page_title');
 }
 
-// 雲端函式呼叫協定(Firebase callable):POST {data} → {result} 或 {error:{status,message,details}}(同 member/index.html)
+// 雲端函式呼叫協定(Firebase callable):POST {data} → {result} 或 {error:{status,message,details}}(與會員頁同)
 async function call(url, data){
   let r, j;
   try { r = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({data:Object.assign({purpose:'website', locale:LOCALE[LANG], clientRequestId:(crypto.randomUUID ? crypto.randomUUID() : String(Date.now())+Math.random())}, data)})}); j = await r.json(); }
@@ -208,7 +205,7 @@ const errKey = (e) => _T.en['e_'+e.reason] ? 'e_'+e.reason : 'e_generic';
 function say(id, key, ok){ const m=$(id); if(!key){ m.textContent=''; m.className='msg'; return; } if(key==='e_STEP_A_REQUIRED') m.innerHTML=t(key); else m.textContent=t(key); m.className='msg'+(ok?' ok':' err'); }
 const session = () => { try { return JSON.parse(sessionStorage.getItem(SKEY)||'null'); } catch(_) { return null; } };
 
-// 機器碼格式粗檢(自首頁舊表單照搬;伺服端另檢 MACHINE_CODE_FORMAT)
+// 機器碼格式粗檢(伺服端另檢)
 function validateMachineCode(raw){
   var s=(raw||'').replace(/\s+/g,'');
   if(!s)return false;
