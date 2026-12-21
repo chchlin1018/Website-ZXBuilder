@@ -180,7 +180,7 @@ async function getFile(fileId){
   const s = session(); if(!s) return show();
   try {
     const r = await call(API.downloadUrl, {credential:s.credential, fileId});
-    // -OFFINST 1b 第 9 項(官網半):離線版下載回應帶帳號憑據 ⇒ 先另存為憑據檔(檔名取回應欄,預設 ZXBuilder-account.zxcred),再導向安裝檔
+    // 離線版下載回應帶帳號憑據 ⇒ 先另存為憑據檔,再導向安裝檔
     if (typeof r.accountCredential === 'string' && r.accountCredential) saveText(r.accountCredential, r.accountCredentialFileName || 'ZXBuilder-account.zxcred');
     location.href = r.url; setTimeout(loadHome, 3000);
   }
