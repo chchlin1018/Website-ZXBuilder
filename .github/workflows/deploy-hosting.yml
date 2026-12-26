@@ -39,12 +39,13 @@ jobs:
           workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
           service_account: ${{ vars.GCP_DEPLOY_SA }}
       - name: Install pinned tools
-        run: npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/tools" firebase-admin@12.7.0 firebase-tools@15.38.1
+        run: npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/tools" firebase-admin@13.0.0 firebase-tools@15.38.1
       - id: links
         name: Select open download links (Firestore)
         env:
           NODE_PATH: ${{ runner.temp }}/tools/node_modules
         run: |
+          set -o pipefail
           node .github/scripts/live-links.cjs "$RUNNER_TEMP/links.tsv" --project "$PROJECT" | tee "$RUNNER_TEMP/links.log"
           tail -n 1 "$RUNNER_TEMP/links.log" | tr ' ' '\n' >> "$GITHUB_OUTPUT"
       - name: Skip quiet schedule runs
