@@ -1,0 +1,95 @@
+{
+  "//": "官網之 Firebase Hosting 設定(部署工作 .github/workflows/deploy-hosting.yml 用)。public = 部署工作暫存之 _site(含 d/<path>/<asset> 限時下載檔)。",
+  "hosting": {
+    "public": "_site",
+    "ignore": [
+      "**/.*",
+      "**/node_modules/**",
+      "CNAME",
+      "README.md"
+    ],
+    "headers": [
+      {
+        "regex": "^/(?:[^a].*|a[^p].*|ap[^i].*|api[^/].*|a|ap|api)?$",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "max-age=600"
+          }
+        ]
+      }
+    ],
+    "rewrites": [
+      {
+        "source": "/api/memberRequestCode",
+        "function": {
+          "functionId": "memberRequestCode",
+          "region": "asia-east1"
+        }
+      },
+      {
+        "source": "/api/memberVerifyCode",
+        "function": {
+          "functionId": "memberVerifyCode",
+          "region": "asia-east1"
+        }
+      },
+      {
+        "source": "/api/memberHome",
+        "function": {
+          "functionId": "memberHome",
+          "region": "asia-east1"
+        }
+      },
+      {
+        "source": "/api/memberDownloadUrl",
+        "function": {
+          "functionId": "memberDownloadUrl",
+          "region": "asia-east1"
+        }
+      },
+      {
+        "source": "/api/dlgateRequestCode",
+        "function": {
+          "functionId": "dlgateRequestCode",
+          "region": "asia-east1"
+        }
+      },
+      {
+        "source": "/api/dlgateVerifyCode",
+        "function": {
+          "functionId": "dlgateVerifyCode",
+          "region": "asia-east1"
+        }
+      },
+      {
+        "source": "/api/stepBRequestCode",
+        "function": {
+          "functionId": "stepBRequestCode",
+          "region": "asia-east1"
+        }
+      },
+      {
+        "source": "/api/memberProfile",
+        "function": {
+          "functionId": "memberProfile",
+          "region": "asia-east1"
+        }
+      },
+      {
+        "source": "/api/memberMachineRequest",
+        "function": {
+          "functionId": "memberMachineRequest",
+          "region": "asia-east1"
+        }
+      },
+      {
+        "source": "/api/licV1",
+        "function": {
+          "functionId": "licV1",
+          "region": "asia-east1"
+        }
+      }
+    ]
+  }
+}

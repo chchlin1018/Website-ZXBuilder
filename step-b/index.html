@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>ZXBuilder — Step B</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%233b7dff'/%3E%3Cstop offset='100%25' stop-color='%237aa8ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='18' fill='%230a0b0f'/%3E%3Ctext x='50' y='72' font-family='Arial,sans-serif' font-weight='900' font-size='72' fill='url(%23g)' text-anchor='middle'%3EZ%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#0a0b0f;--s1:#13151c;--s2:#1a1d27;--bd:#2a2d3a;--tx:#e4e6ef;--dm:#b0b8cc;--ac:#4f8cff;--ag:rgba(79,140,255,.12);--gn:#4ade80;--gg:rgba(74,222,128,.12);--or:#fb923c;--f:system-ui,"Segoe UI","Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;--m:Consolas,"Courier New",monospace}
+*{margin:0;padding:0;box-sizing:border-box}body{background:var(--bg);color:var(--tx);font-family:var(--f);line-height:1.6}a{color:var(--ac);text-decoration:none}
+nav{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 2rem;border-bottom:1px solid var(--bd);background:rgba(10,11,15,.85)}
+nav .links{display:flex;gap:1.2rem;font-size:.9rem;color:var(--dm);align-items:center}
+.lang-sw{display:flex;gap:2px}
+.lbtn{font-size:11px;font-weight:600;padding:4px 8px;border-radius:5px;border:1px solid var(--bd);background:transparent;color:var(--dm);cursor:pointer;font-family:var(--m)}
+.lbtn:hover,.lbtn.active{color:var(--tx);border-color:var(--ac);background:var(--ag)}
+main{max-width:760px;margin:2.5rem auto;padding:0 1.5rem}
+h1{font-size:1.5rem;color:#fff;margin-bottom:.4rem}
+.pill{display:inline-block;font-size:.75rem;font-weight:700;padding:.15rem .6rem;border-radius:10px;background:var(--gn);color:#0a0b0f;margin-bottom:.6rem}
+.sub{color:var(--dm);font-size:.9rem;margin-bottom:1.5rem}
+.card{background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:1.4rem}
+label{display:block;font-size:.85rem;color:var(--dm);margin:.8rem 0 .3rem}
+input,textarea{width:100%;padding:.6rem .8rem;border-radius:8px;border:1px solid var(--bd);background:var(--s2);color:var(--tx);font-size:.95rem;font-family:var(--f)}
+textarea{font-family:var(--m);font-size:.88rem;min-height:6rem;resize:vertical;line-height:1.5}
+.row{display:flex;gap:.6rem}.row input{flex:1}
+button.btn{background:var(--ac);color:#fff;border:0;padding:.55rem 1.1rem;border-radius:8px;font-weight:600;font-size:.88rem;cursor:pointer;white-space:nowrap}
+button.btn.gn{background:var(--gn);color:#0a0b0f;margin-top:1rem}
+button.btn:disabled{opacity:.5;cursor:not-allowed}
+button.link{background:none;border:0;color:var(--ac);cursor:pointer;font-size:.85rem}
+.msg{margin-top:.9rem;font-size:.85rem;min-height:1.2em}.msg.err{color:#ff6b6b}.msg.ok{color:var(--gn)}
+.who{font-size:.92rem;background:var(--s2);border:1px solid var(--bd);border-radius:8px;padding:.7rem .9rem;margin-bottom:1rem}
+.who b{color:#fff}.who .ro{color:var(--dm);font-size:.82rem}
+.how{font-size:.85rem;color:var(--dm);background:#0f1117;border-left:3px solid var(--gn);padding:.6rem .9rem;border-radius:0 8px 8px 0;margin-bottom:.4rem}
+.hide{display:none}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../"><img src="../img/zxbuilder-lockup.png" alt="ZXBuilder" style="height:46px;width:auto;display:block"></a>
+  <div class="links">
+    <div class="lang-sw">
+      <button class="lbtn" id="lbtn-en" onclick="setLang('en')">EN</button>
+      <button class="lbtn" id="lbtn-zh" onclick="setLang('zh')">中文</button>
+      <button class="lbtn" id="lbtn-ja" onclick="setLang('ja')">日本語</button>
+      <button class="lbtn" id="lbtn-ko" onclick="setLang('ko')">한국어</button>
+    </div>
+    <a href="../#apply" data-i18n="back_home">Home</a>
+  </div>
+</nav>
+
+<main>
+  <span class="pill" data-i18n="pill">Step B</span>
+  <h1 data-i18n="title">Verify your machine code</h1>
+
+  <!-- 未登入:以已完成步驟 A 並開通之公司信箱收驗證碼(不填任何步驟 A 之欄位) -->
+  <section id="v-login">
+    <p class="sub" data-i18n="login_sub">Enter the company email you verified in Step A and select Send code. If you have already signed in to the Member area in this browser, this step is skipped.</p>
+    <div class="card">
+      <label for="email" data-i18n="email_label">Company email verified in Step A</label>
+      <div class="row"><input id="email" type="email" autocomplete="email"><button class="btn" id="b-send" data-i18n="send_code">Send code</button></div>
+      <label for="code" data-i18n="code_label">Verification code</label>
+      <div class="row"><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="12"><button class="btn" id="b-verify" data-i18n="verify">Continue</button></div>
+      <div class="msg" id="m-login" role="status"></div>
+    </div>
+  </section>
+
+  <!-- 已登入:只收機器碼;申請人四欄唯讀(取自步驟 A) -->
+  <section id="v-form" class="hide">
+    <p class="sub"><span data-i18n="signed_in_as">Signed in as</span> <strong id="who-email"></strong> · <button class="link" id="b-logout" data-i18n="logout">Sign out</button></p>
+    <div class="card">
+      <div class="who" id="who"><span data-i18n="applicant">Applicant:</span> <b id="p-name">—</b> · <span id="p-title">—</span> · <b id="p-company">—</b> · <span id="p-email">—</span> <span class="ro" data-i18n="readonly_note">(from Step A; no need to fill in again. To change it, please email us.)</span></div>
+      <div class="how" data-i18n="how">Where is the machine code? On this computer, open Revit → the “ZXBuilder” ribbon tab → select “About” → in the window, find “Machine Key” → select “Copy”. Each computer has a different machine code.</div>
+      <label for="mc" data-i18n="mc_label">Machine code *</label>
+      <textarea id="mc" maxlength="800" data-i18n-placeholder="mc_ph" placeholder="Paste the whole machine code copied from the About window"></textarea>
+      <button class="btn gn" id="b-submit" data-i18n="submit">Submit machine code</button>
+      <div class="msg" id="m-form" role="status"></div>
+      <p class="sub" style="margin:.7rem 0 0;font-size:.82rem" data-i18n="after">After you submit, we will email the trial license key for this computer to the company email above.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+// 步驟 B:以公司信箱登入後送出機器碼。
+const API = {
+  requestCode: '/api/stepBRequestCode',
+  verifyCode:  '/api/memberVerifyCode',
+  profile:     '/api/memberProfile',
+  submit:      '/api/memberMachineRequest'
+};
+const LOCALE = {en:'en', zh:'zh-TW', ja:'ja', ko:'ko'};
+const SKEY = 'zx_member';   // 與會員頁同一憑據
+
+const _T = {
+en:{back_home:'Home',page_title:'ZXBuilder — Step B',pill:'Step B',title:'Verify your machine code',
+  login_sub:'Enter the company email you verified in Step A and select Send code. If you have already signed in to the Member area in this browser, this step is skipped.',
+  email_label:'Company email verified in Step A',send_code:'Send code',code_label:'Verification code',verify:'Continue',
+  sent:'If this email has completed Step A and has been enabled, we have sent a 6-digit code to it. Enter it here within 10 minutes.',
+  bad_email:'Please enter a valid company email address.',bad_code:'Please enter the 6-digit verification code.',
+  e_STEP_A_REQUIRED:'This email has not completed Step A. Please complete Step A first: <a href="../#formA">Verify your company email</a>.',
+  signed_in_as:'Signed in as',logout:'Sign out',applicant:'Applicant:',readonly_note:'(from Step A; no need to fill in again. To change it, please email us.)',
+  how:'Where is the machine code? On this computer, open Revit → the “ZXBuilder” ribbon tab → select “About” → in the window, find “Machine Key” → select “Copy”. Each computer has a different machine code.',
+  mc_label:'Machine code *',mc_ph:'Paste the whole machine code copied from the About window',submit:'Submit machine code',
+  after:'After you submit, we will email the trial license key for this computer to the company email above.',
+  ok:'We have received the machine code for this computer. We will email the trial license key to your company email.',
+  dup:'This computer has already been submitted and is being processed (or the key has been sent). If you have not received it, please email michael.lin@realitymatrixai.com.',
+  e_MACHINE_CODE_FORMAT:'This does not look like a complete machine code. Go back to Revit → ZXBuilder → About, select Copy, and paste the whole code.',
+  e_NOT_REGISTERED:'Your company email is not enabled at this time. If you have just completed Step A, we will email you after we check your company\'s signing status. Otherwise, please contact michael.lin@realitymatrixai.com.',
+  e_FREE_EMAIL:'Please use your company email. Free email services (such as Gmail, Outlook.com, Yahoo) cannot be used.',
+  e_TOO_FREQUENT:'Too many requests. Please wait a while, then try again.',
+  e_CODE_WRONG:'The code is incorrect. Please check it and try again. If you received more than one email, use the code in the most recent one.',
+  e_CODE_EXPIRED:'This verification code is no longer valid. Please select Send code to get a new one.',
+  e_ATTEMPTS_EXHAUSTED:'Too many incorrect attempts. This code is no longer valid. Please request a new one.',
+  e_SESSION:'Your sign-in session has ended. Please sign in again.',
+  e_generic:'The service is temporarily unavailable. Please try again later. If the problem continues, please contact michael.lin@realitymatrixai.com.'},
+zh:{back_home:'首頁',page_title:'ZXBuilder — 步驟 B',pill:'步驟 B',title:'申請機器碼認證',
+  login_sub:'請輸入您在步驟 A 認證過的公司信箱,按「寄送驗證碼」。若已在本瀏覽器登入會員區,這一步會自動略過。',
+  email_label:'步驟 A 已認證之公司信箱',send_code:'寄送驗證碼',code_label:'驗證碼',verify:'繼續',
+  sent:'如果這個信箱已完成步驟 A 並已開通,我們已把 6 位數驗證碼寄過去。請在 10 分鐘內填入這裡。',
+  bad_email:'請輸入正確的公司電子郵件地址。',bad_code:'請輸入 6 位數字的驗證碼。',
+  e_STEP_A_REQUIRED:'這個信箱尚未完成步驟 A。請先完成步驟 A:<a href="../#formA">申請公司信箱認證</a>。',
+  signed_in_as:'登入帳號:',logout:'登出',applicant:'申請人:',readonly_note:'(取自步驟 A,不必重填;要修改請來信)',
+  how:'機器碼在哪裡?在這台電腦開啟 Revit → 功能區「ZXBuilder」分頁 → 按「關於」→ 視窗中「機器碼」一欄 → 按「複製」。每台電腦的機器碼都不同。',
+  mc_label:'機器碼 *',mc_ph:'請貼上從「關於」視窗複製之整段機器碼',submit:'送出機器碼認證',
+  after:'送出後,本公司會把這台電腦之試用授權碼寄到上列公司信箱。',
+  ok:'已收到這台電腦之機器碼。本公司會把試用授權碼寄到您的公司信箱。',
+  dup:'這台電腦已經申請過,本公司處理中(或已寄出授權碼)。若沒收到,請來信 michael.lin@realitymatrixai.com。',
+  e_MACHINE_CODE_FORMAT:'這看起來不是完整的機器碼。請回到 Revit → ZXBuilder →「關於」(英文介面為「About」),按「複製」後整段貼上。',
+  e_NOT_REGISTERED:'您的公司信箱目前未開通。若您剛完成步驟 A,本公司核對貴公司簽署狀態後,會以電子郵件通知您;其他情況請來信 michael.lin@realitymatrixai.com。',
+  e_FREE_EMAIL:'請使用公司之電子郵件。免費信箱(如 Gmail、Outlook.com、Yahoo)無法申請。',
+  e_TOO_FREQUENT:'操作太頻繁,請稍後再試。',
+  e_CODE_WRONG:'驗證碼不正確,請確認後再輸入一次。如果您收到不只一封驗證信,請使用最新一封裡的驗證碼。',
+  e_CODE_EXPIRED:'這組驗證碼已失效,請按「寄送驗證碼」重新取得。',
+  e_ATTEMPTS_EXHAUSTED:'錯誤次數過多,此驗證碼已失效,請重新寄送驗證碼。',
+  e_SESSION:'登入已失效,請重新登入。',
+  e_generic:'服務暫時無法使用,請稍後再試。若持續發生,請來信 michael.lin@realitymatrixai.com。'},
+ja:{back_home:'ホーム',page_title:'ZXBuilder — ステップ B',pill:'ステップ B',title:'マシンコードの認証',
+  login_sub:'ステップ A で認証した会社メールアドレスを入力し、「確認コードを送信」を押してください。このブラウザで会員エリアにログイン済みの場合、この手順は省略されます。',
+  email_label:'ステップ A で認証済みの会社メールアドレス',send_code:'確認コードを送信',code_label:'確認コード',verify:'次へ',
+  sent:'このメールアドレスがステップ A を完了し有効化されている場合、6 桁の確認コードを送信しました。10 分以内にここに入力してください。',
+  bad_email:'正しい会社のメールアドレスを入力してください。',bad_code:'6 桁の数字の確認コードを入力してください。',
+  e_STEP_A_REQUIRED:'このメールアドレスはステップ A を完了していません。先にステップ A を完了してください:<a href="../#formA">会社メールアドレスの認証</a>。',
+  signed_in_as:'ログイン中:',logout:'ログアウト',applicant:'申請者:',readonly_note:'(ステップ A の情報です。再入力は不要です。変更はメールでご連絡ください)',
+  how:'マシンコードの場所:このコンピューターで Revit を開き → リボンの「ZXBuilder」タブ →「バージョン情報」(英語表示では「About」)を押し → ウィンドウ内の「マシンキー」欄 →「コピー」を押します。マシンコードはコンピューターごとに異なります。',
+  mc_label:'マシンコード *',mc_ph:'「ZXBuilder について」ウィンドウからコピーしたマシンコード全体を貼り付けてください',submit:'マシンコードを送信',
+  after:'送信後、このコンピューター用のトライアルライセンスキーを上記の会社メールアドレスにお送りします。',
+  ok:'このコンピューターのマシンコードを受け付けました。トライアルライセンスキーを会社メールアドレスにお送りします。',
+  dup:'このコンピューターは申請済みで、処理中(またはキー送付済み)です。届いていない場合は michael.lin@realitymatrixai.com までご連絡ください。',
+  e_MACHINE_CODE_FORMAT:'完全なマシンコードではないようです。Revit → ZXBuilder →「バージョン情報」(英語表示では「About」)に戻り、「コピー」を押してから全体を貼り付けてください。',
+  e_NOT_REGISTERED:'会社メールアドレスは現在有効化されていません。ステップ A を完了したばかりの場合は、貴社の署名状況を確認したうえでメールでお知らせします。それ以外の場合は、michael.lin@realitymatrixai.com までお問い合わせください。',
+  e_FREE_EMAIL:'会社のメールアドレスをご使用ください。無料メール(Gmail、Outlook.com、Yahoo など)ではお申し込みいただけません。',
+  e_TOO_FREQUENT:'操作が多すぎます。しばらくしてからもう一度お試しください。',
+  e_CODE_WRONG:'確認コードが正しくありません。ご確認のうえ、もう一度入力してください。メールが複数届いている場合は、最新のメールに記載のコードをご使用ください。',
+  e_CODE_EXPIRED:'この確認コードは無効になりました。「確認コードを送信」を押して、新しいコードを取得してください。',
+  e_ATTEMPTS_EXHAUSTED:'誤りが多すぎるため、この確認コードは無効になりました。確認コードを再送信してください。',
+  e_SESSION:'ログインが無効になりました。もう一度ログインしてください。',
+  e_generic:'サービスを一時的にご利用いただけません。しばらくしてからもう一度お試しください。解決しない場合は、michael.lin@realitymatrixai.com までお問い合わせください。'},
+ko:{back_home:'홈',page_title:'ZXBuilder — 단계 B',pill:'단계 B',title:'머신 코드 인증',
+  login_sub:'단계 A에서 인증한 회사 이메일을 입력하고 「확인 코드 보내기」를 눌러 주십시오. 이 브라우저에서 이미 회원 영역에 로그인한 경우 이 단계는 생략됩니다.',
+  email_label:'단계 A에서 인증한 회사 이메일',send_code:'확인 코드 보내기',code_label:'확인 코드',verify:'계속',
+  sent:'이 이메일이 단계 A를 완료하고 활성화된 경우 6자리 확인 코드를 보냈습니다. 10분 이내에 여기에 입력해 주십시오.',
+  bad_email:'올바른 회사 이메일 주소를 입력해 주십시오.',bad_code:'6자리 숫자로 된 확인 코드를 입력해 주십시오.',
+  e_STEP_A_REQUIRED:'이 이메일은 단계 A를 완료하지 않았습니다. 먼저 단계 A를 완료해 주십시오: <a href="../#formA">회사 이메일 인증</a>.',
+  signed_in_as:'로그인 계정:',logout:'로그아웃',applicant:'신청인:',readonly_note:'(단계 A의 정보이며 다시 입력할 필요가 없습니다. 변경하려면 메일로 문의해 주십시오)',
+  how:'머신 코드는 어디에 있나요? 이 컴퓨터에서 Revit을 열고 → 리본의 「ZXBuilder」 탭 → 「정보」(영어 화면에서는 「About」) 선택 → 창에서 「머신 키」 항목 → 「복사」를 누릅니다. 컴퓨터마다 머신 코드가 다릅니다.',
+  mc_label:'머신 코드 *',mc_ph:'「ZXBuilder 정보」 창에서 복사한 머신 코드 전체를 붙여넣으세요',submit:'머신 코드 제출',
+  after:'제출하면 이 컴퓨터의 체험판 라이선스 키를 위 회사 이메일로 보내 드립니다.',
+  ok:'이 컴퓨터의 머신 코드가 접수되었습니다. 체험판 라이선스 키를 회사 이메일로 보내 드리겠습니다.',
+  dup:'이 컴퓨터는 이미 신청되어 처리 중(또는 키 발송 완료)입니다. 받지 못하셨다면 michael.lin@realitymatrixai.com(으)로 문의해 주십시오.',
+  e_MACHINE_CODE_FORMAT:'완전한 머신 코드가 아닌 것 같습니다. Revit → ZXBuilder → 「정보」(영어 화면에서는 「About」)로 돌아가 「복사」를 누른 후 전체를 붙여넣어 주십시오.',
+  e_NOT_REGISTERED:'회사 이메일이 현재 활성화되어 있지 않습니다. 단계 A를 방금 완료하신 경우, 귀사의 서명 상태를 확인한 후 메일로 알려 드리겠습니다. 그 외의 경우에는 michael.lin@realitymatrixai.com(으)로 문의해 주십시오.',
+  e_FREE_EMAIL:'회사 이메일을 사용해 주십시오. 무료 이메일(Gmail, Outlook.com, Yahoo 등)로는 신청할 수 없습니다.',
+  e_TOO_FREQUENT:'요청이 너무 많습니다. 잠시 후 다시 시도해 주십시오.',
+  e_CODE_WRONG:'확인 코드가 올바르지 않습니다. 확인하신 후 다시 입력해 주십시오. 메일을 여러 통 받으신 경우 가장 최근 메일의 코드를 사용해 주십시오.',
+  e_CODE_EXPIRED:'이 확인 코드는 더 이상 유효하지 않습니다. 「확인 코드 보내기」를 눌러 새 코드를 받아 주십시오.',
+  e_ATTEMPTS_EXHAUSTED:'잘못 입력한 횟수가 너무 많아 이 확인 코드는 더 이상 유효하지 않습니다. 새 확인 코드를 다시 받아 주십시오.',
+  e_SESSION:'로그인이 더 이상 유효하지 않습니다. 다시 로그인해 주십시오.',
+  e_generic:'서비스를 일시적으로 사용할 수 없습니다. 잠시 후 다시 시도해 주십시오. 문제가 계속되면 michael.lin@realitymatrixai.com(으)로 문의해 주십시오.'}
+};
+let LANG = 'en';
+const $ = (id) => document.getElementById(id);
+const t = (k) => (_T[LANG] && _T[LANG][k]) || _T.en[k] || k;
+
+function setLang(lang){
+  if(!_T[lang]) return; LANG = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.setAttribute('placeholder', t(el.dataset.i18nPlaceholder)); });
+  document.querySelectorAll('.lbtn').forEach(b => b.classList.remove('active'));
+  const ab = $('lbtn-'+lang); if(ab) ab.classList.add('active');
+  localStorage.setItem('zg_lang', lang);   // 與首頁、會員頁同一鍵
+  document.documentElement.lang = lang==='zh'?'zh-TW':lang;
+  document.title = t('page_title');
+}
+
+// 雲端函式呼叫協定(Firebase callable):POST {data} → {result} 或 {error:{status,message,details}}(與會員頁同)
+async function call(url, data){
+  let r, j;
+  try { r = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({data:Object.assign({purpose:'website', locale:LOCALE[LANG], clientRequestId:(crypto.randomUUID ? crypto.randomUUID() : String(Date.now())+Math.random())}, data)})}); j = await r.json(); }
+  catch(_) { throw {reason:'generic'}; }
+  if (j && j.error) throw {reason:(j.error.details && j.error.details.reason) || j.error.message || 'generic'};
+  if (!r.ok || !j || !('result' in j)) throw {reason:'generic'};
+  return j.result;
+}
+const errKey = (e) => _T.en['e_'+e.reason] ? 'e_'+e.reason : 'e_generic';
+// STEP_A_REQUIRED 之字面帶連結回步驟 A ⇒ 以 innerHTML 呈現(字面取自本檔字典,非使用者輸入)
+function say(id, key, ok){ const m=$(id); if(!key){ m.textContent=''; m.className='msg'; return; } if(key==='e_STEP_A_REQUIRED') m.innerHTML=t(key); else m.textContent=t(key); m.className='msg'+(ok?' ok':' err'); }
+const session = () => { try { return JSON.parse(sessionStorage.getItem(SKEY)||'null'); } catch(_) { return null; } };
+
+// 機器碼格式粗檢(伺服端另檢)
+function validateMachineCode(raw){
+  var s=(raw||'').replace(/\s+/g,'');
+  if(!s)return false;
+  if(!/^[A-Za-z0-9_=-]+$/.test(s))return false;
+  var t=s.replace(/-/g,'+').replace(/_/g,'/').replace(/=+$/,'');
+  while(t.length%4!==0)t+='=';
+  var bin;
+  try{bin=atob(t);}catch(_){return false;}
+  if(bin.length<81)return false;
+  if(bin.charCodeAt(0)!==0x01)return false;
+  return true;
+}
+
+$('b-send').onclick = async () => {
+  const email = $('email').value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return say('m-login', 'bad_email');
+  $('b-send').disabled = true;
+  try { await call(API.requestCode, {email}); say('m-login', 'sent', true); }
+  catch(e) { say('m-login', errKey(e)); }
+  finally { $('b-send').disabled = false; }
+};
+
+$('b-verify').onclick = async () => {
+  const email = $('email').value.trim(), code = $('code').value.trim();
+  if(!email) return say('m-login', 'bad_email');
+  if(!/^\d{6}$/.test(code)) return say('m-login', 'bad_code');
+  $('b-verify').disabled = true;
+  try {
+    const r = await call(API.verifyCode, {email, code});
+    sessionStorage.setItem(SKEY, JSON.stringify({credential:r.credential, email}));
+    say('m-login'); show();
+  } catch(e) { say('m-login', errKey(e)); }
+  finally { $('b-verify').disabled = false; }
+};
+
+$('b-logout').onclick = () => { sessionStorage.removeItem(SKEY); show(); };
+
+$('b-submit').onclick = async () => {
+  const s = session(); if(!s) return show();
+  const mc = $('mc').value.trim();
+  if(!validateMachineCode(mc)) { $('mc').focus(); return say('m-form', 'e_MACHINE_CODE_FORMAT'); }
+  $('b-submit').disabled = true;
+  try {
+    const r = await call(API.submit, {credential:s.credential, machineCode:mc});
+    say('m-form', r && r.duplicate ? 'dup' : 'ok', true);
+  } catch(e) { sessionExpired(e) || say('m-form', errKey(e)); }
+  finally { $('b-submit').disabled = false; }
+};
+
+// 申請人四欄唯讀:取 memberProfile(取不到時只顯示登入信箱)
+async function loadProfile(){
+  const s = session(); if(!s) return;
+  ['p-name','p-title','p-company'].forEach(id => { $(id).textContent = '—'; });
+  $('p-email').textContent = s.email;
+  try {
+    const p = (await call(API.profile, {credential:s.credential})) || {};
+    if(p.name) $('p-name').textContent = p.name;
+    if(p.title) $('p-title').textContent = p.title;
+    if(p.company) $('p-company').textContent = p.company;
+    if(p.email) $('p-email').textContent = p.email;
+  } catch(e) { sessionExpired(e); }
+}
+
+function show(){
+  const s = session();
+  $('v-login').classList.toggle('hide', !!s);
+  $('v-form').classList.toggle('hide', !s);
+  if(s){ $('who-email').textContent = s.email; loadProfile(); }
+}
+
+// 憑據失效 ⇒ 回登入
+function sessionExpired(e){
+  if(!/^CREDENTIAL_(INVALID|EXPIRED|REVOKED)$/.test(e.reason)) return false;
+  sessionStorage.removeItem(SKEY); show(); say('m-login', 'e_SESSION'); return true;
+}
+
+(function(){
+  const s = localStorage.getItem('zg_lang'), n = navigator.language || '';
+  setLang(s || (n.startsWith('zh')?'zh':n.startsWith('ja')?'ja':n.startsWith('ko')?'ko':'en'));
+  show();
+})();
+</script>
+</body>
+</html>
