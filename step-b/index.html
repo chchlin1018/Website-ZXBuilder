@@ -51,9 +51,10 @@ button.link{background:none;border:0;color:var(--ac);cursor:pointer;font-size:.8
 <main>
   <span class="pill" data-i18n="pill">Step B</span>
   <h1 data-i18n="title">Verify your machine code</h1>
+  <p class="sub" id="v-closed" data-i18n="closed">This feature is not available yet.</p>
 
   <!-- 未登入:以已完成步驟 A 並開通之公司信箱收驗證碼(不填任何步驟 A 之欄位) -->
-  <section id="v-login">
+  <section id="v-login" hidden>
     <p class="sub" data-i18n="login_sub">Enter the company email you verified in Step A and select Send code. If you have already signed in to the Member area in this browser, this step is skipped.</p>
     <div class="card">
       <label for="email" data-i18n="email_label">Company email verified in Step A</label>
@@ -65,7 +66,7 @@ button.link{background:none;border:0;color:var(--ac);cursor:pointer;font-size:.8
   </section>
 
   <!-- 已登入:只收機器碼;申請人四欄唯讀(取自步驟 A) -->
-  <section id="v-form" class="hide">
+  <section id="v-form" class="hide" hidden>
     <p class="sub"><span data-i18n="signed_in_as">Signed in as</span> <strong id="who-email"></strong> · <button class="link" id="b-logout" data-i18n="logout">Sign out</button></p>
     <div class="card">
       <div class="who" id="who"><span data-i18n="applicant">Applicant:</span> <b id="p-name">—</b> · <span id="p-title">—</span> · <b id="p-company">—</b> · <span id="p-email">—</span> <span class="ro" data-i18n="readonly_note">(from Step A; no need to fill in again. To change it, please email us.)</span></div>
@@ -91,7 +92,7 @@ const LOCALE = {en:'en', zh:'zh-TW', ja:'ja', ko:'ko'};
 const SKEY = 'zx_member';   // 與會員頁同一憑據
 
 const _T = {
-en:{back_home:'Home',page_title:'ZXBuilder — Step B',pill:'Step B',title:'Verify your machine code',
+en:{closed:'This feature is not available yet.',back_home:'Home',page_title:'ZXBuilder — Step B',pill:'Step B',title:'Verify your machine code',
   login_sub:'Enter the company email you verified in Step A and select Send code. If you have already signed in to the Member area in this browser, this step is skipped.',
   email_label:'Company email verified in Step A',send_code:'Send code',code_label:'Verification code',verify:'Continue',
   sent:'If this email has completed Step A and has been enabled, we have sent a 6-digit code to it. Enter it here within 10 minutes.',
@@ -112,7 +113,7 @@ en:{back_home:'Home',page_title:'ZXBuilder — Step B',pill:'Step B',title:'Veri
   e_ATTEMPTS_EXHAUSTED:'Too many incorrect attempts. This code is no longer valid. Please request a new one.',
   e_SESSION:'Your sign-in session has ended. Please sign in again.',
   e_generic:'The service is temporarily unavailable. Please try again later. If the problem continues, please contact michael.lin@realitymatrixai.com.'},
-zh:{back_home:'首頁',page_title:'ZXBuilder — 步驟 B',pill:'步驟 B',title:'申請機器碼認證',
+zh:{closed:'此功能尚未開放。',back_home:'首頁',page_title:'ZXBuilder — 步驟 B',pill:'步驟 B',title:'申請機器碼認證',
   login_sub:'請輸入您在步驟 A 認證過的公司信箱,按「寄送驗證碼」。若已在本瀏覽器登入會員區,這一步會自動略過。',
   email_label:'步驟 A 已認證之公司信箱',send_code:'寄送驗證碼',code_label:'驗證碼',verify:'繼續',
   sent:'如果這個信箱已完成步驟 A 並已開通,我們已把 6 位數驗證碼寄過去。請在 10 分鐘內填入這裡。',
@@ -133,7 +134,7 @@ zh:{back_home:'首頁',page_title:'ZXBuilder — 步驟 B',pill:'步驟 B',title
   e_ATTEMPTS_EXHAUSTED:'錯誤次數過多,此驗證碼已失效,請重新寄送驗證碼。',
   e_SESSION:'登入已失效,請重新登入。',
   e_generic:'服務暫時無法使用,請稍後再試。若持續發生,請來信 michael.lin@realitymatrixai.com。'},
-ja:{back_home:'ホーム',page_title:'ZXBuilder — ステップ B',pill:'ステップ B',title:'マシンコードの認証',
+ja:{closed:'この機能はまだご利用いただけません。',back_home:'ホーム',page_title:'ZXBuilder — ステップ B',pill:'ステップ B',title:'マシンコードの認証',
   login_sub:'ステップ A で認証した会社メールアドレスを入力し、「確認コードを送信」を押してください。このブラウザで会員エリアにログイン済みの場合、この手順は省略されます。',
   email_label:'ステップ A で認証済みの会社メールアドレス',send_code:'確認コードを送信',code_label:'確認コード',verify:'次へ',
   sent:'このメールアドレスがステップ A を完了し有効化されている場合、6 桁の確認コードを送信しました。10 分以内にここに入力してください。',
@@ -154,7 +155,7 @@ ja:{back_home:'ホーム',page_title:'ZXBuilder — ステップ B',pill:'ステ
   e_ATTEMPTS_EXHAUSTED:'誤りが多すぎるため、この確認コードは無効になりました。確認コードを再送信してください。',
   e_SESSION:'ログインが無効になりました。もう一度ログインしてください。',
   e_generic:'サービスを一時的にご利用いただけません。しばらくしてからもう一度お試しください。解決しない場合は、michael.lin@realitymatrixai.com までお問い合わせください。'},
-ko:{back_home:'홈',page_title:'ZXBuilder — 단계 B',pill:'단계 B',title:'머신 코드 인증',
+ko:{closed:'이 기능은 아직 제공되지 않습니다.',back_home:'홈',page_title:'ZXBuilder — 단계 B',pill:'단계 B',title:'머신 코드 인증',
   login_sub:'단계 A에서 인증한 회사 이메일을 입력하고 「확인 코드 보내기」를 눌러 주십시오. 이 브라우저에서 이미 회원 영역에 로그인한 경우 이 단계는 생략됩니다.',
   email_label:'단계 A에서 인증한 회사 이메일',send_code:'확인 코드 보내기',code_label:'확인 코드',verify:'계속',
   sent:'이 이메일이 단계 A를 완료하고 활성화된 경우 6자리 확인 코드를 보냈습니다. 10분 이내에 여기에 입력해 주십시오.',
@@ -270,6 +271,7 @@ async function loadProfile(){
 }
 
 function show(){
+  $('v-login').classList.add('hide'); $('v-form').classList.add('hide'); return;   // 尚未開放:兩區皆不顯示,不呼叫任何函式
   const s = session();
   $('v-login').classList.toggle('hide', !!s);
   $('v-form').classList.toggle('hide', !s);
