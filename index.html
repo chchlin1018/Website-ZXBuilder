@@ -22,7 +22,6 @@
 <meta name="twitter:title" content="ZXBuilder — USD ↔ Revit Builder">
 <meta name="twitter:description" content="OpenUSD-native USD ↔ Revit plugin for industrial digital twins. Pre-Beta on Revit 2027.">
 <meta name="twitter:image" content="https://www.zxbuilder.club/img/step2-about.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ZXBuilder","operatingSystem":"Windows 10/11","applicationCategory":"DesignApplication","description":"Bidirectional USD \u2194 Revit plugin for OpenUSD-native industrial digital twin workflows.","softwareVersion":"5.8.1.1","releaseNotes":"https://www.zxbuilder.club/#downloads","downloadUrl":"https://www.zxbuilder.club/","requirements":"Autodesk Revit 2027 (64-bit Windows 10/11). .NET 10 and Visual C++ runtime are included or provided by Revit - no separate install needed.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/PreOrder","description":"Pre-Beta trial \u2014 request via website form"},"publisher":{"@type":"Organization","name":"Reality Matrix AI Inc.","url":"https://www.realitymatrixai.com"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -108,274 +107,42 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--bd);font-s
       <button class="lbtn" id="lbtn-ja" onclick="setLang('ja')">日本語</button>
       <button class="lbtn" id="lbtn-ko" onclick="setLang('ko')">한국어</button>
     </div>
-    <a href="https://www.realitymatrixai.com" target="_blank" data-i18n="nav_about">About Us</a>
-    <a href="#howto" data-i18n="nav_howto">How To</a>
-    <a href="#trial" data-i18n="nav_trial">Free Trial</a>
-    <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
-    <a href="#downloads">Downloads</a>
-    <a href="#services" data-i18n="nav_services">Services</a>
   </div>
 </nav>
 
 <!-- Version + Troubleshooting downloads (centered · red text · matches About Dialog version) -->
 <div id="downloads" style="text-align:center;padding:0.5rem 1.5rem 0.3rem;font-size:.82rem;background:rgba(0,0,0,.15)">
-  <span style="color:#ff4d4d;font-weight:700;font-size:1.25rem">Latest Version: 5.8.1.1-r7-4 (Pre-Beta)</span>
-  <br>
-  <div class="dl-gate" style="margin:.55rem auto .3rem;max-width:46rem;color:rgba(255,255,255,.85);font-size:.84rem;line-height:1.5" data-i18n="dl_gate_note">To download, please register with your company email address and complete verification. The registration system is being set up; if you need the software urgently, please email <a href="mailto:michael.lin@realitymatrixai.com" style="color:#FFD700">michael.lin@realitymatrixai.com</a>. If you already have ZXBuilder installed, you can also use the <a href="#trial" style="color:#FFD700">free trial request form</a>.</div>
-  <div style="color:rgba(255,255,255,.5);font-size:.74rem;margin-top:.2rem">
-    <span style="font-family:var(--m)">SHA-256 (msi): 7D1901893C49E702EB9C02CD43BC1DD3537F721671C3954DE2E4C23C4EDEAAC1 &middot; 111,009,792 bytes &middot; 2026-12-04T19:14:55+08:00</span>
-  </div>
-  <div style="margin-top:.9rem;padding-top:.7rem;border-top:1px solid rgba(255,255,255,.12)">
-    <span style="color:#FFD700;font-weight:600;font-size:1.05rem" data-i18n="fabgen_label">Developer tool &mdash; <span style="color:#4ade80">ZX Fab Test Scene Generator</span> (free &amp; open source, Python, MIT License)</span>
-    <br><span style="color:rgba(255,255,255,.75);font-size:.8rem" data-i18n="fabgen_desc">Generates a synthetic plaintext OpenUSD fab scene (equipment boxes + piping, e.g. 100,000 boxes and 1,000,000 pipes) for testing. Requires Python and usd-core.</span>
-    <div class="dl-gate" style="margin:.55rem auto .3rem;max-width:46rem;color:rgba(255,255,255,.85);font-size:.84rem;line-height:1.5" data-i18n="dl_gate_note">To download, please register with your company email address and complete verification. The registration system is being set up; if you need the software urgently, please email <a href="mailto:michael.lin@realitymatrixai.com" style="color:#FFD700">michael.lin@realitymatrixai.com</a>. If you already have ZXBuilder installed, you can also use the <a href="#trial" style="color:#FFD700">free trial request form</a>.</div>
-    <div style="color:rgba(255,255,255,.5);font-size:.74rem;margin-top:.2rem"><span style="font-family:var(--m)">SHA-256 (generator zip): 1561B3F1413AC24BAB7E91A86806659597DE38EE4D88A4026E7BF24009DB2DA0 &middot; 5,962 bytes</span><br><span style="font-family:var(--m)">SHA-256 (scene zip): 8E3645311A29D8E0E73E2368C0A207F97C072EEEE7D53F9D86E9289994DDD36E &middot; 14,597,123 bytes</span></div>
-  </div>
-  <div style="margin-top:.9rem;padding-top:.7rem;border-top:1px solid rgba(255,255,255,.12)">
-    <img src="img/zxfsm-lockup-inverse-w1200.png" alt="ZX Fab Standard Manager, ZXFSM" style="height:48px;width:auto;vertical-align:middle;margin-right:.6rem"><span style="color:#FFD700;font-weight:600;font-size:1.05rem" data-i18n="zxfsm_label">Companion tool &mdash; <span style="color:#4ade80">ZX Fab Standard Manager, ZXFSM</span> Latest Version: 1.0.0.0-r2 (Fab Standard Manager)</span>
+  <!-- Offline edition for designated customers only; remove this block on 2027-01-02 -->
+  <div id="special-6001" style="margin-top:.8rem;padding-top:.6rem;border-top:1px solid rgba(255,255,255,.12)">
+    <span style="color:#FFD700;font-weight:600;font-size:1.05rem" data-i18n="sp_title">ZXBuilder 6.0.0.1 Offline Edition (Revit 2027)</span>
     <br>
-    <div class="dl-gate" style="margin:.55rem auto .3rem;max-width:46rem;color:rgba(255,255,255,.85);font-size:.84rem;line-height:1.5" data-i18n="dl_gate_note">To download, please register with your company email address and complete verification. The registration system is being set up; if you need the software urgently, please email <a href="mailto:michael.lin@realitymatrixai.com" style="color:#FFD700">michael.lin@realitymatrixai.com</a>. If you already have ZXBuilder installed, you can also use the <a href="#trial" style="color:#FFD700">free trial request form</a>.</div>
+    <a class="dl-btn" style="margin:.45rem 0 .3rem;display:inline-block" href="https://github.com/chchlin1018/Website-ZXBuilder/releases/download/v6.0.0.1-airgap/ZXBuilder2027_AirGap_v6.0.0.1_Setup.msi" data-i18n="sp_airgap">Download ZXBuilder 6.0.0.1 Offline Edition (Revit 2027)</a>
+    <div style="margin:.2rem auto .3rem;max-width:46rem;color:rgba(255,255,255,.85);font-size:.84rem;line-height:1.5" data-i18n="sp_note">For designated customers only. Download is available until 2027-01-02.</div>
     <div style="color:rgba(255,255,255,.5);font-size:.74rem;margin-top:.2rem">
-      <span data-i18n="zxfsm_ver">Version 1.0.0.0-r2 &middot; pre-beta &middot; Trial Preview</span> &middot;
-      <span style="font-family:var(--m)">SHA-256 (Normal): 155002985E9D7477026F0549CDC8A9B882ACB68777A20CCBF9AAA4236F2169A3</span>
-      <br><span style="font-family:var(--m)">SHA-256 (document): F34AAE4B9CB514D2AC7F1D6C0EA8CBA0CB4B402EEB7DEFF1CA4A49C7B018545C &middot; 578,408 bytes (中文)</span>
+      <span style="font-family:var(--m)">SHA-256 (ZXBuilder2027_AirGap_v6.0.0.1_Setup.msi): __SHA256__ &middot; __BYTES__ bytes</span>
     </div>
   </div>
-  <div style="margin-top:.9rem;padding-top:.7rem;border-top:1px solid rgba(255,255,255,.12)">
-    <img src="img/zxfsp1-lockup-inverse-w1200.png" alt="ZX Fab SP1 System, ZXFSP1" style="height:48px;width:auto;vertical-align:middle;margin-right:.6rem"><span style="color:#FFD700;font-weight:600;font-size:1.05rem" data-i18n="zxfsp1_label"><span style="color:#4ade80">ZX Fab SP1 System (ZXFSP1)</span> Latest Version: 0.2.4.0 &mdash; Fab Primary Utility Piping System, based on Omniverse</span>
-    <br><span style="color:rgba(255,255,255,.75);font-size:.8rem" data-i18n="zxfsp1_form">Delivered as an NVIDIA Omniverse Kit application &middot; Pre-Beta test version</span>
-    <br>
-    <div class="dl-gate" style="margin:.55rem auto .3rem;max-width:46rem;color:rgba(255,255,255,.85);font-size:.84rem;line-height:1.5" data-i18n="dl_gate_note">To download, please register with your company email address and complete verification. The registration system is being set up; if you need the software urgently, please email <a href="mailto:michael.lin@realitymatrixai.com" style="color:#FFD700">michael.lin@realitymatrixai.com</a>. If you already have ZXBuilder installed, you can also use the <a href="#trial" style="color:#FFD700">free trial request form</a>.</div>
-    <br><span style="color:rgba(255,255,255,.6);font-size:.75rem" data-i18n="zxfsp1_note">A license key is required (send your Machine ID to dev@realitymatrixai.com).</span>
-    <div style="color:rgba(255,255,255,.5);font-size:.74rem;margin-top:.2rem">
-      <span data-i18n="zxfsp1_ver">Version 0.2.4.0 &middot; pre-beta &middot; Trial Preview</span> &middot;
-      <span style="font-family:var(--m)">SHA-256 (Normal): 6D0D876B4FFE7947264946CAE94080647F4D36828BDF0C9C2AF80C68CCB9CFFE</span>
-      <br><span style="font-family:var(--m)">SHA-256 (document): 1A81F613250F1A855E8CA70CB957FDB04B885D7A23BEA79D5557D6CE21DAF67B &middot; 1,075,257 bytes (中文)</span>
-    </div>
-  </div>
-</div>
-<div style="text-align:center;max-width:900px;margin:0.3rem auto 1.1rem;padding:0.6rem 1.5rem 0.9rem;background:rgba(0,0,0,.15);line-height:1.85">
-  <div style="color:#fff;opacity:.8;font-size:.78rem;margin-top:.6rem"><strong data-i18n="un_label">Upgrade note:</strong> <span data-i18n="un_text">Just double-click v5.8.1.1 MSI to upgrade. If About Dialog shows License inactive after upgrade, please re-paste your original license.txt.</span></div>
 </div>
 
-<div class="banner-pb" data-i18n="pb_notice">&#9888; Pre-Beta &middot; Signed with an EV code-signing certificate &mdash; the publisher now shows as <strong>Reality Matrix AI Inc.</strong> Windows SmartScreen may still show an &quot;unrecognized app&quot; prompt on a newly released build (download reputation, not the signature): click More info &rarr; Run anyway. Trial access is NDA-bound &middot; do not redistribute.</div>
 
 <section class="hero">
-  <div class="badge">OpenUSD Native &middot; USD&#8596;Revit &middot; Autodesk Revit 2027</div>
   <h1>Bidirectional <em>USD&#8596;Revit</em><br>for Industrial Digital Twins</h1>
-  <p>OpenUSD holds the industrial digital twin. Your MEP team works in Autodesk Revit. ZXBuilder bridges them — bringing USD precision into Revit, and syncing Revit MEP back to USD.</p>
 </section>
 
-<section class="steps">
-  <div class="step"><div class="step-n">1</div><h3 data-i18n="s1h">Download &amp; Install</h3><p data-i18n="s1p">Run MSI installer. ZXBuilder tab appears in Revit.</p></div>
-  <div class="step"><div class="step-n">2</div><h3 data-i18n="s2h">Get Machine Code</h3><p data-i18n="s2p">Click About in ZXBuilder tab. Copy your Machine Code.</p></div>
-  <div class="step"><div class="step-n">3</div><h3 data-i18n="s3h">Get Free Trial</h3><p data-i18n="s3p">Paste Machine Code below. Get 30-day trial key instantly.</p></div>
-  <div class="step"><div class="step-n">4</div><h3 data-i18n="s4h">Activate &amp; Go</h3><p data-i18n="s4p">Enter key in ZXBuilder About dialog. Start converting.</p></div>
-</section>
-
-<section class="howto-wrap" id="howto">
-  <div class="howto-h">
-    <h2 data-i18n="ht_title">How to Find Your Machine Code</h2>
-    <p data-i18n="ht_desc">Two simple steps inside the Revit ZXBuilder tab:</p>
-  </div>
-  <div class="ht-grid">
-    <div class="ht-step">
-      <div class="ht-num">1</div>
-      <h3 data-i18n="ht_s1">Open About in ZXBuilder Ribbon</h3>
-      <p data-i18n="ht_s1p">In Revit, click the ZXBuilder tab on the ribbon, then click the About button.</p>
-      <img src="img/step1-ribbon.jpg" alt="Step 1: ZXBuilder Ribbon About button" loading="lazy">
-    </div>
-    <div class="ht-step">
-      <div class="ht-num">2</div>
-      <h3 data-i18n="ht_s2">Copy Machine Code from About dialog</h3>
-      <p data-i18n="ht_s2p">In the About dialog, choose your language, copy the Machine Code, then fill in the form below and submit.</p>
-      <img src="img/step2-about.jpg" alt="Step 2: About dialog with Machine Code" loading="lazy">
-    </div>
-  </div>
-</section>
-
-<section class="section" id="trial">
-<div class="card">
-<div class="card-h" style="background:var(--ag)"><h2 style="color:var(--ac)" data-i18n="tr_title">&#127873; Free Trial License &mdash; 30 Days</h2></div>
-<div class="card-b">
-  <div style="background:var(--s2);border-radius:10px;padding:1.2rem;margin-bottom:1.5rem;text-align:center">
-    <div style="font-size:.88rem;color:rgba(255,255,255,.7);margin-bottom:.4rem" data-i18n="tr_instant">Fill in the form below to request your free trial — no credit card:</div>
-    <div style="display:flex;justify-content:center;gap:2.5rem;margin-top:.6rem;flex-wrap:wrap">
-      <div><span style="font-size:2rem;font-weight:800;color:var(--ac)">30</span><br><span style="font-size:.78rem;color:var(--dm)" data-i18n="tr_days">Days</span></div>
-      <div><span style="font-size:2rem;font-weight:800;color:var(--ac)">&infin;</span><br><span style="font-size:.78rem;color:var(--dm)" data-i18n="tr_eops">Export+Import Ops (no limit)</span></div>
-      <div><span style="font-size:2rem;font-weight:800;color:var(--ac)">&infin;</span><br><span style="font-size:.78rem;color:var(--dm)" data-i18n="tr_emodels">Elements per Operation (no limit)</span></div>
-    </div>
-    <div style="font-size:.75rem;color:var(--dm);margin-top:.8rem" data-i18n="tr_note">Submit your Machine Code with contact info. Your trial license key will be emailed within 1 business day.</div>
-  </div>
-  <form id="trialForm" onsubmit="return submitTrial(event)">
-  <span class="sl" data-i18n="mc_label">Your Machine Code</span>
-  <div class="fl"><label for="mc_input" data-i18n="mc_field">Machine Code (from ZXBuilder &rarr; About dialog) *</label><textarea id="mc_input" name="machine_code" class="mn" data-i18n-placeholder="mc_ph" placeholder="Paste the full Machine Code copied from the About window" rows="4" maxlength="800" required style="resize:vertical;line-height:1.5"></textarea>
-  <div id="mcErr" data-i18n="mc_err" style="display:none;margin-top:.4rem;font-size:.8rem;color:var(--or)">This doesn&apos;t look like a valid Machine Code. Please re-copy it from Revit &rarr; ZXBuilder Tab &rarr; About &rarr; Copy Machine Code.</div></div>
-  <hr class="dv">
-  <span class="sl" data-i18n="ci_label">Contact Information</span>
-  <div class="rw">
-    <div class="fl"><label for="co_input" data-i18n="co_label">Company Name *</label><input id="co_input" type="text" name="company" data-i18n-placeholder="co_ph" placeholder="e.g. CTCI Corporation" required></div>
-    <div class="fl"><label for="nm_input" data-i18n="nm_label">Contact Name *</label><input id="nm_input" type="text" name="name" data-i18n-placeholder="nm_ph" placeholder="Full name" required></div>
-  </div>
-  <div class="rw">
-    <div class="fl"><label for="em_input" data-i18n="em_label">Email *</label><input id="em_input" type="email" name="email" data-i18n-placeholder="em_ph" placeholder="you@company.com" required></div>
-    <div class="fl"><label for="ph_input" data-i18n="ph_label">Phone</label><input id="ph_input" type="tel" name="phone" data-i18n-placeholder="ph_ph" placeholder="+886-xxx-xxx-xxx"></div>
-  </div>
-  <div style="margin-top:1.2rem;padding:.85rem 1rem;border:1px solid var(--ac);border-left:4px solid var(--ac);border-radius:8px;background:rgba(74,222,128,.08)">
-    <div style="font-size:.82rem;color:#fff;line-height:1.6"><strong style="color:var(--ac)">&#9888;&#65039; </strong><span data-i18n="pdpa_note">By clicking <strong>Submit Trial Request</strong>, you agree that Reality Matrix AI Inc. may collect and process the personal information provided above (company, name, email, phone, machine code) for the purpose of issuing and supporting your trial license.</span></div>
-  </div>
-  <div style="margin-top:1.2rem"><button type="submit" class="btn btn-ac" data-i18n="gen_btn">Submit Trial Request</button></div>
-  <p style="margin-top:.8rem;font-size:.78rem;color:var(--dm)" data-i18n="sub_note">Click Submit to send your request directly to our team &mdash; no email client needed. We will review and email your trial license key within 1 business day.</p>
-  </form>
-  <div class="rp rp-gn" id="trialSent" style="display:none">
-    <div class="ck">&#9989;</div><h3 style="color:var(--ac)" data-i18n="ok_title">Trial Request Submitted!</h3>
-    <p data-i18n="ok_sub">Thank you! Your trial request has been sent to our team. We will email your trial license key within 1 business day.<br>Questions? Contact <a href="mailto:michael.lin@realitymatrixai.com">michael.lin@realitymatrixai.com</a></p>
-  </div>
-</div></div></section>
-
-<section class="section" id="pricing">
-<div style="text-align:center;margin-bottom:2rem"><h2 style="font-size:1.5rem;color:#fff" data-i18n="pr_title">Pricing</h2><p style="color:var(--dm);font-size:.9rem;margin-top:.5rem" data-i18n="pr_sub">All licenses are issued by our team. Contact us to get started.</p></div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
-  <div class="card" style="text-align:center">
-    <div class="card-h" style="justify-content:center"><h2 style="color:#fff" data-i18n="ent_name">Enterprise</h2></div>
-    <div class="card-b">
-      <div class="pr-big" data-i18n="pr_contact_big">Contact Sales</div>
-      <div style="color:var(--dm);font-size:.88rem;margin-top:1rem;line-height:2" data-i18n="ent_feat">1,000 import/export operations<br>Up to 20,000 elements per operation<br>Priority support &amp; training<br>Works offline — no network required</div>
-      <div style="margin-top:1.5rem"><a href="mailto:dev@realitymatrixai.com" class="btn btn-ac" style="text-decoration:none" data-i18n="contact_btn">Contact Sales</a></div>
-    </div>
-  </div>
-  <div class="card" style="text-align:center">
-    <div class="card-h" style="justify-content:center"><h2 style="color:#fff" data-i18n="ind_name">Individual</h2></div>
-    <div class="card-b">
-      <div class="pr-big" data-i18n="pr_contact_big">Contact Sales</div>
-      <div style="color:var(--dm);font-size:.88rem;margin-top:1rem;line-height:2" data-i18n="ind_feat">300 import/export operations<br>Up to 10,000 elements per operation<br>Standard support<br>Works offline — no network required</div>
-      <div style="margin-top:1.5rem"><a href="mailto:dev@realitymatrixai.com" class="btn btn-ac" style="text-decoration:none" data-i18n="contact_btn">Contact Sales</a></div>
-    </div>
-  </div>
-</div>
-<div style="text-align:center;margin-top:1.5rem;font-size:.85rem;color:var(--dm)"><span data-i18n="pr_questions">Questions?</span> <a href="mailto:dev@realitymatrixai.com">dev@realitymatrixai.com</a></div>
-</section>
-
-<!-- Services (software services offered under the ZXBuilder mark) -->
-<section class="section" id="services">
-<div style="text-align:center;margin-bottom:1.6rem">
-  <div class="svc-brand"><img src="img/zxbuilder-lockup.png" alt="ZXBuilder"><span class="svc-word">ZXBuilder<sup style="font-size:.6em;font-weight:500">&trade;</sup></span></div>
-  <h2 style="font-size:1.5rem;color:#fff" data-i18n="sv_title">ZXBuilder Software Services</h2>
-  <p style="color:var(--dm);font-size:.9rem;margin-top:.5rem" data-i18n="sv_sub">Beyond the downloadable Revit plug-in, Reality Matrix AI Inc. provides the following software services under the ZXBuilder name.</p>
-</div>
-<div class="svc-grid">
-  <div class="svc"><h3 data-i18n="sv1h">Online Licensing &amp; Trial-Key Service</h3><p data-i18n="sv1p">A hosted service operated by Reality Matrix AI: submit your Machine Code on this site and the ZXBuilder license service issues a 30-day trial key. Enterprise and Individual licenses are issued and activated through the same service.</p></div>
-  <div class="svc"><h3 data-i18n="sv2h">Software Design &amp; Development</h3><p data-i18n="sv2p">We design, develop and maintain ZXBuilder &mdash; computer software for converting, translating and exchanging 3D model and BIM data between OpenUSD and Autodesk Revit &mdash; and develop customer-specific USD part libraries (ZF USDC) and USD &harr; Revit data-exchange workflows on request.</p></div>
-  <div class="svc"><h3 data-i18n="sv3h">Software Updates &amp; Maintenance</h3><p data-i18n="sv3p">Regular ZXBuilder releases with What&apos;s New notes, corrective updates, and maintenance for licensed customers. Upgrade by installing the latest version.</p></div>
-  <div class="svc"><h3 data-i18n="sv4h">Technical Consulting, Integration &amp; Training</h3><p data-i18n="sv4p">Consulting on USD &harr; Autodesk Revit deployment for industrial digital twins, integration support for your BIM and OpenUSD pipelines, and training for engineering teams. Priority support &amp; training are included with Enterprise licenses.</p></div>
-</div>
-<div style="text-align:center;margin-top:1.5rem"><a href="mailto:dev@realitymatrixai.com" class="btn btn-ac" style="text-decoration:none" data-i18n="sv_cta">Ask about ZXBuilder services</a></div>
-</section>
 
 <footer>
   <img class="ftr-logo" src="img/zxbuilder-lockup.png" alt="ZXBuilder"> <span data-i18n="ftr_by">by</span> <a href="https://www.realitymatrixai.com"><img class="ftr-logo-c" src="img/rmai-lockup.png" alt="Reality Matrix AI Inc."></a><br>
   <span data-i18n="ftr_copyright">&copy; 2026 Reality Matrix AI Inc. (&#23526;&#30697;&#31185;&#25216;). All rights reserved.</span><br>
   <span style="margin-top:.5rem;display:inline-block"><span data-i18n="ftr_contact">Contact:</span> <a href="mailto:dev@realitymatrixai.com">dev@realitymatrixai.com</a> &middot; <span data-i18n="ftr_location">Taipei, Taiwan</span></span>
+  <br><a href="privacy/" data-i18n="ftr_privacy" style="margin-top:.4rem;display:inline-block">Privacy Notice</a>
   <span class="ftr-tm" data-i18n="ftr_tm">ZXBuilder&trade;, the Z logo, Reality Matrix AI&trade; and the cube logo are trademarks of Reality Matrix AI Inc.</span>
 </footer>
 
 <script>
-function validateMachineCode(raw){
-  // Lightweight client-side format check only (no secrets here).
-  var s=(raw||'').replace(/\s+/g,'');             // strip whitespace
-  if(!s)return false;
-  if(!/^[A-Za-z0-9_=-]+$/.test(s))return false;    // allowed character set
-  var t=s.replace(/-/g,'+').replace(/_/g,'/').replace(/=+$/,'');
-  while(t.length%4!==0)t+='=';
-  var bin;
-  try{bin=atob(t);}catch(_){return false;}
-  if(bin.length<81)return false;                   // minimum decoded length
-  if(bin.charCodeAt(0)!==0x01)return false;         // expected leading version marker
-  return true;
-}
-function submitTrial(e){
-  e.preventDefault();
-  var f=document.getElementById('trialForm');
-  var mc=(f.machine_code.value||'').trim();
-  var co=(f.company.value||'').trim();
-  var nm=(f.name.value||'').trim();
-  var em=(f.email.value||'').trim();
-  var ph=(f.phone.value||'').trim();
-  if(!mc||!co||!nm||!em){alert('Please fill in Machine Code, Company, Name, and Email.');return false;}
-  var mcErr=document.getElementById('mcErr');
-  if(!validateMachineCode(mc)){
-    if(mcErr)mcErr.style.display='block';
-    var mcIn=document.getElementById('mc_input');if(mcIn)mcIn.focus();
-    return false;
-  }
-  if(mcErr)mcErr.style.display='none';
-  var btn=f.querySelector('button[type="submit"]');
-  if(btn){btn.disabled=true;btn.style.opacity='.6';}
-  function showSent(){
-    f.style.display='none';
-    var sv=document.getElementById('trialSent');
-    if(sv)sv.style.display='block';
-    var tg=document.getElementById('trial');
-    if(tg)window.scrollTo({top:tg.offsetTop-80,behavior:'smooth'});
-  }
-  function showFail(){
-    if(btn){btn.disabled=false;btn.style.opacity='1';}
-    alert('Submission failed. Please email michael.lin@realitymatrixai.com directly with your Machine Code.');
-  }
-  // Best-effort email notification via third-party relay (may be temporarily unavailable · never gates success).
-  try{
-    fetch('https://formsubmit.co/ajax/michael.lin@realitymatrixai.com',{
-      method:'POST',
-      headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({
-        _subject:'[ZXBuilder License Request]',
-        _template:'table',
-        _captcha:'false',
-        machine_code:mc,company:co,name:nm,email:em,phone:ph,
-        source:'https://www.zxbuilder.club'
-      })
-    }).catch(function(){});
-  }catch(_){}
-  // Primary path: record the request to the license backend · this is what feeds license issuance.
-  writeTrialRequestRecord({machine_code:mc,company:co,name:nm,email:em,phone:ph})
-    .then(function(ok){ ok?showSent():showFail(); })
-    .catch(function(){ showFail(); });
-  return false;
-}
-// Optional: record the trial request to our backend (best-effort · failures never block the email submission).
-// The web API key below is a public client identifier (not a secret); access is restricted server-side to
-// create-only on the trial-request collection. If left as a placeholder, this step is skipped.
-const _ZG_FB_PROJECT='reality-dev-center';
-const _ZG_FB_APIKEY='AIzaSyCe6YH5yRy8rGy-D9EICLocolD7pvcKYHQ';
-async function writeTrialRequestRecord(data){
-  try{
-    if(!_ZG_FB_APIKEY||_ZG_FB_APIKEY.indexOf('REPLACE')===0)return false; // no key configured -> skip
-    // 1) Obtain a short-lived anonymous token
-    const ar=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+_ZG_FB_APIKEY,
-      {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({returnSecureToken:true})});
-    if(!ar.ok)return false; const aj=await ar.json(); const idToken=aj.idToken; if(!idToken)return false;
-    // 2) Create the trial-request record
-    const docId=(crypto&&crypto.randomUUID)?crypto.randomUUID():('w'+Date.now()+Math.floor(Math.random()*1e6));
-    const sv=function(s){return {stringValue:String(s||'')};};
-    // license_status is assigned server-side (license backend) · the client must NOT set it (backend rules reject the write otherwise)
-    const fields={
-      report_id:sv(docId), schema_version:sv('1.1'), type:sv('trial_request'),
-      ts_utc:sv(new Date().toISOString()), zigma_version:sv(''),
-      source:sv('website'), status:sv('new'),
-      machine_code:sv(data.machine_code), company:sv(data.company),
-      name:sv(data.name), email:sv(data.email), phone:sv(data.phone)
-    };
-    const wr=await fetch('https://firestore.googleapis.com/v1/projects/'+_ZG_FB_PROJECT+
-      '/databases/(default)/documents/trial_requests?documentId='+encodeURIComponent(docId),
-      {method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+idToken},
-       body:JSON.stringify({fields:fields})});
-    return wr.ok;
-  }catch(_){return false;}
-}
 const _ZG={
 en:{
 dl_gate_note:'To download, please register with your company email address and complete verification. The registration system is being set up; if you need the software urgently, please email <a href="mailto:michael.lin@realitymatrixai.com" style="color:#FFD700">michael.lin@realitymatrixai.com</a>. If you already have ZXBuilder installed, you can also use the <a href="#trial" style="color:#FFD700">free trial request form</a>.',
-  nav_about:'About Us',nav_howto:'How To',nav_trial:'Free Trial',nav_pricing:'Pricing',nav_dl:'Download Trial',dl_std:'Download Normal Edition',zxfsm_label:'Companion tool — <span style="color:#4ade80">ZX Fab Standard Manager, ZXFSM</span> Latest Version: 1.0.0.0-r2 (Fab Standard Manager)',zxfsm_dl:'Download ZX Fab Standard Manager, ZXFSM',zxfsp1_label:'<span style="color:#4ade80">ZX Fab SP1 System (ZXFSP1)</span> Latest Version: 0.2.4.0 — Fab Primary Utility Piping System, based on Omniverse',zxfsp1_form:'Delivered as an NVIDIA Omniverse Kit application · Pre-Beta test version',zxfsp1_dl:'Download ZX Fab SP1 System, ZXFSP1',zxfsp1_manual:'User guide (PDF):',zxfsp1_guide_btn:'Download Document',zxfsp1_note:'A license key is required (send your Machine ID to dev@realitymatrixai.com).',fabgen_label:'Developer tool — <span style="color:#4ade80">ZX Fab Test Scene Generator</span> (free &amp; open source, Python, MIT License)',fabgen_desc:'Generates a synthetic plaintext OpenUSD fab scene (equipment boxes + piping, e.g. 100,000 boxes and 1,000,000 pipes) for testing. Requires Python and usd-core.',fabgen_dl:'Download Test Scene Generator',fabscene_dl:'Download Test Scene (100k boxes + 1M pipes)',zxfsm_dl_examples:'Download ZXFSM Example Pack',zxfsm_ver:'Version 1.0.0.0-r2 · pre-beta · Trial Preview',zxfsp1_ver:'Version 0.2.4.0 · pre-beta · Trial Preview',
+  nav_about:'About Us',nav_howto:'How To',nav_trial:'Free Trial',nav_pricing:'Pricing',sp_airgap:'Download ZXBuilder 6.0.0.1 Offline Edition (Revit 2027)',sp_title:'ZXBuilder 6.0.0.1 Offline Edition (Revit 2027)',sp_note:'For designated customers only. Download is available until 2027-01-02.',nav_dl:'Download Trial',dl_std:'Download Normal Edition',zxfsm_label:'Companion tool — <span style="color:#4ade80">ZX Fab Standard Manager, ZXFSM</span> Latest Version: 1.0.0.0-r2 (Fab Standard Manager)',zxfsm_dl:'Download ZX Fab Standard Manager, ZXFSM',zxfsp1_label:'<span style="color:#4ade80">ZX Fab SP1 System (ZXFSP1)</span> Latest Version: 0.2.4.0 — Fab Primary Utility Piping System, based on Omniverse',zxfsp1_form:'Delivered as an NVIDIA Omniverse Kit application · Pre-Beta test version',zxfsp1_dl:'Download ZX Fab SP1 System, ZXFSP1',zxfsp1_manual:'User guide (PDF):',zxfsp1_guide_btn:'Download Document',zxfsp1_note:'A license key is required (send your Machine ID to dev@realitymatrixai.com).',fabgen_label:'Developer tool — <span style="color:#4ade80">ZX Fab Test Scene Generator</span> (free &amp; open source, Python, MIT License)',fabgen_desc:'Generates a synthetic plaintext OpenUSD fab scene (equipment boxes + piping, e.g. 100,000 boxes and 1,000,000 pipes) for testing. Requires Python and usd-core.',fabgen_dl:'Download Test Scene Generator',fabscene_dl:'Download Test Scene (100k boxes + 1M pipes)',zxfsm_dl_examples:'Download ZXFSM Example Pack',zxfsm_ver:'Version 1.0.0.0-r2 · pre-beta · Trial Preview',zxfsp1_ver:'Version 0.2.4.0 · pre-beta · Trial Preview',
   h_badge:'OpenUSD Native &middot; USD&#8596;Revit &middot; Autodesk Revit 2027',
   h1:'Bidirectional <em>USD&#8596;Revit</em><br>for Industrial Digital Twins',
   h_sub:'OpenUSD holds the industrial digital twin. Your MEP team works in Autodesk Revit. ZXBuilder bridges them &mdash; bringing USD precision into Revit, and syncing Revit MEP back to USD.',
@@ -419,12 +186,12 @@ dl_gate_note:'To download, please register with your company email address and c
   pr_questions:'Questions?',
   ftr_by:'by',
   ftr_copyright:'&copy; 2026 Reality Matrix AI Inc. (&#23526;&#30697;&#31185;&#25216;). All rights reserved.',
-  ftr_contact:'Contact:',ftr_location:'Taipei, Taiwan',
+  ftr_contact:'Contact:',ftr_privacy:'Privacy Notice',ftr_location:'Taipei, Taiwan',
   nav_services:'Services',sv_title:'ZXBuilder Software Services',sv_sub:'Beyond the downloadable Revit plug-in, Reality Matrix AI Inc. provides the following software services under the ZXBuilder name.',sv1h:'Online Licensing &amp; Trial-Key Service',sv1p:'A hosted service operated by Reality Matrix AI: submit your Machine Code on this site and the ZXBuilder license service issues a 30-day trial key. Enterprise and Individual licenses are issued and activated through the same service.',sv2h:'Software Design &amp; Development',sv2p:'We design, develop and maintain ZXBuilder &mdash; computer software for converting, translating and exchanging 3D model and BIM data between OpenUSD and Autodesk Revit &mdash; and develop customer-specific USD part libraries (ZF USDC) and USD &harr; Revit data-exchange workflows on request.',sv3h:'Software Updates &amp; Maintenance',sv3p:'Regular ZXBuilder releases with What&apos;s New notes, corrective updates, and maintenance for licensed customers. Upgrade by installing the latest version.',sv4h:'Technical Consulting, Integration &amp; Training',sv4p:'Consulting on USD &harr; Autodesk Revit deployment for industrial digital twins, integration support for your BIM and OpenUSD pipelines, and training for engineering teams. Priority support &amp; training are included with Enterprise licenses.',sv_cta:'Ask about ZXBuilder services',ftr_tm:'ZXBuilder&trade;, the Z logo, Reality Matrix AI&trade; and the cube logo are trademarks of Reality Matrix AI Inc.'
 },
 zh:{
 dl_gate_note:'下載前需先以公司電子郵件登記,並完成驗證。登記系統準備中;如急需,請來信 <a href="mailto:michael.lin@realitymatrixai.com" style="color:#FFD700">michael.lin@realitymatrixai.com</a>。已安裝 ZXBuilder 者,亦可填寫<a href="#trial" style="color:#FFD700">試用申請表單</a>。',
-  nav_about:'關於我們',nav_howto:'操作指引',nav_trial:'免費試用',nav_pricing:'授權方案',nav_dl:'下載試用版',dl_std:'下載 Normal 版',zxfsm_label:'配套工具 — <span style="color:#4ade80">ZX Fab Standard Manager, ZXFSM</span> Latest Version: 1.0.0.0-r2（廠務零件庫標準管理器）',zxfsm_dl:'下載 ZX Fab Standard Manager, ZXFSM',zxfsp1_label:'<span style="color:#4ade80">ZX Fab SP1 System(ZXFSP1)</span> Latest Version: 0.2.4.0 — Fab Primary Utility Piping System, based on Omniverse',zxfsp1_form:'以 NVIDIA Omniverse Kit 應用程式形式提供 · Pre-Beta 測試版',zxfsp1_dl:'下載 ZX Fab SP1 System, ZXFSP1',zxfsp1_manual:'使用說明(PDF):',zxfsp1_guide_btn:'下載文件',zxfsp1_note:'使用前須取得授權碼(將 Machine ID 寄至 dev@realitymatrixai.com)。',fabgen_label:'開發者工具 — <span style="color:#4ade80">ZX Fab Test Scene Generator</span>(免費開源 · Python · MIT 授權)',fabgen_desc:'產生明文 OpenUSD 示意廠房場景(設備方框 + 管線,例如 10 萬個方框、100 萬根管線),供測試使用。需 Python 與 usd-core。',fabgen_dl:'下載測試場景產生器',fabscene_dl:'下載測試場景(10 萬設備 + 100 萬管線)',zxfsm_dl_examples:'下載 ZXFSM 範例包',zxfsm_ver:'版本 1.0.0.0-r2 · 試用預覽版 pre-beta',zxfsp1_ver:'版本 0.2.4.0 · 試用預覽版 pre-beta',
+  nav_about:'關於我們',nav_howto:'操作指引',nav_trial:'免費試用',nav_pricing:'授權方案',sp_airgap:'下載 ZXBuilder 6.0.0.1 離線版(Revit 2027)',sp_title:'ZXBuilder 6.0.0.1 離線版(Revit 2027)',sp_note:'僅供指定客戶使用。下載期限至 2027-01-02。',nav_dl:'下載試用版',dl_std:'下載 Normal 版',zxfsm_label:'配套工具 — <span style="color:#4ade80">ZX Fab Standard Manager, ZXFSM</span> Latest Version: 1.0.0.0-r2（廠務零件庫標準管理器）',zxfsm_dl:'下載 ZX Fab Standard Manager, ZXFSM',zxfsp1_label:'<span style="color:#4ade80">ZX Fab SP1 System(ZXFSP1)</span> Latest Version: 0.2.4.0 — Fab Primary Utility Piping System, based on Omniverse',zxfsp1_form:'以 NVIDIA Omniverse Kit 應用程式形式提供 · Pre-Beta 測試版',zxfsp1_dl:'下載 ZX Fab SP1 System, ZXFSP1',zxfsp1_manual:'使用說明(PDF):',zxfsp1_guide_btn:'下載文件',zxfsp1_note:'使用前須取得授權碼(將 Machine ID 寄至 dev@realitymatrixai.com)。',fabgen_label:'開發者工具 — <span style="color:#4ade80">ZX Fab Test Scene Generator</span>(免費開源 · Python · MIT 授權)',fabgen_desc:'產生明文 OpenUSD 示意廠房場景(設備方框 + 管線,例如 10 萬個方框、100 萬根管線),供測試使用。需 Python 與 usd-core。',fabgen_dl:'下載測試場景產生器',fabscene_dl:'下載測試場景(10 萬設備 + 100 萬管線)',zxfsm_dl_examples:'下載 ZXFSM 範例包',zxfsm_ver:'版本 1.0.0.0-r2 · 試用預覽版 pre-beta',zxfsp1_ver:'版本 0.2.4.0 · 試用預覽版 pre-beta',
   h_badge:'OpenUSD 原生 &middot; USD&#8596;Revit &middot; Autodesk Revit 2027',
   h1:'雙向 <em>USD&#8596;Revit</em><br>為工業數位孿生而生',
   h_sub:'OpenUSD 承載工業數位孿生。MEP 團隊在 Autodesk Revit 工作。ZXBuilder 橋接兩者 &mdash; 將 USD 精準數據帶入 Revit，並將 Revit MEP 同步回 USD。',
@@ -468,12 +235,12 @@ dl_gate_note:'下載前需先以公司電子郵件登記,並完成驗證。登�
   pr_questions:'有任何問題？',
   ftr_by:'由',
   ftr_copyright:'&copy; 2026 Reality Matrix AI Inc. (&#23526;&#30697;&#31185;&#25216;) 版權所有',
-  ftr_contact:'聯絡我們：',ftr_location:'臺北 · 臺灣',
+  ftr_contact:'聯絡我們：',ftr_privacy:'隱私權聲明',ftr_location:'臺北 · 臺灣',
   nav_services:'服務',sv_title:'ZXBuilder 軟體服務',sv_sub:'除可下載的 Revit 外掛程式之外，實矩科技 Reality Matrix AI Inc. 以 ZXBuilder 名義提供下列軟體服務。',sv1h:'線上授權與試用金鑰服務',sv1p:'由實矩科技營運的線上服務：在本站提交 Machine Code，ZXBuilder 授權服務即核發 30 天試用金鑰；企業版與個人版授權亦經由同一服務核發與啟用。',sv2h:'軟體設計與開發',sv2p:'我們設計、開發並維護 ZXBuilder —— 在 OpenUSD 與 Autodesk Revit 之間轉換、翻譯與交換 3D 模型與 BIM 資料的電腦軟體；並可依需求為客戶開發專屬 USD 零件庫（ZF USDC）與 USD &harr; Revit 資料交換流程。',sv3h:'軟體更新與維護',sv3p:'定期發布 ZXBuilder 新版並附版本說明，提供修正更新與授權客戶之維護服務；安裝最新版本即可升級。',sv4h:'技術諮詢、導入整合與教育訓練',sv4p:'提供工業數位孿生之 USD &harr; Autodesk Revit 導入諮詢、BIM 與 OpenUSD 流程整合支援，以及工程團隊教育訓練；企業版授權內含優先支援與教育訓練。',sv_cta:'洽詢 ZXBuilder 服務',ftr_tm:'ZXBuilder&trade;、Z 圖形標誌、Reality Matrix AI&trade; 與立方體圖形標誌均為 Reality Matrix AI Inc.（實矩科技）之商標。'
 },
 ja:{
 dl_gate_note:'ダウンロードには、会社のメールアドレスによる登録と確認が必要です。登録システムは現在準備中です。お急ぎの場合は、<a href="mailto:michael.lin@realitymatrixai.com" style="color:#FFD700">michael.lin@realitymatrixai.com</a> までご連絡ください。ZXBuilder をインストール済みの方は、<a href="#trial" style="color:#FFD700">無料トライアル申請フォーム</a>もご利用いただけます。',
-  nav_about:'会社について',nav_howto:'使い方',nav_trial:'無料トライアル',nav_pricing:'ライセンスプラン',nav_dl:'トライアル版ダウンロード',dl_std:'Normal 版ダウンロード',zxfsm_label:'コンパニオンツール — <span style="color:#4ade80">ZX Fab Standard Manager, ZXFSM</span> Latest Version: 1.0.0.0-r2',zxfsm_dl:'ZX Fab Standard Manager, ZXFSM をダウンロード',zxfsp1_label:'<span style="color:#4ade80">ZX Fab SP1 System (ZXFSP1)</span> Latest Version: 0.2.4.0 — Fab Primary Utility Piping System, based on Omniverse',zxfsp1_form:'NVIDIA Omniverse Kit アプリケーション形式で提供 · Pre-Beta テスト版',zxfsp1_dl:'ZX Fab SP1 System, ZXFSP1 をダウンロード',zxfsp1_manual:'ユーザーガイド(PDF):',zxfsp1_guide_btn:'ドキュメントをダウンロード',zxfsp1_note:'利用にはライセンスキーが必要です(Machine ID を dev@realitymatrixai.com へお送りください)。',fabgen_label:'開発者ツール — <span style="color:#4ade80">ZX Fab Test Scene Generator</span>(無料・オープンソース・Python・MIT ライセンス)',fabgen_desc:'テスト用の平文 OpenUSD 工場シーン(設備ボックス + 配管、例:ボックス 10 万個・配管 100 万本)を生成します。Python と usd-core が必要です。',fabgen_dl:'テストシーン生成ツールをダウンロード',fabscene_dl:'テストシーンをダウンロード(設備 10 万 + 配管 100 万)',zxfsm_dl_examples:'ZXFSM サンプルパックをダウンロード',zxfsm_ver:'バージョン 1.0.0.0-r2 · 試用プレビュー版 pre-beta',zxfsp1_ver:'バージョン 0.2.4.0 · 試用プレビュー版 pre-beta',
+  nav_about:'会社について',nav_howto:'使い方',nav_trial:'無料トライアル',nav_pricing:'ライセンスプラン',sp_airgap:'ZXBuilder 6.0.0.1 オフライン版(Revit 2027)をダウンロード',sp_title:'ZXBuilder 6.0.0.1 オフライン版(Revit 2027)',sp_note:'指定のお客様専用です。ダウンロード期限は 2027-01-02 です。',nav_dl:'トライアル版ダウンロード',dl_std:'Normal 版ダウンロード',zxfsm_label:'コンパニオンツール — <span style="color:#4ade80">ZX Fab Standard Manager, ZXFSM</span> Latest Version: 1.0.0.0-r2',zxfsm_dl:'ZX Fab Standard Manager, ZXFSM をダウンロード',zxfsp1_label:'<span style="color:#4ade80">ZX Fab SP1 System (ZXFSP1)</span> Latest Version: 0.2.4.0 — Fab Primary Utility Piping System, based on Omniverse',zxfsp1_form:'NVIDIA Omniverse Kit アプリケーション形式で提供 · Pre-Beta テスト版',zxfsp1_dl:'ZX Fab SP1 System, ZXFSP1 をダウンロード',zxfsp1_manual:'ユーザーガイド(PDF):',zxfsp1_guide_btn:'ドキュメントをダウンロード',zxfsp1_note:'利用にはライセンスキーが必要です(Machine ID を dev@realitymatrixai.com へお送りください)。',fabgen_label:'開発者ツール — <span style="color:#4ade80">ZX Fab Test Scene Generator</span>(無料・オープンソース・Python・MIT ライセンス)',fabgen_desc:'テスト用の平文 OpenUSD 工場シーン(設備ボックス + 配管、例:ボックス 10 万個・配管 100 万本)を生成します。Python と usd-core が必要です。',fabgen_dl:'テストシーン生成ツールをダウンロード',fabscene_dl:'テストシーンをダウンロード(設備 10 万 + 配管 100 万)',zxfsm_dl_examples:'ZXFSM サンプルパックをダウンロード',zxfsm_ver:'バージョン 1.0.0.0-r2 · 試用プレビュー版 pre-beta',zxfsp1_ver:'バージョン 0.2.4.0 · 試用プレビュー版 pre-beta',
   h_badge:'OpenUSD ネイティブ &middot; USD&#8596;Revit &middot; Autodesk Revit 2027',
   h1:'双方向 <em>USD&#8596;Revit</em><br>産業デジタルツイン向け',
   h_sub:'OpenUSD が産業デジタルツインを保持します。MEP チームは Autodesk Revit で作業します。ZXBuilder が両者を橋渡しし、USD の精度を Revit に取り込み、Revit MEP を USD に同期します。',
@@ -517,12 +284,12 @@ dl_gate_note:'ダウンロードには、会社のメールアドレスによる
   pr_questions:'ご質問は？',
   ftr_by:'by',
   ftr_copyright:'&copy; 2026 Reality Matrix AI Inc. (&#23526;&#30697;&#31185;&#25216;). All rights reserved.',
-  ftr_contact:'お問い合わせ：',ftr_location:'台北 · 台湾',
+  ftr_contact:'お問い合わせ：',ftr_privacy:'プライバシーに関する通知',ftr_location:'台北 · 台湾',
   nav_services:'サービス',sv_title:'ZXBuilder ソフトウェアサービス',sv_sub:'ダウンロード型 Revit プラグインに加え、Reality Matrix AI Inc. は ZXBuilder の名称で以下のソフトウェアサービスを提供します。',sv1h:'オンラインライセンス・トライアルキー発行サービス',sv1p:'Reality Matrix AI が運用するホスト型サービス：本サイトで Machine Code を送信すると、ZXBuilder ライセンスサービスが 30 日間のトライアルキーを発行します。Enterprise / Individual ライセンスも同じサービスで発行・有効化されます。',sv2h:'ソフトウェアの設計・開発',sv2p:'OpenUSD と Autodesk Revit の間で 3D モデルおよび BIM データを変換・翻訳・交換するソフトウェア ZXBuilder を設計・開発・保守し、ご要望に応じて顧客専用の USD パーツライブラリ（ZF USDC）や USD &harr; Revit データ交換ワークフローを開発します。',sv3h:'ソフトウェアの更新・保守',sv3p:'リリースノート付きの定期リリース、修正アップデート、ライセンス顧客向けの保守を提供します。最新版をインストールするだけでアップグレードできます。',sv4h:'技術コンサルティング・導入・トレーニング',sv4p:'産業用デジタルツイン向け USD &harr; Autodesk Revit 導入のコンサルティング、BIM / OpenUSD パイプラインとの統合支援、エンジニアリングチーム向けトレーニングを提供します。Enterprise ライセンスには優先サポートとトレーニングが含まれます。',sv_cta:'ZXBuilder サービスについて問い合わせる',ftr_tm:'ZXBuilder&trade;、Z ロゴ、Reality Matrix AI&trade; およびキューブロゴは Reality Matrix AI Inc. の商標です。'
 },
 ko:{
 dl_gate_note:'다운로드하려면 회사 이메일 주소로 등록하고 인증을 완료해야 합니다. 등록 시스템은 현재 준비 중입니다. 급하신 경우 <a href="mailto:michael.lin@realitymatrixai.com" style="color:#FFD700">michael.lin@realitymatrixai.com</a>으로 연락해 주세요. 이미 ZXBuilder를 설치하신 경우 <a href="#trial" style="color:#FFD700">무료 체험판 신청서</a>도 작성하실 수 있습니다.',
-  nav_about:'회사 소개',nav_howto:'사용 방법',nav_trial:'무료 체험판',nav_pricing:'라이선스 플랜',nav_dl:'체험판 다운로드',dl_std:'Normal 에디션 다운로드',zxfsm_label:'보조 도구 — <span style="color:#4ade80">ZX Fab Standard Manager, ZXFSM</span> Latest Version: 1.0.0.0-r2',zxfsm_dl:'ZX Fab Standard Manager, ZXFSM 다운로드',zxfsp1_label:'<span style="color:#4ade80">ZX Fab SP1 System (ZXFSP1)</span> Latest Version: 0.2.4.0 — Fab Primary Utility Piping System, based on Omniverse',zxfsp1_form:'NVIDIA Omniverse Kit 애플리케이션 형태로 제공 · Pre-Beta 테스트 버전',zxfsp1_dl:'ZX Fab SP1 System, ZXFSP1 다운로드',zxfsp1_manual:'사용 설명서(PDF):',zxfsp1_guide_btn:'문서 다운로드',zxfsp1_note:'사용하려면 라이선스 키가 필요합니다(Machine ID를 dev@realitymatrixai.com 으로 보내 주십시오).',fabgen_label:'개발자 도구 — <span style="color:#4ade80">ZX Fab Test Scene Generator</span>(무료 오픈소스 · Python · MIT 라이선스)',fabgen_desc:'테스트용 평문 OpenUSD 공장 장면(설비 박스 + 배관, 예: 박스 10만 개, 배관 100만 개)을 생성합니다. Python과 usd-core가 필요합니다.',fabgen_dl:'테스트 장면 생성기 다운로드',fabscene_dl:'테스트 장면 다운로드(설비 10만 + 배관 100만)',zxfsm_dl_examples:'ZXFSM 예제 패키지 다운로드',zxfsm_ver:'버전 1.0.0.0-r2 · 체험 미리보기판 pre-beta',zxfsp1_ver:'버전 0.2.4.0 · 체험 미리보기판 pre-beta',
+  nav_about:'회사 소개',nav_howto:'사용 방법',nav_trial:'무료 체험판',nav_pricing:'라이선스 플랜',sp_airgap:'ZXBuilder 6.0.0.1 오프라인 버전(Revit 2027) 다운로드',sp_title:'ZXBuilder 6.0.0.1 오프라인 버전(Revit 2027)',sp_note:'지정된 고객 전용입니다. 다운로드 기한은 2027-01-02까지입니다.',nav_dl:'체험판 다운로드',dl_std:'Normal 에디션 다운로드',zxfsm_label:'보조 도구 — <span style="color:#4ade80">ZX Fab Standard Manager, ZXFSM</span> Latest Version: 1.0.0.0-r2',zxfsm_dl:'ZX Fab Standard Manager, ZXFSM 다운로드',zxfsp1_label:'<span style="color:#4ade80">ZX Fab SP1 System (ZXFSP1)</span> Latest Version: 0.2.4.0 — Fab Primary Utility Piping System, based on Omniverse',zxfsp1_form:'NVIDIA Omniverse Kit 애플리케이션 형태로 제공 · Pre-Beta 테스트 버전',zxfsp1_dl:'ZX Fab SP1 System, ZXFSP1 다운로드',zxfsp1_manual:'사용 설명서(PDF):',zxfsp1_guide_btn:'문서 다운로드',zxfsp1_note:'사용하려면 라이선스 키가 필요합니다(Machine ID를 dev@realitymatrixai.com 으로 보내 주십시오).',fabgen_label:'개발자 도구 — <span style="color:#4ade80">ZX Fab Test Scene Generator</span>(무료 오픈소스 · Python · MIT 라이선스)',fabgen_desc:'테스트용 평문 OpenUSD 공장 장면(설비 박스 + 배관, 예: 박스 10만 개, 배관 100만 개)을 생성합니다. Python과 usd-core가 필요합니다.',fabgen_dl:'테스트 장면 생성기 다운로드',fabscene_dl:'테스트 장면 다운로드(설비 10만 + 배관 100만)',zxfsm_dl_examples:'ZXFSM 예제 패키지 다운로드',zxfsm_ver:'버전 1.0.0.0-r2 · 체험 미리보기판 pre-beta',zxfsp1_ver:'버전 0.2.4.0 · 체험 미리보기판 pre-beta',
   h_badge:'OpenUSD 네이티브 &middot; USD&#8596;Revit &middot; Autodesk Revit 2027',
   h1:'양방향 <em>USD&#8596;Revit</em><br>산업용 디지털 트윈을 위한',
   h_sub:'OpenUSD가 산업용 디지털 트윈을 담당합니다. MEP 팀은 Autodesk Revit에서 작업합니다. ZXBuilder가 양쪽을 연결하여 &mdash; USD의 정밀 데이터를 Revit으로 가져오고, Revit MEP를 다시 USD로 동기화합니다.',
@@ -566,7 +333,7 @@ dl_gate_note:'다운로드하려면 회사 이메일 주소로 등록하고 인�
   pr_questions:'문의 사항이 있으신가요?',
   ftr_by:'by',
   ftr_copyright:'&copy; 2026 Reality Matrix AI Inc. (&#23526;&#30697;&#31185;&#25216;). All rights reserved.',
-  ftr_contact:'문의:',ftr_location:'타이베이 · 대만',
+  ftr_contact:'문의:',ftr_privacy:'개인정보 처리 고지',ftr_location:'타이베이 · 대만',
   nav_services:'서비스',sv_title:'ZXBuilder 소프트웨어 서비스',sv_sub:'다운로드형 Revit 플러그인 외에도 Reality Matrix AI Inc.는 ZXBuilder 이름으로 다음 소프트웨어 서비스를 제공합니다.',sv1h:'온라인 라이선스 및 체험 키 발급 서비스',sv1p:'Reality Matrix AI가 운영하는 호스팅 서비스: 이 사이트에서 Machine Code를 제출하면 ZXBuilder 라이선스 서비스가 30일 체험 키를 발급합니다. Enterprise / Individual 라이선스도 동일한 서비스를 통해 발급 및 활성화됩니다.',sv2h:'소프트웨어 설계 및 개발',sv2p:'OpenUSD와 Autodesk Revit 간에 3D 모델 및 BIM 데이터를 변환·번역·교환하는 소프트웨어 ZXBuilder를 설계·개발·유지보수하며, 요청 시 고객 전용 USD 부품 라이브러리(ZF USDC)와 USD &harr; Revit 데이터 교환 워크플로를 개발합니다.',sv3h:'소프트웨어 업데이트 및 유지보수',sv3p:'릴리스 노트가 포함된 정기 릴리스, 수정 업데이트, 라이선스 고객을 위한 유지보수를 제공합니다. 최신 버전을 설치하면 업그레이드됩니다.',sv4h:'기술 컨설팅, 통합 및 교육',sv4p:'산업용 디지털 트윈을 위한 USD &harr; Autodesk Revit 도입 컨설팅, BIM 및 OpenUSD 파이프라인 통합 지원, 엔지니어링 팀 교육을 제공합니다. Enterprise 라이선스에는 우선 지원과 교육이 포함됩니다.',sv_cta:'ZXBuilder 서비스 문의',ftr_tm:'ZXBuilder&trade;, Z 로고, Reality Matrix AI&trade; 및 큐브 로고는 Reality Matrix AI Inc.의 상표입니다.'
 }
 };
