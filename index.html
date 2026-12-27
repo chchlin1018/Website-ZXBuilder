@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="ZXBuilder — USD ↔ Revit Builder">
 <meta name="twitter:description" content="OpenUSD-native USD ↔ Revit plugin for industrial digital twins. For Revit 2027.">
 <meta name="twitter:image" content="https://www.zxbuilder.club/img/zxbuilder-lockup.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ZXBuilder","operatingSystem":"Windows 10/11","applicationCategory":"DesignApplication","description":"Bidirectional USD \u2194 Revit plugin for OpenUSD-native industrial digital twin workflows.","softwareVersion":"6.0.0.0","releaseNotes":"https://www.zxbuilder.club/#downloads","downloadUrl":"https://www.zxbuilder.club/","requirements":"Autodesk Revit 2027 (64-bit Windows 10/11). .NET 10 and Visual C++ runtime are included or provided by Revit - no separate install needed.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/PreOrder","description":"Trial \u2014 request via website form"},"publisher":{"@type":"Organization","name":"Reality Matrix AI Inc.","url":"https://www.realitymatrixai.com"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ZXBuilder","operatingSystem":"Windows 10/11","applicationCategory":"DesignApplication","description":"Bidirectional USD \u2194 Revit plugin for OpenUSD-native industrial digital twin workflows.","softwareVersion":"6.0.0.1","releaseNotes":"https://www.zxbuilder.club/#downloads","downloadUrl":"https://www.zxbuilder.club/","requirements":"Autodesk Revit 2027 (64-bit Windows 10/11). .NET 10 and Visual C++ runtime are included or provided by Revit - no separate install needed.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/PreOrder","description":"Trial \u2014 request via website form"},"publisher":{"@type":"Organization","name":"Reality Matrix AI Inc.","url":"https://www.realitymatrixai.com"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -124,11 +124,11 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--bd);font-s
 
 <!-- Version + Troubleshooting downloads (centered · red text · matches About Dialog version) -->
 <div id="downloads" style="text-align:center;padding:0.5rem 1.5rem 0.3rem;font-size:.82rem;background:rgba(0,0,0,.15)">
-  <span style="color:#ff4d4d;font-weight:700;font-size:1.25rem">Latest Version: 6.0.0.0</span>
+  <span style="color:#ff4d4d;font-weight:700;font-size:1.25rem">Latest Version: 6.0.0.1</span>
   <br>
   <div class="dl-gate" style="margin:.55rem auto .3rem;max-width:46rem;color:rgba(255,255,255,.85);font-size:.84rem;line-height:1.5" data-i18n="dl_gate_note">To download, first complete the <a href="#apply" style="color:#FFD700">trial application</a> (Step A). After we enable your account, sign in to the <a href="member/" style="color:#FFD700">Member area</a> to download.</div>
   <div style="color:rgba(255,255,255,.5);font-size:.74rem;margin-top:.2rem">
-    <span style="font-family:var(--m)">ZXBuilder2027_Normal_v6.0.0.0_Setup.msi</span><br><span data-i18n="msi_meta">SHA-256: 0445C3B99BB0C9F1F8FE43AD1C5223F33784AB9E2051D28BB226768EE748F7B9 · Size: 145,346,560 bytes · Released: 2026-12-25</span>
+    <span style="font-family:var(--m)">ZXBuilder2027_Normal_v6.0.0.1_Setup.msi</span><br><span data-i18n="msi_meta">SHA-256: 463F48DC4787C4EC86CFD17DC32B128FB4343CE2803C504FB2B49594FD055C3E · Size: 154,443,776 bytes · Released: 2026-12-27</span>
   </div>
   <div style="margin-top:.9rem;padding-top:.7rem;border-top:1px solid rgba(255,255,255,.12)">
     <span style="color:#FFD700;font-weight:600;font-size:1.05rem" data-i18n="fabgen_label">Developer tool &mdash; <span style="color:#4ade80">ZX Fab Test Scene Generator</span> (free &amp; open source, Python, MIT License)</span>
@@ -160,7 +160,7 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--bd);font-s
   </div>
 </div>
 <div style="text-align:center;max-width:900px;margin:0.3rem auto 1.1rem;padding:0.6rem 1.5rem 0.9rem;background:rgba(0,0,0,.15);line-height:1.85">
-  <div style="color:#fff;opacity:.8;font-size:.78rem;margin-top:.6rem"><strong data-i18n="un_label">Upgrade note:</strong> <span data-i18n="un_text">Double-click the v6.0.0.0 MSI to upgrade. During installation, the “Email verification” step asks you to verify with the company email verified in Step A.</span></div>
+  <div style="color:#fff;opacity:.8;font-size:.78rem;margin-top:.6rem"><strong data-i18n="un_label">Upgrade note:</strong> <span data-i18n="un_text">Double-click the v6.0.0.1 MSI to upgrade. During installation, the “Email verification” step asks you to verify with the company email verified in Step A.</span></div>
 </div>
 
 <div class="banner-pb" data-i18n="pb_notice">&#9888; Signed with an EV code-signing certificate &mdash; the publisher now shows as <strong>Reality Matrix AI Inc.</strong> Windows SmartScreen may still show an &quot;unrecognized app&quot; prompt on a newly released build (download reputation, not the signature): click More info &rarr; Run anyway. Trial access is NDA-bound &middot; do not redistribute.</div>
@@ -327,9 +327,9 @@ dl_gate_note:'To download, first complete the <a href="#apply" style="color:#FFD
   contact_btn:'Contact Sales',
   rm_label:'README.txt (TXT)',
   zip_label:'Corporate IT policy blocking the .msi? ZIP version:',zip_link:'MSI in ZIP (.zip)',
-  msi_meta:'SHA-256: 0445C3B99BB0C9F1F8FE43AD1C5223F33784AB9E2051D28BB226768EE748F7B9 · Size: 145,346,560 bytes · Released: 2026-12-25',
+  msi_meta:'SHA-256: 463F48DC4787C4EC86CFD17DC32B128FB4343CE2803C504FB2B49594FD055C3E · Size: 154,443,776 bytes · Released: 2026-12-27',
   un_label:'Upgrade note:',
-  un_text:'Double-click the v6.0.0.0 MSI to upgrade. During installation, the “Email verification” step asks you to verify with the company email verified in Step A.',
+  un_text:'Double-click the v6.0.0.1 MSI to upgrade. During installation, the “Email verification” step asks you to verify with the company email verified in Step A.',
   pb_notice:'&#9888; Signed with an <strong>EV code-signing certificate</strong> &mdash; the publisher now shows as <strong>Reality Matrix AI Inc.</strong> On a newly released build Windows SmartScreen may still show an &quot;unrecognized app&quot; prompt (that is <em>download reputation</em>, not the signature): click <strong>More info &rarr; Run anyway</strong> and check the publisher reads Reality Matrix AI Inc. Trial access is NDA-bound &middot; do not redistribute.',
   pr_questions:'Questions?',
   ftr_by:'by',
@@ -385,9 +385,9 @@ dl_gate_note:'下載前請先完成<a href="#apply" style="color:#FFD700">試用
   contact_btn:'聯絡銷售',
   rm_label:'README.txt (TXT)',
   zip_label:'公司 IT 政策封鎖 .msi?改用 ZIP 版:',zip_link:'ZIP 內含 MSI (.zip)',
-  msi_meta:'SHA-256：0445C3B99BB0C9F1F8FE43AD1C5223F33784AB9E2051D28BB226768EE748F7B9 · 檔案大小：145,346,560 位元組 · 發布日期：2026-12-25',
+  msi_meta:'SHA-256：463F48DC4787C4EC86CFD17DC32B128FB4343CE2803C504FB2B49594FD055C3E · 檔案大小：154,443,776 位元組 · 發布日期：2026-12-27',
   un_label:'升級提醒：',
-  un_text:'雙擊 v6.0.0.0 MSI 即可升級;安裝時須於「電子郵件驗證」畫面,以步驟 A 已認證之公司信箱完成驗證。',
+  un_text:'雙擊 v6.0.0.1 MSI 即可升級;安裝時須於「電子郵件驗證」畫面,以步驟 A 已認證之公司信箱完成驗證。',
   pb_notice:'&#9888; 本版已以 <strong>EV 程式碼簽章憑證</strong>簽署,發行者顯示為 <strong>Reality Matrix AI Inc.</strong>。新版本因下載信譽尚未累積,Windows SmartScreen <strong>仍可能</strong>顯示「無法辨識的應用程式」—— 那是<em>信譽機制</em>,與簽章無關:請點「<strong>其他資訊</strong>」&rarr;「<strong>仍要執行</strong>」,並確認發行者顯示為 Reality Matrix AI Inc.。試用授權受 NDA 約束 &middot; 不得轉發。',
   pr_questions:'有任何問題？',
   ftr_by:'由',
@@ -443,9 +443,9 @@ dl_gate_note:'ダウンロードの前に、まず<a href="#apply" style="color:
   contact_btn:'営業へお問い合わせ',
   rm_label:'README.txt (TXT)',
   zip_label:'社内 IT ポリシーで .msi がブロックされる場合の ZIP 版:',zip_link:'ZIP内のMSI (.zip)',
-  msi_meta:'SHA-256：0445C3B99BB0C9F1F8FE43AD1C5223F33784AB9E2051D28BB226768EE748F7B9 · ファイルサイズ：145,346,560 バイト · 公開日：2026-12-25',
+  msi_meta:'SHA-256：463F48DC4787C4EC86CFD17DC32B128FB4343CE2803C504FB2B49594FD055C3E · ファイルサイズ：154,443,776 バイト · 公開日：2026-12-27',
   un_label:'アップグレードの注意：',
-  un_text:'v6.0.0.0 MSI をダブルクリックしてアップグレードします。インストール中の「メールアドレスの確認」画面で、ステップ A で認証済みの会社メールアドレスによる確認が必要です。',
+  un_text:'v6.0.0.1 MSI をダブルクリックしてアップグレードします。インストール中の「メールアドレスの確認」画面で、ステップ A で認証済みの会社メールアドレスによる確認が必要です。',
   pb_notice:'&#9888; 本バージョンは <strong>EV コード署名証明書</strong>で署名され、発行元は <strong>Reality Matrix AI Inc.</strong> と表示されます。リリース直後はダウンロード評価が蓄積されていないため、Windows SmartScreen が「認識されないアプリ」と表示する<strong>場合があります</strong>(署名ではなく<em>評価</em>の問題です):「<strong>詳細情報</strong>」&rarr;「<strong>実行</strong>」をクリックし、発行元が Reality Matrix AI Inc. であることをご確認ください。トライアルアクセスは NDA 対象 &middot; 再配布禁止。',
   pr_questions:'ご質問は？',
   ftr_by:'by',
@@ -501,9 +501,9 @@ dl_gate_note:'다운로드하려면 먼저 <a href="#apply" style="color:#FFD700
   contact_btn:'영업팀 문의',
   rm_label:'README.txt (TXT)',
   zip_label:'사내 IT 정책으로 .msi가 차단되나요? ZIP 버전:',zip_link:'ZIP 내 MSI (.zip)',
-  msi_meta:'SHA-256: 0445C3B99BB0C9F1F8FE43AD1C5223F33784AB9E2051D28BB226768EE748F7B9 · 파일 크기: 145,346,560 바이트 · 릴리스 날짜: 2026-12-25',
+  msi_meta:'SHA-256: 463F48DC4787C4EC86CFD17DC32B128FB4343CE2803C504FB2B49594FD055C3E · 파일 크기: 154,443,776 바이트 · 릴리스 날짜: 2026-12-27',
   un_label:'업그레이드 안내:',
-  un_text:'v6.0.0.0 MSI를 더블 클릭하면 업그레이드됩니다. 설치 중 「Email verification」 화면에서 단계 A에서 인증한 회사 이메일로 확인을 완료해야 합니다.',
+  un_text:'v6.0.0.1 MSI를 더블 클릭하면 업그레이드됩니다. 설치 중 「Email verification」 화면에서 단계 A에서 인증한 회사 이메일로 확인을 완료해야 합니다.',
   pb_notice:'&#9888; 본 버전은 <strong>EV 코드 서명 인증서</strong>로 서명되어 게시자가 <strong>Reality Matrix AI Inc.</strong>로 표시됩니다. 출시 직후에는 다운로드 평판이 쌓이지 않아 Windows SmartScreen이 &quot;인식할 수 없는 앱&quot; 메시지를 <strong>표시할 수 있습니다</strong>(서명이 아닌 <em>평판</em> 문제): &quot;<strong>추가 정보</strong>&quot; &rarr; &quot;<strong>실행</strong>&quot;을 클릭하고 게시자가 Reality Matrix AI Inc.인지 확인하세요. 체험판 액세스는 NDA 적용 대상 &middot; 재배포 금지.',
   pr_questions:'문의 사항이 있으신가요?',
   ftr_by:'by',
