@@ -245,18 +245,9 @@ async function getFile(fileId){
   const s = session(); if(!s) return show();
   try {
     const r = await call(API.downloadUrl, {credential:s.credential, fileId});
-    // 離線版下載回應帶帳號憑據 ⇒ 先另存為憑據檔,再導向安裝檔
-    if (typeof r.accountCredential === 'string' && r.accountCredential) saveText(r.accountCredential, r.accountCredentialFileName || 'ZXBuilder-account.zxcred');
     location.href = r.url; setTimeout(loadHome, 3000);
   }
   catch(e) { sessionExpired(e) || say('m-member', errText(e)); }
-}
-
-// 以瀏覽器另存一段文字為檔(同源 Blob · 不連任何主機)
-function saveText(text, fileName){
-  const u = URL.createObjectURL(new Blob([text], {type:'application/octet-stream'}));
-  const a = document.createElement('a'); a.href = u; a.download = fileName; document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(u), 10000);
 }
 
 // 憑據失效(伺服端回 SESSION / UNAUTHENTICATED)⇒ 回登入頁
