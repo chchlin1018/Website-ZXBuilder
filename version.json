@@ -16,26 +16,26 @@
     "languages": ["ZH", "ENG", "JP", "KR"]
   },
   "zxfsm": {
-    "version": "1.0.0.0",
-    "display_version": "1.0.0.0-r2",
+    "version": "1.0.2.0",
+    "display_version": "1.0.2.0",
     "stage": "pre-beta",
-    "download_url": "https://www.zxbuilder.club/#downloads",
-    "download_zip_url": "https://www.zxbuilder.club/#downloads",
-    "release_url": "https://github.com/chchlin1018/Website-ZigmaClub/releases/tag/zxfsm-v1.0.0.0-r2",
-    "sha256": "155002985E9D7477026F0549CDC8A9B882ACB68777A20CCBF9AAA4236F2169A3",
-    "bytes": 70266880,
-    "published_at": "2026-11-27T22:03:48+08:00",
-    "notes": "ZX Fab Standard Manager 1.0.0.0-r2 Pre-Beta: blank component-library version is now marked not checked in the standard check; signed MSI, Normal or Air-gap."
+    "download_url": "https://download.zxbuilder.club/member/",
+    "download_zip_url": "https://download.zxbuilder.club/member/",
+    "release_url": "https://download.zxbuilder.club/member/",
+    "sha256": "C2746020CD9D4FC655BCD1AE206DAB6B5785E3A3BBECC7AA6A23F339C5864FB1",
+    "bytes": 70664192,
+    "published_at": "2026-12-28T16:55:23+08:00",
+    "notes": ""
   },
   "zxfsp1": {
-    "version": "0.2.4",
-    "display_version": "0.2.4.0",
+    "version": "0.2.5",
+    "display_version": "0.2.5.0",
     "stage": "Pre-Beta",
-    "download_url": "https://www.zxbuilder.club/#downloads",
-    "release_url": "https://github.com/chchlin1018/Website-ZigmaClub/releases/tag/zxfsp1-v0.2.4.0",
-    "sha256": "E0F73B2553849C10E5D57E9D6EA48F72868BF3BB0BD4BAE1CFC2740C88021AD7",
-    "bytes": 1855488,
-    "published_at": "2026-12-04T21:47:23+08:00",
-    "notes": "ZX FSP1 0.2.4.0 Pre-Beta: Normal installer, user guide and three-product workflow guide in Chinese, English, Japanese and Korean."
+    "download_url": "https://download.zxbuilder.club/member/",
+    "release_url": "https://download.zxbuilder.club/member/",
+    "sha256": "6D7C877815D6938DB647AF12CC1DEC90EB936F7D099BACA52CBA386C770B303C",
+    "bytes": 1863680,
+    "published_at": "2026-12-28T16:55:23+08:00",
+    "notes": ""
   }
 }
