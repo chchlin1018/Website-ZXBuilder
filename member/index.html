@@ -199,6 +199,13 @@ function langOf(name){
   const k = m ? m[1].toLowerCase() : '';
   return {tw:'zh', cn:'zh', eng:'en', jp:'ja', kr:'ko'}[k] || (['zh','en','ja','ko'].includes(k) ? k : 'other');
 }
+// 版號比較:四段數字逐段比,再比 -rN;不合格式者視為最舊(排序穩定 ⇒ 相同或無法比較者維持伺服端次序)
+function verCmp(a, b){
+  const p = (v) => { const m = /^(\d+)\.(\d+)\.(\d+)\.(\d+)(?:-r(\d+))?$/.exec(v || ''); return m ? m.slice(1).map(x => +(x || 0)) : null; };
+  const x = p(a), y = p(b); if(!x || !y) return (x ? 1 : 0) - (y ? 1 : 0);
+  for(let i = 0; i < 5; i++) if(x[i] !== y[i]) return x[i] - y[i];
+  return 0;
+}
 function rows(ul, list){ list.forEach(r => ul.appendChild(r)); return ul; }
 function emptyLine(){ const e=document.createElement('div'); e.className='empty'; e.textContent=t('none_items'); return e; }
 function renderProducts(files, mk){
@@ -212,7 +219,7 @@ function renderProducts(files, mk){
     bar.appendChild(b);
   });
   const body = $('p-body'); body.replaceChildren();
-  const mine = files.filter(f => tabOf(f.product) === curTab);
+  const mine = files.filter(f => tabOf(f.product) === curTab).sort((a, b) => verCmp(b.version, a.version));
   if(!mine.length){ body.appendChild(emptyLine()); return; }
   const samples = mine.filter(isSample), inst = mine.filter(f => f.kind !== 'doc' && !isSample(f)), docs = mine.filter(f => f.kind === 'doc' && !isSample(f));
   const h = (tag, key) => { const e=document.createElement(tag); e.textContent = _T.en[key] ? t(key) : key; return e; };
